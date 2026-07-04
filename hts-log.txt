@@ -1,0 +1,19 @@
+HTTrack3.49-2+htsswf+htsjava launched on Sat, 04 Jul 2026 00:50:55 at https://tfglobetrek.vercel.app/?storefront=envato-elements +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar
+(winhttrack -qwC2%Ps2u1%s%uN0%I0p3DaK0H0%kf2A25000%f#f -F "Mozilla/4.5 (compatible; HTTrack 3.0x; Windows 98)" -%F "<!-- Mirrored from %s%s by HTTrack Website Copier/3.x [XR&CO'2014], %s -->" -%l "en, *" https://tfglobetrek.vercel.app/?storefront=envato-elements -O1 "C:\Users\Sirajhudin A\Downloads\Travel Website" +*.png +*.gif +*.jpg +*.jpeg +*.css +*.js -ad.doubleclick.net/* -mime:application/foobar )
+
+Information, Warnings and Errors reported for this mirror:
+note:	the hts-log.txt file, and hts-cache folder, may contain sensitive information,
+	such as username/password authentication for websites mirrored in this project
+	do not share these files/folders if you want these information to remain private
+
+00:53:13	Error: 	"Use thumbnail sizes listed on https://w.wiki/GHai" (400) at link https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Ho_Chi_Minh_City_Skyline_(night).jpg/1200px-Ho_Chi_Minh_City_Skyline_(night).jpg (from https://tfglobetrek.vercel.app/?storefront=envato-elements)
+00:53:13	Error: 	"Not Found" (404) at link https://tfglobetrek.vercel.app/images/backgronud/transparent-2.png (from https://tfglobetrek.vercel.app/css/style.css)
+00:53:13	Error: 	"Not Found" (404) at link https://tfglobetrek.vercel.app/images/tours/tour-1.png (from https://tfglobetrek.vercel.app/destinationdetail.html)
+00:53:13	Error: 	"Not Found" (404) at link https://tfglobetrek.vercel.app/images/tours/tour-2.png (from https://tfglobetrek.vercel.app/destinationdetail.html)
+00:53:13	Error: 	"Not Found" (404) at link https://tfglobetrek.vercel.app/images/tours/tour-3.png (from https://tfglobetrek.vercel.app/destinationdetail.html)
+00:53:13	Error: 	"Not Found" (404) at link https://tfglobetrek.vercel.app/images/tours/tour-4.png (from https://tfglobetrek.vercel.app/destinationdetail.html)
+00:53:13	Error: 	"Not Found" (404) at link https://tfglobetrek.vercel.app/images/tours/tour-10.png (from https://tfglobetrek.vercel.app/destinationdetail.html)
+00:53:13	Error: 	"Not Found" (404) at link https://tfglobetrek.vercel.app/listtopmap02.html (from https://tfglobetrek.vercel.app/aboutus.html)
+
+HTTrack Website Copier/3.49-2 mirror complete in 2 minutes 18 seconds : 313 links scanned, 304 files written (64238455 bytes overall) [57480554 bytes received at 416525 bytes/sec], 9493902 bytes transferred using HTTP compression in 112 files, ratio 23%, 1.0 requests per connection
+(8 errors, 0 warnings, 0 messages)

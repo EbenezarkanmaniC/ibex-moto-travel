@@ -1,0 +1,10 @@
+# HTTrack Website Copier Cookie File
+# This file format is compatible with Netscape cookies
+images.pexels.com	TRUE	/	FALSE	1999999999	__cf_bm	FLiNQ2pEoAaM42N8D2SJs.cAgURKKUIoMAb4sOE38yk-1783106483.9105175-1.0.1.1-U_uqrJJ3SWczap7_NwCO_Bg5kiIRliUv3AUGQ1MUeVQFvX37ZVAnYWYPxvrX4fLhlNk12De2khRKP3Zcsl8FkRWTjFLbmOGwHgOWrNvCWls90RNpkY1mHLNB9adtah49
+images.pexels.com	TRUE	/	FALSE	1999999999	_cfuvid	3bOD86UyzWDrS21jn2W46EubJe4rqkBlrBGzpWayBLo-1783106483.9105175-1.0.1.1-.0PptanC1KSWuPsid2BeqbromR99a.B2MSpqlBXeDC0
+pexels.com	TRUE	/	FALSE	1999999999	SameSite	None
+www.visitlondon.com	TRUE	/	FALSE	1999999999	__cf_bm	W.y5.p99woboqJ2k6CAbdxeI6EHrb81yYI_tKUv5sgg-1783106497.0435715-1.0.1.1-XvThLeF6MN95lgzUnYkJhmcdCf._EtBMKolBkaXZTRl6RDbgWPNnskIoR_HVA_E2SP_mKphdwcw.qFwMIK5127S_pv7IdsztXLzJj0nMnwLjKMByB5e6Up299y0W78ns
+www.visitlondon.com	TRUE	/	FALSE	1999999999	SameSite	None
+upload.wikimedia.org	TRUE	/	FALSE	1999999999	WMF-Uniq	lZeyVFrVgZyYn7GplRE1jAOSAAAAAFvdSmlCPZ6c3gXVhwi9Z4RoXrw4MXJLvf6k
+upload.wikimedia.org	TRUE	/	FALSE	1999999999	SameSite	None
+
