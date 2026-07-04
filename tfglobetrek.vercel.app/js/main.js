@@ -2531,20 +2531,21 @@
     });
   });
   
-  document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("loginForm");
+  // document.addEventListener("DOMContentLoaded", function () {
+  //   const form = document.getElementById("loginForm");
   
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+  //   form.addEventListener("submit", function (e) {
+  //     e.preventDefault();
   
-      alert("Login thành công ");
+  //     alert("Login thành công ");
   
-      const modal = bootstrap.Modal.getInstance(
-        document.getElementById("modalLogin"),
-      );
-      modal.hide();
-    });
-  });
+  //     const modal = bootstrap.Modal.getInstance(
+  //       document.getElementById("modalLogin"),
+  //     );
+  //     modal.hide();
+  //   });
+  // }
+//);
 
   // Dom Ready
   $(function () {
