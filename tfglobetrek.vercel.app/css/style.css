@@ -245,7 +245,6 @@ textarea {
 .logo-wrapper {
     display: flex;
     align-items: center;
-    gap: 12px;
 }
 
 .logo-wrapper img {
@@ -253,17 +252,30 @@ textarea {
     width: auto;
 }
 
-.logo-text h2 {
+.logo-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+.logo-text{
     margin: 0;
-    color: #2F5A49;   /* IBEX green */
-    font-size: 40px;
-    font-weight: 800;
+    font-size: 12px;
+    font-weight: 400;
     line-height: 1;
+    color: #C96A37;   /* IBEX green */
+}
+
+.logo-ibex-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #2F5A49;   /* IBEX green */
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
 }
 
 .floating-social-icons{
     position: fixed;
-    bottom: 170px;
+    bottom: 150px;
     right: 25px;
     display: flex;
     flex-direction: column;
