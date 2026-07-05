@@ -7523,7 +7523,6 @@ input[type=checkbox]:checked {
   width: 139px;
   height: 139px;
   left: 11%;
-  bottom: -29%;
 }
 .tf-best-trip .tf-scroll-text .tag-2 {
   width: 96px;
@@ -7535,13 +7534,13 @@ input[type=checkbox]:checked {
   width: 63px;
   height: 63px;
   left: 66%;
-  bottom: 0;
+  bottom: auto;
 }
 .tf-best-trip .tf-scroll-text .tag-4 {
   width: 260px;
   height: 260px;
   right: 6%;
-  top: -64%;
+  top: -110%;
 }
 
 .tf-vacation-hero.style-01 {
@@ -8458,6 +8457,10 @@ input[type=checkbox]:checked {
 .bg-color-first {
   background-color: rgba(220, 165, 70, 0.0784313725);
   overflow: hidden;
+}
+
+.bg-color-second{
+  background-color: #F0E7D2;
 }
 
 .bg-first {
