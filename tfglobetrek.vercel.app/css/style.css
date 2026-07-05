@@ -1,17 +1,17 @@
 @charset "UTF-8";
 :root {
-  --primary-color: #DCA546;
-  --secondary-color: #FDF8F1;
-  --three-color: #fceebc;
-  --four-color: #fdf8f1;
+  --primary-color: #C96A37;
+  --secondary-color: #2F5A49;
+  --three-color: #F0E7D2;
+  --four-color: #E6DDC7;
   --quote-color: #F7F7F6;
-  --white: #FFFFFF;
+  --white: #F0E7D2;
   --success: #7ed321;
   --text-color: #5F615E;
   --black: #000000;
   --place-holder: #8a8c8a;
   --icon-color: #acafab;
-  --stoke-color: #ededed;
+  --stoke-color: #F0E7D2;
   --input-color: #e4e4e4;
   --note-color: #A8ABAE;
   --terms-color: #5c5e61;
@@ -20,7 +20,7 @@
   --border-icon: #5F6C5A33;
   --heading-color: #24272C;
   --heart-color: #FF4F23;
-  --background-black: #171816;
+  --background-black: #2F5A49;
   --background-dark: #FFFFFF0D;
 }
 
@@ -242,7 +242,68 @@ textarea {
   line-height: inherit;
   vertical-align: baseline;
 }
+.logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
+.logo-wrapper img {
+    height: 70px;
+    width: auto;
+}
+
+.logo-text h2 {
+    margin: 0;
+    color: #2F5A49;   /* IBEX green */
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.whatsapp-float{
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: #2F5A49;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-icon{
+    font-size: 32px;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,0.8);
+    }
+
+    70% {
+        box-shadow: 0 0 0 18px rgba(37,211,102,0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,0);
+    }
+}
+
+.logo-text span {
+    display: block;
+    margin-top: 4px;
+    color: #2F5A49;   /* same green */
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
 /* Anchor default */
 a {
   text-decoration: none !important;
@@ -6641,6 +6702,15 @@ input[type=checkbox]:checked {
   width: 168px;
   height: 44px;
   z-index: 2;
+}
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    max-height: 70px;
+    width: auto;
 }
 .flat-account .otp-inputs .otp-input {
   width: 44px;
