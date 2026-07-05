@@ -261,6 +261,39 @@ textarea {
     line-height: 1;
 }
 
+.whatsapp-float{
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    width: 60px;
+    height: 60px;
+    background: #2F5A49;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-icon{
+    font-size: 32px;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,0.8);
+    }
+
+    70% {
+        box-shadow: 0 0 0 18px rgba(37,211,102,0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(37,211,102,0);
+    }
+}
+
 .logo-text span {
     display: block;
     margin-top: 4px;
