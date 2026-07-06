@@ -33,6 +33,10 @@ function renderCalendar() {
     const daysGrid = document.getElementById("daysGrid");
     const monthYear = document.getElementById("monthYear");
 
+    if (!daysGrid || !monthYear) {
+        return;
+    }
+
     monthYear.textContent = "September 2026";
 
     daysGrid.innerHTML = "";
@@ -75,39 +79,51 @@ function renderCalendar() {
     }
 }
 
-renderCalendar();
+document.addEventListener("DOMContentLoaded", function () {
+    renderCalendar();
+});
+function getShareableUrl() {
+    const { protocol, origin, pathname } = window.location;
+
+    if (protocol === "file:") {
+        return window.location.href.split("#")[0];
+    }
+
+    return origin + pathname;
+}
+
+function openSharePopup(url) {
+    const popup = window.open(url, "_blank", "noopener,noreferrer");
+    if (!popup) {
+        window.location.href = url;
+    }
+}
+
 function shareWhatsApp() {
+    const pageUrl = getShareableUrl();
+    const text = "Check out this tour: " + pageUrl;
 
-    const url = window.location.href;
-    const text = "Check out this tour: " + url;
-
-    window.open(
-        "https://api.whatsapp.com/send?text=" + encodeURIComponent(text),
-        "_blank",
-        "noopener,noreferrer"
+    openSharePopup(
+        "https://wa.me/?text=" + encodeURIComponent(text)
     );
 }
 
 function shareFacebook() {
+    const pageUrl = getShareableUrl();
 
-    const url = window.location.href;
-
-    window.open(
-        "https://www.facebook.com/sharer/sharer.php?u=" +
-        encodeURIComponent(url),
-        "_blank",
-        "noopener,noreferrer"
+    openSharePopup(
+        "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl)
     );
 }
 
 function shareEmail() {
-
-    const url = window.location.href;
+    const pageUrl = getShareableUrl();
     const subject = "Check out this tour";
-    const body = "I found this tour and thought you might like it:%0A%0A" + url;
+    const body = "I found this tour and thought you might like it:\n\n" + pageUrl;
 
     window.location.href =
-        "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + body;
+        "mailto:?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
 }
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -118,19 +134,28 @@ document.addEventListener("DOMContentLoaded", function () {
     const emailBtn = document.getElementById("shareEmail");
 
     if (shareInput) {
-        shareInput.value = window.location.href;
+        shareInput.value = getShareableUrl();
     }
 
     if (whatsappBtn) {
-        whatsappBtn.addEventListener("click", shareWhatsApp);
+        whatsappBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            shareWhatsApp();
+        });
     }
 
     if (facebookBtn) {
-        facebookBtn.addEventListener("click", shareFacebook);
+        facebookBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            shareFacebook();
+        });
     }
 
     if (emailBtn) {
-        emailBtn.addEventListener("click", shareEmail);
+        emailBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            shareEmail();
+        });
     }
 });
 
@@ -139,7 +164,16 @@ function copyShareLink() {
     const input = document.getElementById("shareLink");
     const button = document.querySelector(".btn-copy");
 
-    navigator.clipboard.writeText(input.value);
+    if (!input) return;
+
+    const shareText = input.value || getShareableUrl();
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText);
+    } else {
+        input.select();
+        document.execCommand("copy");
+    }
 
     input.style.background = "#e8f8ee";
     input.style.border = "2px solid #25D366";
@@ -1199,22 +1233,18 @@ function copyShareLink() {
                             <div class="item hover-img">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
-                                        <a href="toursingle1.html" class="image-link">
+                                       
                                             <img src="images/locations/tour-71.jpg" alt="Bali Cultural Tour">
-                                        </a>
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Featured</div>
-                                            </div>
-                                        </div>
+                                        
+                                        
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
                                     <div class="content-top">
                                     </div>
                                     <div class="tour-title h5">
-                                        <a href="toursingle1.html" class="link multi-ellipsis">Cultural Immersion in
-                                            Bali's Temples and Villages</a>
+                                        Cultural Immersion in
+                                            Bali's Temples and Villages
                                     </div>
                                     <div class="content-info-middle">
                                         <div class="info person">
@@ -1240,61 +1270,18 @@ function copyShareLink() {
                             <div class="item hover-img">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
-                                        <a href="toursingle1.html" class="image-link">
+                                       
                                             <img src="images/locations/tour-73.jpg" alt="Washington DC Highlights">
-                                        </a>
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Featured</div>
-                                                <a href="javascript:void(0)" class="count image"
-                                                    data-fancybox="gallery14"
-                                                    data-src="../cdn.britannica.com/42/93842-050-295D32A0/US-Capitol-place-meeting-Congress-Washington-DC.jpg">
-                                                    <img src="images/icons/picture.svg" alt="icon" class="icon">
-                                                    <span class="total-image">5</span>
-                                                </a>
-                                                <a data-fancybox="gallery14"
-                                                    data-src="../vietourist.com.vn/public/frontend/uploads/kceditor/images/thu-do-hoa-ky-ten-la-gi_washington.jpg"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery14"
-                                                    data-src="../mia.vn/media/uploads/blog-du-lich/washington-dc-1-1719785812.jpg"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery14"
-                                                    data-src="../dulichviet.com.vn/images/bandidau/4-2025/kinh-nghiem-du-lich-washington-tham-quan-nha-trang.jpg"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery14"
-                                                    data-src="../images.musement.com/cover/0001/43/washington_header-42349.jpg"
-                                                    style="display: none"></a>
-                                                <a href="javascript:void(0)" class="count view-video" data-fancybox
-                                                    data-type="iframe"
-                                                    data-src="https://www.youtube.com/watch?v=nFd-_Q7fpxE">
-                                                    <img src="images/icons/camera.svg" alt="icon" class="icon">
-                                                </a>
-                                            </div>
-                                            <div class="btn-wished">
-                                                <img src="images/icons/icon-wishlist.svg" alt="icon" class="icon">
-                                            </div>
-                                        </div>
+                                        
+                                        
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
                                     <div class="content-top">
-                                        <div class="rating">
-                                            <ul class="list-star">
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                            </ul>
-                                            <div class="rate">
-                                                <div class="total-rate">5</div>
-                                                <div class="review">(1.100)</div>
-                                            </div>
-                                        </div>
                                     </div>
                                     <div class="tour-title h5">
-                                        <a href="toursingle1.html" class="link multi-ellipsis">Washington DC Monuments
-                                            and History Tour</a>
+                                        Washington DC Monuments
+                                            and History Tour
                                     </div>
                                     <div class="content-info-middle">
                                         <div class="info person">
@@ -1320,61 +1307,19 @@ function copyShareLink() {
                             <div class="item hover-img">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
-                                        <a href="toursingle1.html" class="image-link">
+                                        
                                             <img src="images/locations/tour-74.jpg" alt="London Exploration Tour">
-                                        </a>
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Featured</div>
-                                                <a href="javascript:void(0)" class="count image"
-                                                    data-fancybox="gallery15"
-                                                    data-src="https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/topic-london-gettyimages-760251843-feature?_a=BAVAZGID0">
-                                                    <img src="images/icons/picture.svg" alt="icon" class="icon">
-                                                    <span class="total-image">5</span>
-                                                </a>
-                                                <a data-fancybox="gallery15"
-                                                    data-src="../www.visitlondon.com/-/media/images/london/visit/things-to-do/nightlife/tower-bridge-at-night1920x1080e185.png?mw=800&amp;rev=743f319d95bf47638fe287a5322c115c&amp;hash=4EE2C2E9D2540601359FE846DC4B55C0"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery15"
-                                                    data-src="../thanhnien.mediacdn.vn/Uploaded/thuthao/2016_02_27/london-england-credit-shutterstock_UUDGb269.jpg?width=500"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery15"
-                                                    data-src="../mia.vn/media/uploads/blog-du-lich/kinh-nghiem-du-lich-london-1-1726396263.jpg"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery15"
-                                                    data-src="../mia.vn/media/uploads/blog-du-lich/kinh-nghiem-du-lich-london-2-1726396263.jpg"
-                                                    style="display: none"></a>
-                                                <a href="javascript:void(0)" class="count view-video" data-fancybox
-                                                    data-type="iframe"
-                                                    data-src="https://www.youtube.com/watch?v=jmoPo11ktN4">
-                                                    <img src="images/icons/camera.svg" alt="icon" class="icon">
-                                                </a>
-                                            </div>
-                                            <div class="btn-wished">
-                                                <img src="images/icons/icon-wishlist.svg" alt="icon" class="icon">
-                                            </div>
-                                        </div>
+                                        
+                                        
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
                                     <div class="content-top">
-                                        <div class="rating">
-                                            <ul class="list-star">
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                            </ul>
-                                            <div class="rate">
-                                                <div class="total-rate">5</div>
-                                                <div class="review">(1.100)</div>
-                                            </div>
-                                        </div>
+                                        
                                     </div>
                                     <div class="tour-title h5">
-                                        <a href="toursingle1.html" class="link multi-ellipsis">London Icons: Historic
-                                            and Modern Fusion</a>
+                                        London Icons: Historic
+                                            and Modern Fusion
                                     </div>
                                     <div class="content-info-middle">
                                         <div class="info person">
@@ -1400,61 +1345,19 @@ function copyShareLink() {
                             <div class="item hover-img">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
-                                        <a href="toursingle1.html" class="image-link">
+                                        
                                             <img src="images/locations/tour-75.jpg" alt="London Exploration Tour">
-                                        </a>
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Featured</div>
-                                                <a href="javascript:void(0)" class="count image"
-                                                    data-fancybox="gallery15"
-                                                    data-src="https://res.cloudinary.com/aenetworks/image/upload/c_fill,ar_2,w_3840,h_1920,g_auto/dpr_auto/f_auto/q_auto:eco/v1/topic-london-gettyimages-760251843-feature?_a=BAVAZGID0">
-                                                    <img src="images/icons/picture.svg" alt="icon" class="icon">
-                                                    <span class="total-image">5</span>
-                                                </a>
-                                                <a data-fancybox="gallery15"
-                                                    data-src="../www.visitlondon.com/-/media/images/london/visit/things-to-do/nightlife/tower-bridge-at-night1920x1080e185.png?mw=800&amp;rev=743f319d95bf47638fe287a5322c115c&amp;hash=4EE2C2E9D2540601359FE846DC4B55C0"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery15"
-                                                    data-src="../thanhnien.mediacdn.vn/Uploaded/thuthao/2016_02_27/london-england-credit-shutterstock_UUDGb269.jpg?width=500"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery15"
-                                                    data-src="../mia.vn/media/uploads/blog-du-lich/kinh-nghiem-du-lich-london-1-1726396263.jpg"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery15"
-                                                    data-src="../mia.vn/media/uploads/blog-du-lich/kinh-nghiem-du-lich-london-2-1726396263.jpg"
-                                                    style="display: none"></a>
-                                                <a href="javascript:void(0)" class="count view-video" data-fancybox
-                                                    data-type="iframe"
-                                                    data-src="https://www.youtube.com/watch?v=jmoPo11ktN4">
-                                                    <img src="images/icons/camera.svg" alt="icon" class="icon">
-                                                </a>
-                                            </div>
-                                            <div class="btn-wished">
-                                                <img src="images/icons/icon-wishlist.svg" alt="icon" class="icon">
-                                            </div>
-                                        </div>
+                                       
+                                        
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
                                     <div class="content-top">
-                                        <div class="rating">
-                                            <ul class="list-star">
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                            </ul>
-                                            <div class="rate">
-                                                <div class="total-rate">5</div>
-                                                <div class="review">(1.100)</div>
-                                            </div>
-                                        </div>
+                                        
                                     </div>
                                     <div class="tour-title h5">
-                                        <a href="toursingle1.html" class="link multi-ellipsis">Ha Noi Icons: Historic
-                                            and Modern Fusion</a>
+                                        Ha Noi Icons: Historic
+                                            and Modern Fusion
                                     </div>
                                     <div class="content-info-middle">
                                         <div class="info person">

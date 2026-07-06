@@ -305,6 +305,37 @@ textarea {
     animation: pulse-blue 2s infinite;
 }
 
+.flat-recommended .swiper-slide .item {
+    position: relative;
+    overflow: hidden;
+}
+
+.flat-recommended .swiper-slide .item::before {
+    content: "";
+    position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.flat-recommended .swiper-slide .item::after {
+    content: "Coming Soon";
+    position: absolute;
+  top: 85%;
+    left: 50%;
+  transform: translate(-50%, -50%);
+    color:#C96A37;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+    text-transform: uppercase;
+  text-shadow: 0 3px 12px #F0E7D2;
+    z-index: 5;
+    pointer-events: none;
+  white-space: nowrap;
+}
+
 .instagram-icon{
     background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
     animation: pulse-instagram 2s infinite;
