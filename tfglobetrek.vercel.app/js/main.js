@@ -301,841 +301,7 @@
     minAge: 10,
     contact: "+123 456 7890",
     languages: ["English", "Vietnamese"],
-    calendarData: {
-      "2025-12-03": {
-        times: ["7:00"],
-        prices: {
-          adult: 80,
-          children: 40,
-        },
-      },
-      "2025-12-04": {
-        times: ["10:00", "15:00", "8:00"],
-        prices: {
-          adult: 99,
-          children: 49,
-        },
-      },
-      "2025-12-07": {
-        times: ["15:00"],
-        prices: {
-          adult: 69,
-          children: 34,
-        },
-      },
-      "2025-12-10": {
-        times: ["13:00"],
-        prices: {
-          adult: 80,
-          children: 40,
-        },
-      },
-      "2025-12-12": {
-        times: ["7:00"],
-        prices: {
-          adult: 99,
-          children: 49,
-        },
-      },
-      "2025-12-20": {
-        times: ["10:00"],
-        prices: {
-          adult: 120,
-          children: 60,
-        },
-      },
-      "2025-12-25": {
-        times: ["15:00", "7:00"],
-        prices: {
-          adult: 150,
-          children: 75,
-        },
-      },
-      "2026-01-02": {
-        times: ["13:00", "15:00"],
-        prices: {
-          adult: 90,
-          children: 45,
-        },
-      },
-      "2026-01-05": {
-        times: ["11:00", "14:00"],
-        prices: {
-          adult: 95,
-          children: 47,
-        },
-      },
-      "2026-01-10": {
-        times: ["9:00"],
-        prices: {
-          adult: 110,
-          children: 55,
-        },
-      },
-      "2026-01-15": {
-        times: ["11:00", "12:00", "13:00", "8:00"],
-        prices: {
-          adult: 130,
-          children: 65,
-        },
-      },
-      "2026-02-01": {
-        times: ["10:00", "15:00", "8:00"],
-        prices: {
-          adult: 85,
-          children: 42,
-        },
-      },
-      "2026-02-14": {
-        times: ["12:00"],
-        prices: {
-          adult: 160,
-          children: 80,
-        },
-      },
-      "2026-02-20": {
-        times: ["11:00", "12:00", "7:00"],
-        prices: {
-          adult: 100,
-          children: 50,
-        },
-      },
-      "2026-03-05": {
-        times: ["10:00", "15:00", "7:00", "8:00"],
-        prices: {
-          adult: 105,
-          children: 52,
-        },
-      },
-      "2026-03-10": {
-        times: ["10:00", "12:00", "15:00"],
-        prices: {
-          adult: 115,
-          children: 57,
-        },
-      },
-      "2026-03-25": {
-        times: ["7:00"],
-        prices: {
-          adult: 140,
-          children: 70,
-        },
-      },
-      "2026-04-01": {
-        times: ["11:00", "8:00"],
-        prices: {
-          adult: 120,
-          children: 60,
-        },
-      },
-      "2026-04-30": {
-        times: ["13:00", "8:00"],
-        prices: {
-          adult: 180,
-          children: 90,
-        },
-      },
-      "2026-05-03": {
-        times: ["12:00", "14:00", "8:00"],
-        prices: {
-          adult: 55,
-          children: 27,
-        },
-      },
-      "2026-05-07": {
-        times: ["10:00", "12:00", "15:00"],
-        prices: {
-          adult: 197,
-          children: 98,
-        },
-      },
-      "2026-05-08": {
-        times: ["11:00", "8:00", "9:00"],
-        prices: {
-          adult: 81,
-          children: 40,
-        },
-      },
-      "2026-05-15": {
-        times: ["14:00", "9:00"],
-        prices: {
-          adult: 65,
-          children: 32,
-        },
-      },
-      "2026-05-21": {
-        times: ["10:00", "11:00", "12:00", "9:00"],
-        prices: {
-          adult: 110,
-          children: 55,
-        },
-      },
-      "2026-05-26": {
-        times: ["10:00"],
-        prices: {
-          adult: 78,
-          children: 39,
-        },
-      },
-      "2026-05-27": {
-        times: ["12:00"],
-        prices: {
-          adult: 131,
-          children: 65,
-        },
-      },
-      "2026-06-08": {
-        times: ["11:00", "14:00", "15:00", "8:00"],
-        prices: {
-          adult: 81,
-          children: 40,
-        },
-      },
-      "2026-06-19": {
-        times: ["10:00", "14:00", "15:00"],
-        prices: {
-          adult: 200,
-          children: 100,
-        },
-      },
-      "2026-06-24": {
-        times: ["11:00", "13:00", "8:00", "9:00"],
-        prices: {
-          adult: 200,
-          children: 100,
-        },
-      },
-      "2026-06-25": {
-        times: ["13:00", "15:00", "9:00"],
-        prices: {
-          adult: 131,
-          children: 65,
-        },
-      },
-      "2026-06-27": {
-        times: ["14:00", "9:00"],
-        prices: {
-          adult: 77,
-          children: 38,
-        },
-      },
-      "2026-06-28": {
-        times: ["7:00"],
-        prices: {
-          adult: 160,
-          children: 80,
-        },
-      },
-      "2026-07-09": {
-        times: ["9:00"],
-        prices: {
-          adult: 146,
-          children: 73,
-        },
-      },
-      "2026-07-11": {
-        times: ["13:00", "8:00"],
-        prices: {
-          adult: 183,
-          children: 91,
-        },
-      },
-      "2026-07-14": {
-        times: ["11:00", "13:00", "14:00", "9:00"],
-        prices: {
-          adult: 89,
-          children: 44,
-        },
-      },
-      "2026-08-05": {
-        times: ["8:00"],
-        prices: {
-          adult: 142,
-          children: 71,
-        },
-      },
-      "2026-08-10": {
-        times: ["12:00", "8:00", "9:00"],
-        prices: {
-          adult: 150,
-          children: 75,
-        },
-      },
-      "2026-08-24": {
-        times: ["12:00", "14:00", "7:00", "9:00"],
-        prices: {
-          adult: 108,
-          children: 54,
-        },
-      },
-      "2026-08-26": {
-        times: ["11:00", "15:00", "9:00"],
-        prices: {
-          adult: 194,
-          children: 97,
-        },
-      },
-      "2026-09-09": {
-        times: ["11:00"],
-        prices: {
-          adult: 65,
-          children: 32,
-        },
-      },
-      "2026-09-17": {
-        times: ["12:00", "9:00"],
-        prices: {
-          adult: 144,
-          children: 72,
-        },
-      },
-      "2026-10-01": {
-        times: ["15:00", "7:00"],
-        prices: {
-          adult: 190,
-          children: 95,
-        },
-      },
-      "2026-10-09": {
-        times: ["14:00", "15:00", "7:00"],
-        prices: {
-          adult: 200,
-          children: 100,
-        },
-      },
-      "2026-10-15": {
-        times: ["10:00", "11:00", "7:00"],
-        prices: {
-          adult: 129,
-          children: 64,
-        },
-      },
-      "2026-10-28": {
-        times: ["15:00", "8:00"],
-        prices: {
-          adult: 147,
-          children: 73,
-        },
-      },
-      "2026-11-10": {
-        times: ["12:00", "15:00", "8:00", "9:00"],
-        prices: {
-          adult: 170,
-          children: 85,
-        },
-      },
-      "2026-11-13": {
-        times: ["11:00", "14:00", "15:00", "9:00"],
-        prices: {
-          adult: 79,
-          children: 39,
-        },
-      },
-      "2026-11-14": {
-        times: ["10:00", "12:00", "15:00", "9:00"],
-        prices: {
-          adult: 99,
-          children: 49,
-        },
-      },
-      "2026-12-01": {
-        times: ["10:00", "11:00", "12:00", "14:00"],
-        prices: {
-          adult: 154,
-          children: 77,
-        },
-      },
-      "2026-12-09": {
-        times: ["10:00"],
-        prices: {
-          adult: 156,
-          children: 78,
-        },
-      },
-      "2026-12-13": {
-        times: ["12:00", "8:00"],
-        prices: {
-          adult: 186,
-          children: 93,
-        },
-      },
-      "2026-12-14": {
-        times: ["15:00"],
-        prices: {
-          adult: 199,
-          children: 99,
-        },
-      },
-      "2026-12-16": {
-        times: ["10:00", "7:00"],
-        prices: {
-          adult: 100,
-          children: 50,
-        },
-      },
-      "2026-12-22": {
-        times: ["7:00"],
-        prices: {
-          adult: 124,
-          children: 62,
-        },
-      },
-      "2027-01-24": {
-        times: ["7:00", "8:00"],
-        prices: {
-          adult: 179,
-          children: 89,
-        },
-      },
-      "2027-02-07": {
-        times: ["10:00", "8:00", "9:00"],
-        prices: {
-          adult: 103,
-          children: 51,
-        },
-      },
-      "2027-02-09": {
-        times: ["10:00", "11:00", "12:00", "9:00"],
-        prices: {
-          adult: 180,
-          children: 90,
-        },
-      },
-      "2027-02-14": {
-        times: ["10:00", "13:00", "14:00", "15:00"],
-        prices: {
-          adult: 170,
-          children: 85,
-        },
-      },
-      "2027-02-17": {
-        times: ["15:00", "8:00"],
-        prices: {
-          adult: 163,
-          children: 81,
-        },
-      },
-      "2027-02-25": {
-        times: ["10:00", "12:00", "13:00", "14:00"],
-        prices: {
-          adult: 67,
-          children: 33,
-        },
-      },
-      "2027-03-14": {
-        times: ["8:00"],
-        prices: {
-          adult: 130,
-          children: 65,
-        },
-      },
-      "2027-03-19": {
-        times: ["13:00"],
-        prices: {
-          adult: 170,
-          children: 85,
-        },
-      },
-      "2027-03-23": {
-        times: ["10:00", "15:00", "8:00"],
-        prices: {
-          adult: 74,
-          children: 37,
-        },
-      },
-      "2027-03-28": {
-        times: ["14:00", "15:00"],
-        prices: {
-          adult: 119,
-          children: 59,
-        },
-      },
-      "2027-03-30": {
-        times: ["13:00", "9:00"],
-        prices: {
-          adult: 52,
-          children: 26,
-        },
-      },
-      "2027-04-03": {
-        times: ["10:00", "13:00", "14:00"],
-        prices: {
-          adult: 82,
-          children: 41,
-        },
-      },
-      "2027-04-07": {
-        times: ["14:00"],
-        prices: {
-          adult: 139,
-          children: 69,
-        },
-      },
-      "2027-04-10": {
-        times: ["7:00"],
-        prices: {
-          adult: 91,
-          children: 45,
-        },
-      },
-      "2027-04-14": {
-        times: ["8:00"],
-        prices: {
-          adult: 53,
-          children: 26,
-        },
-      },
-      "2027-04-15": {
-        times: ["13:00", "9:00"],
-        prices: {
-          adult: 191,
-          children: 95,
-        },
-      },
-      "2027-04-16": {
-        times: ["10:00", "13:00", "14:00", "15:00"],
-        prices: {
-          adult: 59,
-          children: 29,
-        },
-      },
-      "2027-04-17": {
-        times: ["9:00"],
-        prices: {
-          adult: 199,
-          children: 99,
-        },
-      },
-      "2027-04-21": {
-        times: ["10:00", "13:00", "7:00", "9:00"],
-        prices: {
-          adult: 158,
-          children: 79,
-        },
-      },
-      "2027-04-27": {
-        times: ["13:00", "14:00", "8:00"],
-        prices: {
-          adult: 199,
-          children: 99,
-        },
-      },
-      "2027-05-01": {
-        times: ["10:00", "11:00"],
-        prices: {
-          adult: 72,
-          children: 36,
-        },
-      },
-      "2027-05-13": {
-        times: ["15:00"],
-        prices: {
-          adult: 118,
-          children: 59,
-        },
-      },
-      "2027-05-17": {
-        times: ["12:00"],
-        prices: {
-          adult: 162,
-          children: 81,
-        },
-      },
-      "2027-05-22": {
-        times: ["7:00"],
-        prices: {
-          adult: 117,
-          children: 58,
-        },
-      },
-      "2027-05-26": {
-        times: ["11:00", "15:00", "7:00", "9:00"],
-        prices: {
-          adult: 147,
-          children: 73,
-        },
-      },
-      "2027-06-03": {
-        times: ["9:00"],
-        prices: {
-          adult: 164,
-          children: 82,
-        },
-      },
-      "2027-06-07": {
-        times: ["8:00"],
-        prices: {
-          adult: 70,
-          children: 35,
-        },
-      },
-      "2027-06-14": {
-        times: ["13:00", "8:00"],
-        prices: {
-          adult: 193,
-          children: 96,
-        },
-      },
-      "2027-06-19": {
-        times: ["7:00", "8:00"],
-        prices: {
-          adult: 137,
-          children: 68,
-        },
-      },
-      "2027-06-23": {
-        times: ["12:00", "15:00", "8:00", "9:00"],
-        prices: {
-          adult: 179,
-          children: 89,
-        },
-      },
-      "2027-06-27": {
-        times: ["10:00", "11:00", "15:00"],
-        prices: {
-          adult: 172,
-          children: 86,
-        },
-      },
-      "2027-07-04": {
-        times: ["11:00", "14:00"],
-        prices: {
-          adult: 81,
-          children: 40,
-        },
-      },
-      "2027-07-09": {
-        times: ["10:00", "7:00", "8:00"],
-        prices: {
-          adult: 165,
-          children: 82,
-        },
-      },
-      "2027-07-18": {
-        times: ["8:00"],
-        prices: {
-          adult: 170,
-          children: 85,
-        },
-      },
-      "2027-07-19": {
-        times: ["11:00", "15:00"],
-        prices: {
-          adult: 85,
-          children: 42,
-        },
-      },
-      "2027-07-25": {
-        times: ["12:00", "8:00"],
-        prices: {
-          adult: 189,
-          children: 94,
-        },
-      },
-      "2027-07-27": {
-        times: ["11:00", "12:00"],
-        prices: {
-          adult: 128,
-          children: 64,
-        },
-      },
-      "2027-08-03": {
-        times: ["11:00", "14:00"],
-        prices: {
-          adult: 105,
-          children: 52,
-        },
-      },
-      "2027-08-04": {
-        times: ["15:00"],
-        prices: {
-          adult: 161,
-          children: 80,
-        },
-      },
-      "2027-08-05": {
-        times: ["14:00", "8:00", "9:00"],
-        prices: {
-          adult: 190,
-          children: 95,
-        },
-      },
-      "2027-08-06": {
-        times: ["8:00"],
-        prices: {
-          adult: 196,
-          children: 98,
-        },
-      },
-      "2027-08-10": {
-        times: ["11:00", "15:00"],
-        prices: {
-          adult: 136,
-          children: 68,
-        },
-      },
-      "2027-08-14": {
-        times: ["10:00", "12:00"],
-        prices: {
-          adult: 166,
-          children: 83,
-        },
-      },
-      "2027-08-21": {
-        times: ["14:00", "15:00", "9:00"],
-        prices: {
-          adult: 190,
-          children: 95,
-        },
-      },
-      "2027-08-22": {
-        times: ["8:00"],
-        prices: {
-          adult: 182,
-          children: 91,
-        },
-      },
-      "2027-08-27": {
-        times: ["11:00", "14:00", "7:00", "9:00"],
-        prices: {
-          adult: 136,
-          children: 68,
-        },
-      },
-      "2027-08-30": {
-        times: ["11:00", "9:00"],
-        prices: {
-          adult: 123,
-          children: 61,
-        },
-      },
-      "2027-09-07": {
-        times: ["11:00", "13:00", "15:00", "7:00"],
-        prices: {
-          adult: 156,
-          children: 78,
-        },
-      },
-      "2027-09-24": {
-        times: ["8:00"],
-        prices: {
-          adult: 73,
-          children: 36,
-        },
-      },
-      "2027-09-27": {
-        times: ["15:00", "7:00"],
-        prices: {
-          adult: 93,
-          children: 46,
-        },
-      },
-      "2027-09-29": {
-        times: ["10:00", "15:00", "9:00"],
-        prices: {
-          adult: 66,
-          children: 33,
-        },
-      },
-      "2027-10-01": {
-        times: ["11:00", "7:00"],
-        prices: {
-          adult: 162,
-          children: 81,
-        },
-      },
-      "2027-10-08": {
-        times: ["12:00", "7:00", "8:00"],
-        prices: {
-          adult: 87,
-          children: 43,
-        },
-      },
-      "2027-10-15": {
-        times: ["12:00", "8:00"],
-        prices: {
-          adult: 98,
-          children: 49,
-        },
-      },
-      "2027-10-16": {
-        times: ["10:00", "13:00", "8:00", "9:00"],
-        prices: {
-          adult: 69,
-          children: 34,
-        },
-      },
-      "2027-10-17": {
-        times: ["13:00", "7:00"],
-        prices: {
-          adult: 52,
-          children: 26,
-        },
-      },
-      "2027-11-18": {
-        times: ["12:00", "13:00"],
-        prices: {
-          adult: 71,
-          children: 35,
-        },
-      },
-      "2027-11-21": {
-        times: ["11:00", "9:00"],
-        prices: {
-          adult: 170,
-          children: 85,
-        },
-      },
-      "2027-12-01": {
-        times: ["13:00"],
-        prices: {
-          adult: 184,
-          children: 92,
-        },
-      },
-      "2027-12-16": {
-        times: ["14:00"],
-        prices: {
-          adult: 190,
-          children: 95,
-        },
-      },
-      "2027-12-18": {
-        times: ["10:00", "14:00"],
-        prices: {
-          adult: 144,
-          children: 72,
-        },
-      },
-      "2027-12-19": {
-        times: ["10:00", "11:00", "8:00"],
-        prices: {
-          adult: 58,
-          children: 29,
-        },
-      },
-      "2027-12-26": {
-        times: ["10:00"],
-        prices: {
-          adult: 50,
-          children: 25,
-        },
-      },
-      "2027-12-27": {
-        times: ["11:00", "12:00", "13:00", "7:00"],
-        prices: {
-          adult: 143,
-          children: 71,
-        },
-      },
-      "2027-12-28": {
-        times: ["12:00", "13:00", "15:00"],
-        prices: {
-          adult: 132,
-          children: 66,
-        },
-      },
-    },
+    calendarData: {},
     reviewData: [
       {
         location: 5,
@@ -1164,8 +330,33 @@
     ],
   };
 
+  if (/toursingle1\.html$/i.test(window.location.pathname)) {
+    tour_data_detail.place = "Ladhak";
+    tour_data_detail.maxGuest = 10;
+    tour_data_detail.minAge = 18;
+    tour_data_detail.contact = "+91 7010356556";
+    tour_data_detail.languages = ["Tamil", "English", "Hindi", "Urdu"];
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    let currentDate = new Date();
+    const lockSeptember2026 = /toursingle1\.html$/i.test(window.location.pathname);
+    const fixedYear = 2026;
+    const fixedMonth = 8;
+    const fixedStartDay = 1;
+    const fixedEndDay = 10;
+
+    function isFixedSelectedDate(year, month, day) {
+      return (
+        year === fixedYear &&
+        month === fixedMonth &&
+        day >= fixedStartDay &&
+        day <= fixedEndDay
+      );
+    }
+
+    let currentDate = lockSeptember2026
+      ? new Date(fixedYear, fixedMonth, 1)
+      : new Date();
     let activeDate = null;
 
     function getDayData(dateStr) {
@@ -1189,11 +380,10 @@
     const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
     function renderCalendar() {
-      const year = currentDate.getFullYear();
-      const month = currentDate.getMonth();
+      const year = lockSeptember2026 ? fixedYear : currentDate.getFullYear();
+      const month = lockSeptember2026 ? fixedMonth : currentDate.getMonth();
       const firstDayOfMonth = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const daysInPrevMonth = new Date(year, month, 0).getDate();
 
       const monthNames = [
         "January",
@@ -1220,15 +410,13 @@
       if (!daysGrid) return;
       daysGrid.innerHTML = "";
 
-      // Previous month
+      // Leading placeholders
       for (let i = firstDayOfMonth - 1; i >= 0; i--) {
-        const day = daysInPrevMonth - i;
-        const date = new Date(year, month - 1, day);
         const dayCell = document.createElement("div");
         dayCell.className = "day-cell empty disabled";
         dayCell.innerHTML = `
-          <div class="day-number">${day}</div>
-          <div class="day-name">${dayNames[date.getDay()]}</div>
+          <div class="day-number"></div>
+          <div class="day-name"></div>
         `;
         daysGrid.appendChild(dayCell);
       }
@@ -1241,13 +429,28 @@
         const dateStr = formatDate(year, month, day);
         const dayData = getDayData(dateStr);
         const isPast = date < today;
+        const isForcedSelected = lockSeptember2026
+          ? isFixedSelectedDate(year, month, day)
+          : false;
 
         const dayCell = document.createElement("div");
         dayCell.className = "day-cell";
 
-        if (isPast) dayCell.classList.add("disabled");
-        if (!isPast && dateStr === todayStr) dayCell.classList.add("today");
+        if (!lockSeptember2026 && isPast) dayCell.classList.add("disabled");
+        if (!lockSeptember2026 && !isPast && dateStr === todayStr)
+          dayCell.classList.add("today");
         if (!isPast && activeDate === dateStr) dayCell.classList.add("active");
+
+        if (lockSeptember2026) {
+          if (isForcedSelected) {
+            dayCell.classList.add("active");
+            dayCell.style.backgroundColor = "var(--primary-color)";
+            dayCell.style.borderColor = "var(--primary-color)";
+            dayCell.style.color = "#ffffff";
+          } else {
+            dayCell.classList.add("disabled");
+          }
+        }
 
         if (!isPast && dayData) {
           const adultPrice = dayData.prices?.adult || 0;
@@ -1262,7 +465,7 @@
           `;
         }
 
-        if (!isPast && dayData) {
+        if ((!lockSeptember2026 && !isPast && dayData) || (lockSeptember2026 && isForcedSelected)) {
           dayCell.onclick = () => {
             document
               .querySelectorAll(".day-cell.active")
@@ -1274,6 +477,12 @@
             activeDate = dateStr;
             dayCell.classList.add("active");
 
+            if (lockSeptember2026) {
+              dayCell.style.backgroundColor = "var(--primary-color)";
+              dayCell.style.borderColor = "var(--primary-color)";
+              dayCell.style.color = "#ffffff";
+            }
+
             if (dayData?.prices) {
               window.updatePriceFromCalendar(dateStr, dayData.prices);
             }
@@ -1283,26 +492,27 @@
         daysGrid.appendChild(dayCell);
       }
 
-      // Next month
+      // Trailing placeholders
       const totalCells = firstDayOfMonth + daysInMonth;
       const remainingCells = (7 - (totalCells % 7)) % 7;
       for (let i = 1; i <= remainingCells; i++) {
-        const date = new Date(year, month + 1, i);
         const dayCell = document.createElement("div");
         dayCell.className = "day-cell empty disabled";
         dayCell.innerHTML = `
-          <div class="day-number">${i}</div>
-          <div class="day-name">${dayNames[date.getDay()]}</div>
+          <div class="day-number"></div>
+          <div class="day-name"></div>
         `;
         daysGrid.appendChild(dayCell);
       }
     }
 
     window.prevMonth = function () {
+      if (lockSeptember2026) return;
       currentDate.setMonth(currentDate.getMonth() - 1);
       renderCalendar();
     };
     window.nextMonth = function () {
+      if (lockSeptember2026) return;
       currentDate.setMonth(currentDate.getMonth() + 1);
       renderCalendar();
     };
@@ -1525,20 +735,40 @@
       const nextBtn = dropdown.querySelector(".next-month");
 
       const isDatepickerForTour = dropdown.classList.contains("datepicker");
+      const lockSeptember2026 =
+        isDatepickerForTour && /toursingle1\.html$/i.test(window.location.pathname);
+      const fixedYear = 2026;
+      const fixedMonth = 8;
+      const fixedStartDay = 1;
+      const fixedEndDay = 10;
+
+      function isFixedSelectedDate(year, month, day) {
+        return (
+          year === fixedYear &&
+          month === fixedMonth &&
+          day >= fixedStartDay &&
+          day <= fixedEndDay
+        );
+      }
 
       if (dateInput && datepickerDays) {
-        let currentDate = new Date();
+        let currentDate = lockSeptember2026
+          ? new Date(fixedYear, fixedMonth, 1)
+          : new Date();
         let selectedDate = null;
 
         // Render calendar
         function renderCalendar(year, month) {
+          if (lockSeptember2026) {
+            year = fixedYear;
+            month = fixedMonth;
+          }
+
           const firstDay = new Date(year, month, 1);
           const lastDay = new Date(year, month + 1, 0);
-          const prevLastDay = new Date(year, month, 0);
 
           const firstDayIndex = firstDay.getDay();
           const lastDate = lastDay.getDate();
-          const prevLastDate = prevLastDay.getDate();
 
           const monthNames = [
             "January",
@@ -1558,34 +788,16 @@
 
           datepickerDays.innerHTML = "";
 
-          // Previous month days
+          // Leading placeholders
           for (let i = firstDayIndex; i > 0; i--) {
             const day = document.createElement("button");
             day.type = "button";
-            const dayNum = prevLastDate - i + 1;
-
             day.className = "datepicker-day other-month";
-            day.textContent = dayNum;
-
-            if (isDatepickerForTour) {
-              const hasTour = hasTourOnDate(year, month - 1, dayNum);
-
-              if (!hasTour) {
-                day.classList.add("disabled");
-                day.style.cursor = "not-allowed";
-                day.style.opacity = "0.4";
-              } else {
-                day.addEventListener("click", (e) => {
-                  e.stopPropagation();
-                  selectDate(new Date(year, month - 1, dayNum));
-                });
-              }
-            } else {
-              day.addEventListener("click", (e) => {
-                e.stopPropagation();
-                selectDate(new Date(year, month - 1, dayNum));
-              });
-            }
+            day.textContent = "";
+            day.classList.add("disabled");
+            day.disabled = true;
+            day.style.cursor = "not-allowed";
+            day.style.opacity = "0.3";
 
             datepickerDays.appendChild(day);
           }
@@ -1603,10 +815,29 @@
             dayDate.setHours(0, 0, 0, 0);
             const isPast = dayDate < today;
             const isToday = dayDate.getTime() === today.getTime();
+            const isForcedSelected = lockSeptember2026
+              ? isFixedSelectedDate(year, month, i)
+              : false;
 
             day.textContent = i;
 
-            if (isDatepickerForTour) {
+            if (lockSeptember2026) {
+              if (isForcedSelected) {
+                day.classList.add("selected");
+                day.style.backgroundColor = "var(--primary-color)";
+                day.style.borderColor = "var(--primary-color)";
+                day.style.color = "#ffffff";
+                day.addEventListener("click", (e) => {
+                  e.stopPropagation();
+                  selectDate(new Date(year, month, i));
+                });
+              } else {
+                day.classList.add("disabled");
+                day.disabled = true;
+                day.style.cursor = "not-allowed";
+                day.style.opacity = "0.35";
+              }
+            } else if (isDatepickerForTour) {
               const hasTour = hasTourOnDate(year, month, i);
 
               if ((!hasTour && !isToday) || (isPast && !isToday)) {
@@ -1635,6 +866,7 @@
             }
 
             if (
+              !lockSeptember2026 &&
               i === today.getDate() &&
               month === today.getMonth() &&
               year === today.getFullYear()
@@ -1659,34 +891,18 @@
             datepickerDays.appendChild(day);
           }
 
-          // Next month days
+          // Trailing placeholders
           const remainingDays = 42 - datepickerDays.children.length;
           for (let i = 1; i <= remainingDays; i++) {
             const day = document.createElement("button");
             day.type = "button";
 
             day.className = "datepicker-day other-month";
-            day.textContent = i;
-
-            if (isDatepickerForTour) {
-              const hasTour = hasTourOnDate(year, month + 1, i);
-
-              if (!hasTour) {
-                day.classList.add("disabled");
-                day.style.cursor = "not-allowed";
-                day.style.opacity = "0.4";
-              } else {
-                day.addEventListener("click", (e) => {
-                  e.stopPropagation();
-                  selectDate(new Date(year, month + 1, i));
-                });
-              }
-            } else {
-              day.addEventListener("click", (e) => {
-                e.stopPropagation();
-                selectDate(new Date(year, month + 1, i));
-              });
-            }
+            day.textContent = "";
+            day.classList.add("disabled");
+            day.disabled = true;
+            day.style.cursor = "not-allowed";
+            day.style.opacity = "0.3";
 
             datepickerDays.appendChild(day);
           }
@@ -1725,15 +941,25 @@
         // Navigation
         prevBtn?.addEventListener("click", (e) => {
           e.stopPropagation();
+          if (lockSeptember2026) return;
           currentDate.setMonth(currentDate.getMonth() - 1);
           renderCalendar(currentDate.getFullYear(), currentDate.getMonth());
         });
 
         nextBtn?.addEventListener("click", (e) => {
           e.stopPropagation();
+          if (lockSeptember2026) return;
           currentDate.setMonth(currentDate.getMonth() + 1);
           renderCalendar(currentDate.getFullYear(), currentDate.getMonth());
         });
+
+        if (lockSeptember2026) {
+          if (prevBtn) prevBtn.style.display = "none";
+          if (nextBtn) nextBtn.style.display = "none";
+          dateInput.value = `${String(fixedStartDay).padStart(2, "0")}/${String(
+            fixedMonth + 1,
+          ).padStart(2, "0")}/${fixedYear}`;
+        }
 
         renderCalendar(currentDate.getFullYear(), currentDate.getMonth());
       }
@@ -1797,6 +1023,140 @@
     const bookingForm = document.querySelector(".tf-form-book.booking-form form");
     if (!bookingForm) return;
 
+    function formatINRCurrency(value) {
+      const amount = Number(value) || 0;
+      return `₹${amount.toFixed(2)}`;
+    }
+
+    const isTourSingle1 = /toursingle1\.html$/i.test(window.location.pathname);
+    if (isTourSingle1) {
+      const totalValueElement = bookingForm.querySelector(".tf-total-value");
+      const totalHiddenInput = bookingForm.querySelector(
+        'input[name="total_amount"]',
+      );
+
+      const singleFields = bookingForm.querySelector("#singleRiderFields");
+      const coupleFields = bookingForm.querySelector("#coupleRiderFields");
+      const person2ContactFields = bookingForm.querySelector("#person2ContactFields");
+      const sameAsPerson1 = bookingForm.querySelector("#same_as_person1");
+
+      const singleInputs = bookingForm.querySelectorAll(
+        "#singleRiderFields input",
+      );
+      const coupleInputs = bookingForm.querySelectorAll(
+        "#coupleRiderFields input",
+      );
+      const person2ContactInputs = bookingForm.querySelectorAll(
+        "#person2ContactFields input",
+      );
+
+      function getRiderType() {
+        return (
+          bookingForm.querySelector('input[name="rider_type"]:checked')?.value ||
+          "single"
+        );
+      }
+
+      function setRequired(inputs, isRequired) {
+        inputs.forEach((input) => {
+          input.required = isRequired;
+        });
+      }
+
+      function updateTotalByRiderType() {
+        const total = getRiderType() === "couple" ? 80000 : 50000;
+        if (totalValueElement) {
+          totalValueElement.textContent = formatINRCurrency(total);
+        }
+        if (totalHiddenInput) {
+          totalHiddenInput.value = total.toFixed(2);
+        }
+      }
+
+      function syncContactRequirement() {
+        const showPerson2Contact = !sameAsPerson1?.checked;
+        if (person2ContactFields) {
+          person2ContactFields.style.display = showPerson2Contact
+            ? "block"
+            : "none";
+        }
+        setRequired(person2ContactInputs, showPerson2Contact);
+      }
+
+      function toggleRiderTypeSections() {
+        const riderType = getRiderType();
+        const isSingle = riderType === "single";
+
+        if (singleFields) {
+          singleFields.style.display = isSingle ? "block" : "none";
+        }
+        if (coupleFields) {
+          coupleFields.style.display = isSingle ? "none" : "block";
+        }
+
+        setRequired(singleInputs, isSingle);
+        setRequired(coupleInputs, !isSingle);
+
+        if (isSingle) {
+          setRequired(person2ContactInputs, false);
+        } else {
+          syncContactRequirement();
+        }
+
+        updateTotalByRiderType();
+      }
+
+      bookingForm
+        .querySelectorAll('input[name="rider_type"]')
+        .forEach((radio) => {
+          radio.addEventListener("change", toggleRiderTypeSections);
+        });
+
+      sameAsPerson1?.addEventListener("change", syncContactRequirement);
+
+      toggleRiderTypeSections();
+      updateTotalByRiderType();
+
+      window.getBookingInfo = function () {
+        const formData = new FormData(bookingForm);
+        const riderType = getRiderType();
+
+        return {
+          tourTitle: tour_data_detail.title || "",
+          tourPlace: tour_data_detail.place || "",
+          tourContact: tour_data_detail.contact || "",
+          tourLanguages: (tour_data_detail.languages || []).join(", "),
+          riderType,
+          single: {
+            name: formData.get("single_name") || "",
+            age: formData.get("single_age") || "",
+            location: formData.get("single_location") || "",
+            phone: formData.get("single_phone") || "",
+          },
+          couple: {
+            person1Name: formData.get("person1_name") || "",
+            person1Age: formData.get("person1_age") || "",
+            person2Name: formData.get("person2_name") || "",
+            person2Age: formData.get("person2_age") || "",
+            person1Location: formData.get("person1_location") || "",
+            person1Phone: formData.get("person1_phone") || "",
+            sameAsPerson1: !!formData.get("same_as_person1"),
+            person2Location: formData.get("person2_location") || "",
+            person2Phone: formData.get("person2_phone") || "",
+          },
+          totalAmount: parseFloat(totalHiddenInput?.value) || 0,
+          bookingDate: new Date().toISOString(),
+        };
+      };
+
+      bookingForm.addEventListener("submit", function () {
+        const bookingInfo = window.getBookingInfo();
+        localStorage.setItem("bookingData", JSON.stringify(bookingInfo));
+      });
+
+      return;
+    }
+
     const data = tour_data_detail;
 
     window.PRICES = {
@@ -1855,7 +1215,7 @@
 
     function updateTotal() {
       const total = calculateTotal();
-      totalValueElement.textContent = `$${total.toFixed(2)}`;
+      totalValueElement.textContent = formatINRCurrency(total);
       totalHiddenInput.value = total.toFixed(2);
     }
 
@@ -1941,10 +1301,10 @@
       }
 
       if (valueAdultSpan) {
-        valueAdultSpan.textContent = `$${PRICES.adult.toFixed(2)}`;
+        valueAdultSpan.textContent = formatINRCurrency(PRICES.adult);
       }
       if (valueChildrenSpan) {
-        valueChildrenSpan.textContent = `$${PRICES.children.toFixed(2)}`;
+        valueChildrenSpan.textContent = formatINRCurrency(PRICES.children);
       }
 
       updateTotal();
@@ -2058,19 +1418,19 @@
       // Adult Price
       const adultPriceEl = infoForm.querySelector(".adult-price-value");
       if (adultPriceEl) {
-        adultPriceEl.textContent = `$${(data.adultTotal || 0).toFixed(2)}`;
+        adultPriceEl.textContent = `₹${(data.adultTotal || 0).toFixed(2)}`;
       }
 
       // Children Price
       const childrenPriceEl = infoForm.querySelector(".children-price-value");
       if (childrenPriceEl) {
-        childrenPriceEl.textContent = `$${(data.childrenTotal || 0).toFixed(2)}`;
+        childrenPriceEl.textContent = `₹${(data.childrenTotal || 0).toFixed(2)}`;
       }
 
       // Service Per Booking
       const serviceBookingEl = infoForm.querySelector(".service-booking-value");
       if (serviceBookingEl) {
-        serviceBookingEl.textContent = `$${(
+        serviceBookingEl.textContent = `₹${(
           data.servicePerBookingTotal || 0
         ).toFixed(2)}`;
       }
@@ -2078,14 +1438,14 @@
       // Service Per Person
       const servicePersonEl = infoForm.querySelector(".service-person-value");
       if (servicePersonEl) {
-        servicePersonEl.textContent = `$${(
+        servicePersonEl.textContent = `₹${(
           data.servicePerPersonTotal || 0
         ).toFixed(2)}`;
       }
 
       const totalAmountEls = infoForm.querySelectorAll(".total-amount-value");
       totalAmountEls.forEach((el) => {
-        el.textContent = `$${(data.totalAmount || 0).toFixed(2)}`;
+        el.textContent = `₹${(data.totalAmount || 0).toFixed(2)}`;
       });
     });
   }

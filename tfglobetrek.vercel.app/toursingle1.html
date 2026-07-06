@@ -24,7 +24,192 @@
     <link rel="shortcut icon" href="images/logo/logo.png">
     <link rel="apple-touch-icon-precomposed" href="images/logo/logo.png">
 </head>
+<script>
+    const fixedMonth = 8; // September (0-based)
+const fixedYear = 2026;
 
+function renderCalendar() {
+
+    const daysGrid = document.getElementById("daysGrid");
+    const monthYear = document.getElementById("monthYear");
+
+    monthYear.textContent = "September 2026";
+
+    daysGrid.innerHTML = "";
+
+    const firstDay = new Date(fixedYear, fixedMonth, 1).getDay();
+    const totalDays = new Date(fixedYear, fixedMonth + 1, 0).getDate();
+
+    // Empty cells before Sep 1
+    for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement("div");
+        empty.classList.add("empty-day");
+        daysGrid.appendChild(empty);
+    }
+
+    // September Dates
+    for (let day = 1; day <= totalDays; day++) {
+
+        const cell = document.createElement("div");
+        cell.classList.add("calendar-day");
+
+        // Highlight Sep 1 - Sep 10
+        if (day >= 1 && day <= 10) {
+
+            cell.classList.add("selected-range");
+
+            if (day === 1) {
+                cell.classList.add("selected-start");
+            }
+
+            if (day === 10) {
+                cell.classList.add("selected-end");
+            }
+        }
+
+        cell.innerHTML = `
+            <div class="day-number">${day}</div>
+        `;
+
+        daysGrid.appendChild(cell);
+    }
+}
+
+renderCalendar();
+function shareWhatsApp() {
+
+    const url = window.location.href;
+    const text = "Check out this tour: " + url;
+
+    window.open(
+        "https://api.whatsapp.com/send?text=" + encodeURIComponent(text),
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+function shareFacebook() {
+
+    const url = window.location.href;
+
+    window.open(
+        "https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent(url),
+        "_blank",
+        "noopener,noreferrer"
+    );
+}
+
+function shareEmail() {
+
+    const url = window.location.href;
+    const subject = "Check out this tour";
+    const body = "I found this tour and thought you might like it:%0A%0A" + url;
+
+    window.location.href =
+        "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + body;
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const shareInput = document.getElementById("shareLink");
+    const whatsappBtn = document.getElementById("shareWhatsapp");
+    const facebookBtn = document.getElementById("shareFacebook");
+    const emailBtn = document.getElementById("shareEmail");
+
+    if (shareInput) {
+        shareInput.value = window.location.href;
+    }
+
+    if (whatsappBtn) {
+        whatsappBtn.addEventListener("click", shareWhatsApp);
+    }
+
+    if (facebookBtn) {
+        facebookBtn.addEventListener("click", shareFacebook);
+    }
+
+    if (emailBtn) {
+        emailBtn.addEventListener("click", shareEmail);
+    }
+});
+
+function copyShareLink() {
+
+    const input = document.getElementById("shareLink");
+    const button = document.querySelector(".btn-copy");
+
+    navigator.clipboard.writeText(input.value);
+
+    input.style.background = "#e8f8ee";
+    input.style.border = "2px solid #25D366";
+
+    button.innerHTML = "Copied ✓";
+    button.style.background = "#25D366";
+
+    setTimeout(() => {
+        input.style.background = "";
+        input.style.border = "";
+
+        button.innerHTML = "Copy";
+        button.style.background = "#000";
+    }, 2000);
+}
+</script>
+<!-- Share Modal -->
+<!-- Share Modal -->
+<div class="modal fade" id="shareModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content share-modal">
+
+            <div class="modal-header border-0">
+                <h4 class="modal-title">Share this Adventure</h4>
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="share-icons">
+                    <button type="button" class="share-circle whatsapp-bg floating-social-icon" id="shareWhatsapp" aria-label="Share on WhatsApp">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+                            <path d="M16 3C8.82 3 3 8.82 3 16c0 2.5.73 4.93 2.1 7L3 29l6.22-2.04A12.9 12.9 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.03 0-4.01-.55-5.73-1.6l-.41-.24-3.69 1.21 1.2-3.59-.27-.43A10.5 10.5 0 1 1 16 26.6zm5.76-7.88c-.31-.15-1.82-.9-2.11-1-.28-.1-.48-.15-.68.16s-.78 1-.96 1.21c-.17.2-.35.23-.66.08-.31-.15-1.29-.47-2.46-1.5-.91-.81-1.53-1.8-1.71-2.11-.18-.31-.02-.48.13-.63.13-.13.31-.35.46-.53.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.25-.6-.5-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.31-1.06 1.03-1.06 2.5s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.13 4.54.72.31 1.29.49 1.73.63.73.23 1.39.2 1.92.12.58-.09 1.82-.74 2.08-1.46.26-.72.26-1.33.18-1.46-.08-.13-.28-.21-.59-.36z"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" class="share-circle facebook-bg floating-social-icon" id="shareFacebook" aria-label="Share on Facebook">f</button>
+
+                    <button type="button" class="share-circle email-bg floating-social-icon" id="shareEmail" aria-label="Share via email">✉️</button>
+
+                </div>
+
+                <div class="copy-box">
+
+                    <input
+                        type="text"
+                        id="shareLink"
+                        class="form-control"
+                        readonly>
+
+                    <button
+                        type="button"
+                        class="btn-copy"
+                        onclick="copyShareLink()">
+
+                        Copy
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
 <body>
     <!-- Loading -->
     <div class="preload preload-container">
@@ -217,9 +402,9 @@
                                     <img src="images/icons/icon-viewmap.svg" alt="icon">
                                     View Map
                                 </a>
-                                <a href="#" class="action-btn">
-                                    <img src="images/icons/icon-share.svg" alt="icon">
-                                    Share
+                                
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#shareModal" class="action-btn">
+                                    <img src="images/icons/icon-share.svg" alt="icon"> Share
                                 </a>
                             </div>
                         </div>
@@ -233,16 +418,6 @@
                                         <a href="#" class="img-style">
                                             <img src="images/locations/tour-50.jpg" alt="img-tour">
                                         </a>
-                                        <div class="group-meta">
-                                            <a href="#" class="tf-btn">
-                                                <span>Show all 5 photo</span>
-                                                <img src="images/icons/picture.svg" alt="Photo" class="icon">
-                                            </a>
-                                            <a href="#" class="tf-btn">
-                                                <span>Watch Video</span>
-                                                <img src="images/icons/camera.svg" alt="Photo" class="icon">
-                                            </a>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -252,16 +427,6 @@
                                         <a href="#" class="img-style">
                                             <img src="images/locations/tour-51.jpg" alt="img-tour">
                                         </a>
-                                        <div class="group-meta">
-                                            <a href="#" class="tf-btn">
-                                                <span>Show all 5 photo</span>
-                                                <img src="images/icons/picture.svg" alt="Photo" class="icon">
-                                            </a>
-                                            <a href="#" class="tf-btn">
-                                                <span>Watch Video</span>
-                                                <img src="images/icons/camera.svg" alt="Photo" class="icon">
-                                            </a>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -271,16 +436,6 @@
                                         <a href="#" class="img-style">
                                             <img src="images/locations/tour-60.jpg" alt="img-tour">
                                         </a>
-                                        <div class="group-meta">
-                                            <a href="#" class="tf-btn">
-                                                <span>Show all 5 photo</span>
-                                                <img src="images/icons/picture.svg" alt="Photo" class="icon">
-                                            </a>
-                                            <a href="#" class="tf-btn">
-                                                <span>Watch Video</span>
-                                                <img src="images/icons/camera.svg" alt="Photo" class="icon">
-                                            </a>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -290,16 +445,6 @@
                                         <a href="#" class="img-style">
                                             <img src="images/locations/tour-53.jpg" alt="img-tour">
                                         </a>
-                                        <div class="group-meta">
-                                            <a href="#" class="tf-btn">
-                                                <span>Show all 5 photo</span>
-                                                <img src="images/icons/picture.svg" alt="Photo" class="icon">
-                                            </a>
-                                            <a href="#" class="tf-btn">
-                                                <span>Watch Video</span>
-                                                <img src="images/icons/camera.svg" alt="Photo" class="icon">
-                                            </a>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -309,16 +454,6 @@
                                         <a href="#" class="img-style">
                                             <img src="images/locations/tour-55.jpg" alt="img-tour">
                                         </a>
-                                        <div class="group-meta">
-                                            <a href="#" class="tf-btn">
-                                                <span>Show all 5 photo</span>
-                                                <img src="images/icons/picture.svg" alt="Photo" class="icon">
-                                            </a>
-                                            <a href="#" class="tf-btn">
-                                                <span>Watch Video</span>
-                                                <img src="images/icons/camera.svg" alt="Photo" class="icon">
-                                            </a>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -337,47 +472,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-xl-8">
-                    <div class="box-property-detail property-specification-item wow animate__animated animate__fadeInUp"
-                        data-wow-duration="1s" data-wow-delay="0.2s">
-                        <ul class="info-box">
-                            <li class="item">
-                                <a href="#" class="box-icon w-56">
-                                    <img src="images/icons/money.svg" alt="icon" class="icon">
-                                </a>
-                                <div class="content">
-                                    <span class="label subtitle">Price</span>
-                                    <div class="value h5">$299</div>
-                                </div>
-                            </li>
-                            <li class="item">
-                                <a href="#" class="box-icon w-56">
-                                    <img src="images/icons/clock-2.svg" alt="icon" class="icon">
-                                </a>
-                                <div class="content">
-                                    <span class="label subtitle">Duration</span>
-                                    <div class="value h5">4 Days</div>
-                                </div>
-                            </li>
-                            <li class="item">
-                                <a href="#" class="box-icon w-56">
-                                    <img src="images/icons/users-2.svg" alt="icon" class="icon">
-                                </a>
-                                <div class="content">
-                                    <span class="label subtitle">People</span>
-                                    <div class="value h5">6</div>
-                                </div>
-                            </li>
-                            <li class="item">
-                                <a href="#" class="box-icon w-56">
-                                    <img src="images/icons/language.svg" alt="icon" class="icon">
-                                </a>
-                                <div class="content">
-                                    <span class="label subtitle">Language</span>
-                                    <div class="value h5 languages-value">No Value</div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
+                    
                     <div class="box-property-detail property-description wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">Tour Overview</div>
@@ -396,6 +491,309 @@
                             Donec vitae urna nulla. Etiam vulputate risus non est commodo,
                             sed feugiat eros sagittis.
                         </p>
+                    </div>
+                    <div class="box-property-detail property-schedule wow animate__animated animate__fadeInUp"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="property-topic mb-6 h3">Tour Plan</div>
+                        <div class="wg-tour-plan">
+                            <ul class="tour-plan-list" id="tour-plan">
+                                <!-- Day 1 -->
+                                <li class="tour-plan-item">
+                                    <a href="#day-1" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-1" aria-expanded="false" aria-controls="day-1">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 1: Arrival and Initial Exploration
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-1" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Arrive at Barcelona - El Prat Airport. A representative
+                                            holding a sign displaying your name will be waiting to
+                                            greet you in the arrivals lounge and transfer you to
+                                            your hotel. Spend the rest of the day at your leisure
+                                            enjoying the highlights of Barcelona. Visit the Old
+                                            Town, enjoy some tapas while soaking up the atmosphere
+                                            of Las Ramblas, or relax on the beach or in a bar
+                                            overlooking the sea at Port Olímpic before your busy day
+                                            of sightseeing tomorrow. Overnight in Barcelona.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-2" class="plan-topic" data-bs-toggle="collapse"
+                                        data-bs-target="#day-2" aria-expanded="false" aria-controls="day-2">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 2: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-2" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-3" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-3" aria-expanded="false" aria-controls="day-3">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 3: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-3" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-4" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-4" aria-expanded="false" aria-controls="day-4">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 4: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-4" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-5" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-5" aria-expanded="false" aria-controls="day-5">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 5: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-5" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-6" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-6" aria-expanded="false" aria-controls="day-6">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 6: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-6" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-7" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-7" aria-expanded="false" aria-controls="day-7">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 7: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-7" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-8" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-8" aria-expanded="false" aria-controls="day-8">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 8: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-8" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-9" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-9" aria-expanded="false" aria-controls="day-9">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 9: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-9" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#day-10" class="plan-topic collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#day-10" aria-expanded="false" aria-controls="day-10">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">
+                                            Day 10: Full Day of Adventure and Sightseeing
+                                        </div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-10" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Wake up to breakfast at the hotel before heading out to
+                                            explore Barcelona with a hop-on hop-off bus tour. Your
+                                            ticket is included and you’ll have access to two routes
+                                            with stops at the most important places and hidden
+                                            corners of Barcelona. There are two routes - East and
+                                            West. The East route takes you on a leisurely drive
+                                            along the coast, stopping by the Barceloneta
+                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
+                                            Forum and many more important, must-see sites. On the
+                                            other hand, the West route heads inland and invites you
+                                            to explore many of Barcelona’s most important monuments,
+                                            including the Joan Miró Foundation, the Olympic Area and
+                                            the National Art Museum all on Mount Montjuic, and even
+                                            makes a stop next to the world-famous Camp Nou football
+                                            stadium. Each route takes about two hours to complete.
+                                            Catch the first bus at 9:00 to make the most of the day.
+                                        </p>
+                                    </div>
+                                </li>
+                                
+                            </ul>
+                        </div>
                     </div>
                     <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
@@ -483,155 +881,6 @@
                                     </li>
                                 </ul>
                             </div>
-                        </div>
-                    </div>
-                    <div class="box-property-detail property-activitties wow animate__animated animate__fadeInUp"
-                        data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic mb-6 h3">Exclude</div>
-                        <div class="wrap-activities tag">
-                            <ul class="">
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/bike.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Cycling</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/mount.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Mountain climbing</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/sticky.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Kayaking</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/camping-2.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Camping</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/fire-2.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Cave exploring</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/wild.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Wildlife watching</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/photograp.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Photography</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/long-dis.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Long-distance travel</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="#" class="tag-item">
-                                        <img src="images/icons/cuisine.svg" alt="icon" class="icon">
-                                        <span class="subtitle text-black font-medium">Cuisine</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="box-property-detail property-schedule wow animate__animated animate__fadeInUp"
-                        data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic mb-6 h3">Tour Plan</div>
-                        <div class="wg-tour-plan">
-                            <ul class="tour-plan-list" id="tour-plan">
-                                <!-- Day 1 -->
-                                <li class="tour-plan-item">
-                                    <a href="#day-1" class="plan-topic collapsed" data-bs-toggle="collapse"
-                                        data-bs-target="#day-1" aria-expanded="false">
-                                        <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">
-                                            Day 1: Arrival and Initial Exploration
-                                        </div>
-                                        <i class="icon icon-CaretDown"></i>
-                                    </a>
-                                    <div class="plan-content collapse" id="day-1" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            Arrive at Barcelona - El Prat Airport. A representative
-                                            holding a sign displaying your name will be waiting to
-                                            greet you in the arrivals lounge and transfer you to
-                                            your hotel. Spend the rest of the day at your leisure
-                                            enjoying the highlights of Barcelona. Visit the Old
-                                            Town, enjoy some tapas while soaking up the atmosphere
-                                            of Las Ramblas, or relax on the beach or in a bar
-                                            overlooking the sea at Port Olímpic before your busy day
-                                            of sightseeing tomorrow. Overnight in Barcelona.
-                                        </p>
-                                    </div>
-                                </li>
-                                <li class="tour-plan-item">
-                                    <a href="#day-2" class="plan-topic" data-bs-toggle="collapse"
-                                        data-bs-target="#day-2" aria-expanded="true">
-                                        <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">
-                                            Day 2: Full Day of Adventure and Sightseeing
-                                        </div>
-                                        <i class="icon icon-CaretDown"></i>
-                                    </a>
-                                    <div class="plan-content collapse" id="day-2" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            Wake up to breakfast at the hotel before heading out to
-                                            explore Barcelona with a hop-on hop-off bus tour. Your
-                                            ticket is included and you’ll have access to two routes
-                                            with stops at the most important places and hidden
-                                            corners of Barcelona. There are two routes - East and
-                                            West. The East route takes you on a leisurely drive
-                                            along the coast, stopping by the Barceloneta
-                                            neighbourhood, the Port Olímpic, Bogatell Beach, the
-                                            Forum and many more important, must-see sites. On the
-                                            other hand, the West route heads inland and invites you
-                                            to explore many of Barcelona’s most important monuments,
-                                            including the Joan Miró Foundation, the Olympic Area and
-                                            the National Art Museum all on Mount Montjuic, and even
-                                            makes a stop next to the world-famous Camp Nou football
-                                            stadium. Each route takes about two hours to complete.
-                                            Catch the first bus at 9:00 to make the most of the day.
-                                        </p>
-                                    </div>
-                                </li>
-                                <!-- Day 3 -->
-                                <li class="tour-plan-item">
-                                    <a href="#day-3" class="plan-topic collapsed" data-bs-toggle="collapse"
-                                        data-bs-target="#day-3" aria-expanded="false">
-                                        <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">
-                                            Day 3: Relaxation and Departure
-                                        </div>
-                                        <i class="icon icon-CaretDown"></i>
-                                    </a>
-                                    <div class="plan-content collapse" id="day-3" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            After breakfast at the hotel, enjoy your final day in
-                                            Spain’s most celebrated tourist destination by visiting
-                                            museums or galleries, purchasing souvenirs to remind you
-                                            of your trip, or by simply strolling through its
-                                            historic and bustling streets and enjoying the
-                                            entertainment provided by the street performers. At the
-                                            indicated time, transfer to the airport. Although it’s
-                                            time to say good-bye to this magnificent city, the
-                                            memories created here will last a lifetime. Breakfast
-                                            included.
-                                        </p>
-                                    </div>
-                                </li>
-                            </ul>
                         </div>
                     </div>
                     <div class="box-property-detail property-calendar wow animate__animated animate__fadeInUp"
@@ -774,500 +1023,11 @@
                             </ul>
                         </div>
                     </div>
-                    <div class="box-property-detail property-customer-reviews wow animate__animated animate__fadeInUp"
-                        data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic mb-6 h3">Customer Reviews</div>
-                        <div class="wg-review-summary" data-max="5">
-                            <div class="rating-summary">
-                                <div class="rating-score">
-                                    <span class="score-value"></span>
-                                    <span class="score-max">/ 5</span>
-                                </div>
-                                <div class="rating justify-content-center">
-                                    <ul class="list-star"></ul>
-                                </div>
-                                <p class="subtitle text-center">
-                                    Based on <span class="rating-count"></span> reviews
-                                </p>
-                            </div>
-                            <div class="rating-breakdown-group tf-grid-layout tf-col-2 sm-col-1">
-                                <!-- LEFT -->
-                                <div class="rating-breakdown">
-                                    <div class="box-breakdown-item" data-key="location">
-                                        <div class="box-head">
-                                            <label class="subtitle">Location</label>
-                                            <div class="rating">
-                                                <ul class="list-star"></ul>
-                                                <div class="rate">
-                                                    <div class="total-rate"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="progress">
-                                            <div class="progress-bar"></div>
-                                        </div>
-                                    </div>
-                                    <div class="box-breakdown-item" data-key="rooms">
-                                        <div class="box-head">
-                                            <label class="subtitle">Rooms</label>
-                                            <div class="rating">
-                                                <ul class="list-star"></ul>
-                                                <div class="rate">
-                                                    <div class="total-rate"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="progress">
-                                            <div class="progress-bar"></div>
-                                        </div>
-                                    </div>
-                                    <div class="box-breakdown-item" data-key="amenities">
-                                        <div class="box-head">
-                                            <label class="subtitle">Amenities</label>
-                                            <div class="rating">
-                                                <ul class="list-star"></ul>
-                                                <div class="rate">
-                                                    <div class="total-rate"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="progress">
-                                            <div class="progress-bar"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- RIGHT -->
-                                <div class="rating-breakdown">
-                                    <div class="box-breakdown-item" data-key="price">
-                                        <div class="box-head">
-                                            <label class="subtitle">Price</label>
-                                            <div class="rating">
-                                                <ul class="list-star"></ul>
-                                                <div class="rate">
-                                                    <div class="total-rate"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="progress">
-                                            <div class="progress-bar"></div>
-                                        </div>
-                                    </div>
-                                    <div class="box-breakdown-item" data-key="services">
-                                        <div class="box-head">
-                                            <label class="subtitle">Services</label>
-                                            <div class="rating">
-                                                <ul class="list-star"></ul>
-                                                <div class="rate">
-                                                    <div class="total-rate"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="progress">
-                                            <div class="progress-bar"></div>
-                                        </div>
-                                    </div>
-                                    <div class="box-breakdown-item" data-key="food">
-                                        <div class="box-head">
-                                            <label class="subtitle">Food</label>
-                                            <div class="rating">
-                                                <ul class="list-star"></ul>
-                                                <div class="rate">
-                                                    <div class="total-rate"></div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="progress">
-                                            <div class="progress-bar"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="wrap-review mt-12 wow animate__animated animate__fadeInUp" data-wow-duration="1s"
-                            data-wow-delay="0.2s">
-                            <ul class="box-review">
-                                <li class="list-review-item">
-                                    <div class="avatar avt-60">
-                                        <img src="images/users/user-1.png" alt="avt">
-                                    </div>
-                                    <div class="content">
-                                        <div class="content-top">
-                                            <div class="inner-left">
-                                                <div class="name">Kathryn Murphy</div>
-                                                <div class="date-post">August 13, 2024</div>
-                                            </div>
-                                            <div class="inner-right rating">
-                                                <ul class="list-star">
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <p class="text-color">
-                                            It's really easy to use and it is exactly what I am
-                                            looking for. A lot of good looking templates & it's
-                                            highly customizable. Live support is helpful, solved my
-                                            issue in no time.
-                                        </p>
-                                        <div class="image-post mt-4 tf-grid-layout tf-col-4 md-col-3 sm-col-2 gap-3">
-                                            <img src="images/locations/tour-82.jpg" alt="image-post"
-                                                class="aspect-5-3 rounded-4">
-                                            <img src="images/locations/tour-83.jpg" alt="image-post"
-                                                class="aspect-5-3 rounded-4">
-                                            <img src="images/locations/tour-84.jpg" alt="image-post"
-                                                class="aspect-5-3 rounded-4">
-                                            <img src="images/locations/tour-51.jpg" alt="image-post"
-                                                class="aspect-5-3 rounded-4">
-                                        </div>
-                                        <div class="action mt-4">
-                                            <div class="d-flex item-center gap-2 action-btn like-btn">
-                                                <img src="images/icons/like.svg" alt="like" class="icon-like">
-                                                <span>Useful</span>
-                                            </div>
-                                            <div class="d-flex item-center gap-2 action-btn unlike-btn">
-                                                <img src="images/icons/unlike.svg" alt="unlike" class="icon-unlike">
-                                                <span>Not helpful</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="list-review-item">
-                                    <div class="avatar avt-60">
-                                        <img src="images/users/user-2.png" alt="avt">
-                                    </div>
-                                    <div class="content">
-                                        <div class="content-top">
-                                            <div class="inner-left">
-                                                <div class="name">Kathryn Murphy</div>
-                                                <div class="date-post">August 13, 2024</div>
-                                            </div>
-                                            <div class="inner-right rating">
-                                                <ul class="list-star">
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <p class="text-color">
-                                            It's really easy to use and it is exactly what I am
-                                            looking for. A lot of good looking templates & it's
-                                            highly customizable. Live support is helpful, solved my
-                                            issue in no time.
-                                        </p>
-                                        <div class="image-post mt-4 tf-grid-layout tf-col-4 md-col-3 sm-col-2 gap-3">
-                                            <img src="images/locations/tour-82.jpg" alt="image-post"
-                                                class="aspect-5-3 rounded-4">
-                                            <img src="images/locations/tour-83.jpg" alt="image-post"
-                                                class="aspect-5-3 rounded-4">
-                                            <img src="images/locations/tour-84.jpg" alt="image-post"
-                                                class="aspect-5-3 rounded-4">
-                                            <img src="images/locations/tour-41.jpg" alt="image-post"
-                                                class="aspect-5-3 rounded-4">
-                                        </div>
-                                        <div class="action mt-4">
-                                            <div class="d-flex item-center gap-2 action-btn like-btn">
-                                                <img src="images/icons/like.svg" alt="like" class="icon-like">
-                                                <span>Useful</span>
-                                            </div>
-                                            <div class="d-flex item-center gap-2 action-btn unlike-btn">
-                                                <img src="images/icons/unlike.svg" alt="unlike" class="icon-unlike">
-                                                <span>Not helpful</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                                <li class="list-review-item">
-                                    <div class="avatar avt-60">
-                                        <img src="images/users/user-3.png" alt="avt">
-                                    </div>
-                                    <div class="content">
-                                        <div class="content-top">
-                                            <div class="inner-left">
-                                                <div class="name">Kathryn Murphy</div>
-                                                <div class="date-post">August 13, 2024</div>
-                                            </div>
-                                            <div class="inner-right rating">
-                                                <ul class="list-star">
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                    <li class="icon icon-star"></li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                        <p class="text-color">
-                                            It's really easy to use and it is exactly what I am
-                                            looking for. A lot of good looking templates & it's
-                                            highly customizable. Live support is helpful, solved my
-                                            issue in no time.
-                                        </p>
-                                        <div class="action mt-4">
-                                            <div class="d-flex item-center gap-2 action-btn like-btn">
-                                                <img src="images/icons/like.svg" alt="like" class="icon-like">
-                                                <span>Useful</span>
-                                            </div>
-                                            <div class="d-flex item-center gap-2 action-btn unlike-btn">
-                                                <img src="images/icons/unlike.svg" alt="unlike" class="icon-unlike">
-                                                <span>Not helpful</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                            <a href="#" class="tf-btn hover-1"> Show more</a>
-                        </div>
-                    </div>
-                    <div class="box-property-detail property-post-comment wow animate__animated animate__fadeInUp"
-                        data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic h3">Add Review</div>
-                        <p class="text-color mt-2">
-                            Your email address will not be published. Required fields are
-                            marked *
-                        </p>
-                        <div class="wrap-form-comment" data-wow-duration="1s" data-wow-delay="0.2s">
-                            <div class="comments">
-                                <div class="respond-comment">
-                                    <form action="#" id="commentForm" class="comment-form form-submit" >
-                                        <!-- Rating Stars Section -->
-                                        <div class="form-wg rating-section">
-                                            <div class="rating-group">
-                                                <div class="rating">
-                                                    <label class="subtitle">Location</label>
-                                                    <ul class="list-star" data-rating="location">
-                                                        <li class="icon icon-star ic-empty" data-value="1"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="2"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="3"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="4"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="5"></li>
-                                                    </ul>
-                                                    <input type="hidden" name="rating_location" id="ratingLocation"
-                                                        value="0">
-                                                </div>
-                                                <div class="rating">
-                                                    <label class="subtitle">Rooms</label>
-                                                    <ul class="list-star" data-rating="rooms">
-                                                        <li class="icon icon-star ic-empty" data-value="1"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="2"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="3"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="4"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="5"></li>
-                                                    </ul>
-                                                    <input type="hidden" name="rating_rooms" id="ratingRooms" value="0">
-                                                </div>
-                                                <div class="rating">
-                                                    <label class="subtitle">Amenities</label>
-                                                    <ul class="list-star" data-rating="amenities">
-                                                        <li class="icon icon-star ic-empty" data-value="1"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="2"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="3"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="4"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="5"></li>
-                                                    </ul>
-                                                    <input type="hidden" name="rating_amenities" id="ratingAmenities"
-                                                        value="0">
-                                                </div>
-                                            </div>
-                                            <div class="rating-group">
-                                                <div class="rating">
-                                                    <label class="subtitle">Price</label>
-                                                    <ul class="list-star" data-rating="price">
-                                                        <li class="icon icon-star ic-empty" data-value="1"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="2"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="3"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="4"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="5"></li>
-                                                    </ul>
-                                                    <input type="hidden" name="rating_price" id="ratingPrice" value="0">
-                                                </div>
-                                                <div class="rating">
-                                                    <label class="subtitle">Services</label>
-                                                    <ul class="list-star" data-rating="services">
-                                                        <li class="icon icon-star ic-empty" data-value="1"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="2"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="3"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="4"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="5"></li>
-                                                    </ul>
-                                                    <input type="hidden" name="rating_services" id="ratingServices"
-                                                        value="0">
-                                                </div>
-                                                <div class="rating">
-                                                    <label class="subtitle">Food</label>
-                                                    <ul class="list-star" data-rating="food">
-                                                        <li class="icon icon-star ic-empty" data-value="1"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="2"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="3"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="4"></li>
-                                                        <li class="icon icon-star ic-empty" data-value="5"></li>
-                                                    </ul>
-                                                    <input type="hidden" name="rating_food" id="ratingFood" value="0">
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-wg group-ip">
-                                            <div>
-                                                <label class="sub-ip"> Name </label>
-                                                <input type="text" class="form-control" id="commentName" name="name"
-                                                    placeholder="Your name" required>
-                                            </div>
-                                            <div>
-                                                <label class="sub-ip"> Email </label>
-                                                <input type="email" class="form-control" id="commentEmail" name="email"
-                                                    placeholder="Your email" required>
-                                            </div>
-                                        </div>
-                                        <div class="form-wg save-in">
-                                            <label class="check-box">
-                                                <input type="checkbox" id="saveInfo" name="save_info"
-                                                    class="tf-checkbox">
-                                                <span class="checkmark subtitle">Save your name, email for the next time
-                                                    review</span>
-                                            </label>
-                                        </div>
-                                        <div class="form-wg add-comment">
-                                            <label class="sub-ip">Review</label>
-                                            <textarea id="commentMessage" name="message" rows="4"
-                                                placeholder="Your review" aria-required="true"></textarea>
-                                        </div>
-                                        <button class="form-wg tf-btn primary hover-1" type="submit">
-                                            <span>Post Comment</span>
-                                        </button>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 <div class="col-xl-4">
                     <div class="sticky-sidebar sidebar-tour wow animate__animated animate__fadeInDown"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="tf-booking-sidebar">
-                            <div class="tf-form-book booking-form">
-                                <form action="https://tfglobetrek.vercel.app/checkout.html" method="get">
-                                    <div class="form-topic h3">Book Your Tour</div>
-                                    <div class="booking-form">
-                                        <!-- Choose Date -->
-                                        <div class="form-group date-post">
-                                            <div class="label h5">Choose date</div>
-                                            <div class="group-select">
-                                                <div class="select-items datepicker">
-                                                    <div class="current">
-                                                        <input type="text" class="date-input" name="tour_date"
-                                                            placeholder="dd/mm/yyyy" readonly>
-                                                        <img src="images/icons/calendar.svg" alt="icon"
-                                                            class="icon-image">
-                                                    </div>
-                                                    <div class="list">
-                                                        <div class="datepicker-header">
-                                                            <button type="button" class="prev-month">
-                                                                <i class="icon icon-CaretLeft"></i>
-                                                            </button>
-                                                            <div class="datepicker-title">November 24</div>
-                                                            <button type="button" class="next-month">
-                                                                <i class="icon icon-CaretRight"></i>
-                                                            </button>
-                                                        </div>
-                                                        <div class="datepicker-weekdays">
-                                                            <div class="datepicker-weekday weekend">Su</div>
-                                                            <div class="datepicker-weekday">Mo</div>
-                                                            <div class="datepicker-weekday">Tu</div>
-                                                            <div class="datepicker-weekday">We</div>
-                                                            <div class="datepicker-weekday">Th</div>
-                                                            <div class="datepicker-weekday">Fr</div>
-                                                            <div class="datepicker-weekday weekend">Sa</div>
-                                                        </div>
-                                                        <div class="datepicker-days"></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <!-- Choose Time -->
-                                        <div class="form-group date-post">
-                                            <div class="label h5">Choose time</div>
-                                            <div class="group-select">
-                                                <div class="select-items">
-                                                    <div class="current">
-                                                        <input type="text" class="select-date" name="tour_time"
-                                                            placeholder="Select" readonly>
-                                                        <i class="icon-image icon-CaretDown"></i>
-                                                    </div>
-                                                    <ul class="list style-01"></ul>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group total-people widget-people-tour">
-                                            <div class="label h5 current">People</div>
-                                            <div class="people-content">
-                                                <!-- Adult Counter -->
-                                                <div class="guest-item style-01">
-                                                    <span class="guest-label"> Adult (12 Years+) </span>
-                                                    <div class="counter">
-                                                        <button type="button" class="minus">−</button>
-                                                        <input type="number" value="0" min="0">
-                                                        <button type="button" class="plus">+</button>
-                                                    </div>
-                                                </div>
-                                                <!-- Children Counter -->
-                                                <div class="guest-item style-01">
-                                                    <span class="guest-label">
-                                                        Children (0-12 Years)
-                                                    </span>
-                                                    <div class="counter">
-                                                        <button type="button" class="minus">−</button>
-                                                        <input type="number" value="0" min="0">
-                                                        <button type="button" class="plus">+</button>
-                                                    </div>
-                                                </div>
-                                                <p class="subtitle gap-4 d-flex item-center">
-                                                    Adult:
-                                                    <span class="value-adult text_primary">0</span>
-                                                    Children:
-                                                    <span class="value-child text_primary">0</span>
-                                                </p>
-                                            </div>
-                                        </div>
-                                        <!-- Extra Services -->
-                                        <div class="form-group extra-services">
-                                            <div class="label h5 current">Add extra services</div>
-                                            <ul class="check-service-list">
-                                                <li>
-                                                    <label class="check-box">
-                                                        <input type="checkbox" id="add_sv_booking" name="add_sv_booking"
-                                                            class="tf-checkbox">
-                                                        <span class="checkmark subtitle">Add Service per booking</span>
-                                                        <span class="value subtitle">$20</span>
-                                                    </label>
-                                                </li>
-                                                <li>
-                                                    <label class="check-box">
-                                                        <input type="checkbox" id="add_sv_person" name="add_sv_person"
-                                                            class="tf-checkbox">
-                                                        <span class="checkmark subtitle">Add Service per person</span>
-                                                        <span class="value subtitle">$20</span>
-                                                    </label>
-                                                </li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                    <!-- Total -->
-                                    <div class="tf-booking-totals form-group">
-                                        <div class="tf-total-label h5">Total:</div>
-                                        <div class="tf-total-value h5">$260.00</div>
-                                        <input type="hidden" name="total_amount" value="260.00">
-                                    </div>
-                                    <!-- Submit Button -->
-                                    <button class="form-group tf-btn primary hover-1 w-full" type="submit">
-                                        <span>Booking Now</span>
-                                    </button>
-                                </form>
-                            </div>
                             <div class="tf-form-book info-form">
                                 <div class="form-topic h3">Tour Information</div>
                                 <ul class="info-list">
@@ -1293,6 +1053,118 @@
                                     </li>
                                 </ul>
                             </div>
+                            <div class="tf-form-book booking-form">
+                                <form action="https://tfglobetrek.vercel.app/checkout.html" method="get">
+                                    <div class="form-topic h3">Book Your Tour</div>
+                                    <div class="booking-form">
+                                        
+                                        
+                                        <div class="form-group rider-type-group">
+                                            <div class="label h5 current">Is it a couple or individual?</div>
+                                            <div class="d-flex gap-4 mt-3">
+                                                <label class="check-box">
+                                                    <input type="radio" name="rider_type" value="single" checked>
+                                                    <span class="checkmark subtitle">Single</span>
+                                                </label>
+                                                <label class="check-box">
+                                                    <input type="radio" name="rider_type" value="couple">
+                                                    <span class="checkmark subtitle">Couple</span>
+                                                </label>
+                                            </div>
+                                            <p class="subtitle mt-3 mb-0">
+                                                Couple means one motorbike for 2 people. Single means one motorbike for 1 person.
+                                            </p>
+                                        </div>
+
+                                        <div class="form-group rider-fields" id="singleRiderFields">
+                                            <div class="label h5 current">Single Rider Details</div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="single_name">Name</label>
+                                                    <input type="text" class="form-control" id="single_name" name="single_name" placeholder="Your name">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="single_age">Age</label>
+                                                    <input type="number" class="form-control" id="single_age" name="single_age" min="18" placeholder="18+">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="single_location">Location</label>
+                                                    <input type="text" class="form-control" id="single_location" name="single_location" placeholder="Your location">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="single_phone">Phone Number</label>
+                                                    <input type="tel" class="form-control" id="single_phone" name="single_phone" placeholder="Your phone number">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group rider-fields" id="coupleRiderFields" style="display: none;">
+                                            <div class="label h5 current">Couple Rider Details</div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="person1_name">Name</label>
+                                                    <input type="text" class="form-control" id="person1_name" name="person1_name" placeholder="Person 1">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="person1_age">Age</label>
+                                                    <input type="number" class="form-control" id="person1_age" name="person1_age" min="18" placeholder="18+">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="person2_name">Name</label>
+                                                    <input type="text" class="form-control" id="person2_name" name="person2_name" placeholder="Person 2">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="person2_age">Age</label>
+                                                    <input type="number" class="form-control" id="person2_age" name="person2_age" min="18" placeholder="18+">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="person1_location">Location</label>
+                                                    <input type="text" class="form-control" id="person1_location" name="person1_location" placeholder="Person 1">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="person1_phone">Phone Number</label>
+                                                    <input type="tel" class="form-control" id="person1_phone" name="person1_phone" placeholder="Person 1">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg save-in mt-3">
+                                                <label class="check-box">
+                                                    <input type="checkbox" id="same_as_person1" name="same_as_person1" class="tf-checkbox" checked>
+                                                    <span class="checkmark subtitle">Same as Person 1</span>
+                                                </label>
+                                            </div>
+                                            <div id="person2ContactFields" style="display: none;">
+                                                <div class="form-wg group-ip mt-3">
+                                                    <div>
+                                                        <label class="sub-ip" for="person2_location">Location</label>
+                                                        <input type="text" class="form-control" id="person2_location" name="person2_location" placeholder="Person 2">
+                                                    </div>
+                                                    <div>
+                                                        <label class="sub-ip" for="person2_phone">Phone Number</label>
+                                                        <input type="tel" class="form-control" id="person2_phone" name="person2_phone" placeholder="Person 2">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Total -->
+                                    <div class="tf-booking-totals form-group">
+                                        <div class="tf-total-label h5">Total:</div>
+                                        <div class="tf-total-value h5">₹50000.00</div>
+                                        <input type="hidden" name="total_amount" value="260.00">
+                                    </div>
+                                    <!-- Submit Button -->
+                                    <button class="form-group tf-btn primary hover-1 w-full" type="submit">
+                                        <span>Booking Now</span>
+                                    </button>
+                                </form>
+                            </div>
+                            
                         </div>
                     </div>
                 </div>
@@ -1333,51 +1205,12 @@
                                         <div class="group-meta">
                                             <div class="tag-meta">
                                                 <div class="flag-tag">Featured</div>
-                                                <a href="javascript:void(0)" class="count image"
-                                                    data-fancybox="gallery12"
-                                                    data-src="https://plus.unsplash.com/premium_photo-1725408106567-a77bd9beff7c?fm=jpg&amp;q=60&amp;w=3000&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8bG9zJTIwYW5nZWxlc3xlbnwwfHwwfHx8MA%3D%3D">
-                                                    <img src="images/icons/picture.svg" alt="icon" class="icon">
-                                                    <span class="total-image">5</span>
-                                                </a>
-                                                <a data-fancybox="gallery12"
-                                                    data-src="https://images.unsplash.com/photo-1580655653885-65763b2597d0?fm=jpg&amp;q=60&amp;w=3000&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bG9zJTIwYW5nZWxlc3xlbnwwfHwwfHx8MA%3D%3D"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery12"
-                                                    data-src="https://images.unsplash.com/flagged/photo-1575555201693-7cd442b8023f?fm=jpg&amp;q=60&amp;w=3000&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bG9zJTIwYW5nZWxlc3xlbnwwfHwwfHx8MA%3D%3D"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery12"
-                                                    data-src="../images.pexels.com/photos/15516367/pexels-solyartphotos-1551636791bf.jpg?cs=srgb&amp;dl=pexels-solyartphotos-15516367.jpg&amp;fm=jpg"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery12"
-                                                    data-src="../images6.alphacoders.com/551/551548.jpg"
-                                                    style="display: none"></a>
-                                                <a href="javascript:void(0)" class="count view-video" data-fancybox
-                                                    data-type="iframe"
-                                                    data-src="https://www.youtube.com/embed/x7X9w_GIm1s?autoplay=1&amp;t=20s">
-                                                    <img src="images/icons/camera.svg" alt="icon" class="icon">
-                                                </a>
-                                            </div>
-                                            <div class="btn-wished">
-                                                <img src="images/icons/icon-wishlist.svg" alt="icon" class="icon">
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
                                     <div class="content-top">
-                                        <div class="rating">
-                                            <ul class="list-star">
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                            </ul>
-                                            <div class="rate">
-                                                <div class="total-rate">5</div>
-                                                <div class="review">(1.100)</div>
-                                            </div>
-                                        </div>
                                     </div>
                                     <div class="tour-title h5">
                                         <a href="toursingle1.html" class="link multi-ellipsis">Cultural Immersion in
@@ -1399,87 +1232,6 @@
                                             <span class="location">Bali, Indonesia</span>
                                         </div>
                                         <div class="price h5">$250</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Slide 2 -->
-                        <div class="swiper-slide">
-                            <div class="item hover-img">
-                                <div class="archive-top">
-                                    <div class="images-group img-style">
-                                        <a href="toursingle1.html" class="image-link">
-                                            <img src="images/locations/tour-72.jpg" alt="New York City Exploration">
-                                        </a>
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Featured</div>
-                                                <a href="javascript:void(0)" class="count image"
-                                                    data-fancybox="gallery13"
-                                                    data-src="../cdn.britannica.com/61/93061-050-99147DCE/Statue-of-Liberty-Island-New-York-Bay.jpg">
-                                                    <img src="images/icons/picture.svg" alt="icon" class="icon">
-                                                    <span class="total-image">5</span>
-                                                </a>
-                                                <a data-fancybox="gallery13"
-                                                    data-src="https://res.cloudinary.com/dtljonz0f/image/upload/shutterstock_329662223_ss_non-editorial_3_csm8lw"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery13"
-                                                    data-src="../cdn.sanity.io/images/nxpteyfv/goguides/dd05bddc197a1c9dba9ecb43e26b30af4dbcf4f9-1600x1066.jpg"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery13"
-                                                    data-src="../media-cdn-v2.laodong.vn/Storage/NewsPortal/2023/2/11/1146750/New-York-City-Sunset.jpg"
-                                                    style="display: none"></a>
-                                                <a data-fancybox="gallery13"
-                                                    data-src="https://image.newyork.co.uk/wp-content/uploads/2020/03/New-York-Helicopter-Tour-2.eric_both.bottom_right.jpg.webp"
-                                                    style="display: none"></a>
-                                                <a href="javascript:void(0)" class="count view-video" data-fancybox
-                                                    data-type="iframe"
-                                                    data-src="https://www.youtube.com/watch?v=SnB4M9ygl38">
-                                                    <img src="images/icons/camera.svg" alt="icon" class="icon">
-                                                </a>
-                                            </div>
-                                            <div class="btn-wished">
-                                                <img src="images/icons/icon-wishlist.svg" alt="icon" class="icon">
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="archive-bottom">
-                                    <div class="content-top">
-                                        <div class="rating">
-                                            <ul class="list-star">
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                                <li class="icon icon-star"></li>
-                                            </ul>
-                                            <div class="rate">
-                                                <div class="total-rate">5</div>
-                                                <div class="review">(1.100)</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="tour-title h5">
-                                        <a href="toursingle1.html" class="link multi-ellipsis">Skyline Serenity: New
-                                            York's Urban Retreat</a>
-                                    </div>
-                                    <div class="content-info-middle">
-                                        <div class="info person">
-                                            <img src="images/icons/users.svg" alt="icon" class="icon">
-                                            <span class="total-people">20 People</span>
-                                        </div>
-                                        <div class="info date">
-                                            <img src="images/icons/calendar.svg" alt="icon" class="icon">
-                                            <span class="total-day">4 days</span>
-                                        </div>
-                                    </div>
-                                    <div class="content-bottom">
-                                        <div class="address">
-                                            <img src="images/icons/place.svg" alt="icon" class="icon">
-                                            <span class="location">New York, USA</span>
-                                        </div>
-                                        <div class="price h5">$350</div>
                                     </div>
                                 </div>
                             </div>
