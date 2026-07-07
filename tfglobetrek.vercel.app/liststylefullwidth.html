@@ -19,6 +19,45 @@
         <link rel="stylesheet" href="css/nouislider.min.css">
         <link rel="stylesheet" href="css/fancybox.css">
         <link rel="stylesheet" href="css/style.css">
+        <style>
+            @media (max-width: 991px) {
+                .listing-main-section {
+                    padding-top: 104px !important;
+                }
+            }
+
+            .flat-recommended .item.coming-soon-card {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .flat-recommended .item.coming-soon-card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 4;
+                pointer-events: none;
+            }
+
+            .flat-recommended .item.coming-soon-card::after {
+                content: "Coming Soon";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: #C96A37;
+                font-size: 30px;
+                font-weight: 800;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                text-shadow: 0 3px 12px #F0E7D2;
+                z-index: 5;
+                pointer-events: none;
+                white-space: nowrap;
+            }
+
+        </style>
         <!-- Favicon -->
         <link rel="shortcut icon" href="images/logo/logo.png">
         <link rel="apple-touch-icon-precomposed" href="images/logo/logo.png">
@@ -76,9 +115,11 @@
                             </div>
                         </div>
                     </div>
-                      <div class="header-ct-right flex-end gap-4 z-5">
-                   
-                </div>
+                                            <div class="header-ct-right flex-end gap-4 z-5">
+                                                <div class="toggle-mobile">
+                                                        <span class="icon icon-list"></span>
+                                                </div>
+                                </div>
                     <div class="whatsapp-float">
                                 <a href="https://wa.me/917010356556?text=Hello%20IBEXMOTO" target="_blank" aria-label="Chat with us on WhatsApp">
                                    <span class="whatsapp-icon">
@@ -104,29 +145,27 @@
                         <div class="inner-menu">
                             <div class="nav-item">
                                 <a href="index.html" class="mobile-dropdown">
-                                <span class="nav-text"> Home </span>
+                                    <span class="nav-text"> Home </span>
                                 </a>
                             </div>
                             <div class="nav-item">
-                                    <li class="menu-item flex-center gap-1 h-full">
-                                        <a href="liststylefullwidth.html" class="nav-link">
-                                            Our Tours
-                                        </a>
-                                    </li>
+                                <a href="liststylefullwidth.html" class="mobile-dropdown">
+                                    <span class="nav-text"> Our Tours </span>
+                                </a>
                             </div>
                             <div class="nav-item">
                                 <a href="aboutus.html" class="mobile-dropdown">
-                                <span class="nav-text"> About Us </span>
+                                    <span class="nav-text"> About us </span>
                                 </a>
                             </div>
                             <div class="nav-item">
                                 <a href="bloggrid.html" class="mobile-dropdown">
-                                <span class="nav-text"> Blog </span>
+                                    <span class="nav-text"> Blog </span>
                                 </a>
                             </div>
                             <div class="nav-item">
                                 <a href="contactus.html" class="mobile-dropdown">
-                                <span class="nav-text"> Contact Us </span>
+                                    <span class="nav-text"> Contact Us </span>
                                 </a>
                             </div>
                         </div>
@@ -170,7 +209,7 @@
         </header>
         <!-- Tour -->
          
-        <div class="flat-section flat-recommended">
+        <div class="flat-section flat-recommended listing-main-section">
             <div class="container">
                 <div class="box-listing-top">
                     <div class="box-title wow animate__ animate__fadeInUp animated" data-wow-duration="1s" data-wow-delay="0.2s" style="visibility: visible; animation-duration: 1s; animation-delay: 0.2s; animation-name: fadeInUp;">
@@ -239,25 +278,13 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="item hover-img list-style-02">
+                            <div class="item hover-img list-style-02 coming-soon-card">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
                                         <a href="toursingle3.html" class="image-link">
                                         <img src="images/locations/tour-42.jpg" alt="image" >
                                         </a>
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Featured</div>
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                                
-                                            </div>
-                                            
-                                        </div>
+                                        
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
@@ -300,19 +327,13 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="item hover-img list-style-02">
+                            <div class="item hover-img list-style-02 coming-soon-card">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
                                         <a href="toursingle1.html" class="image-link">
                                         <img src="images/locations/tour-43.jpg" alt="image" >
                                         </a>
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Featured</div>
-                                                
-                                            </div>
-                
-                                        </div>
+                                        
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
@@ -355,19 +376,13 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="item hover-img list-style-02">
+                            <div class="item hover-img list-style-02 coming-soon-card">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
                                     
                                         <img src="images/locations/tour-44.jpg" alt="image" >
                                         
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Coming soon</div>
-                                                
-                                            </div>
-                                            
-                                        </div>
+                                        
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
@@ -384,7 +399,7 @@
                                     </div>
                                     <div class="tour-title h3">
                                         
-                                            >Washington DC Highlights
+                                            Washington DC Highlights
                                     </div>
                                     <div class="content-bottom">
                                         <div class="content-info-middle">
@@ -409,19 +424,13 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="item hover-img list-style-02">
+                            <div class="item hover-img list-style-02 coming-soon-card">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
                                 
                                         <img src="images/locations/tour-45.jpg" alt="image" >
                                         </a>
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Coming soon</div>
-                                                
-                                                
-                                            </div>
-                                        </div>
+                                        
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
@@ -696,7 +705,7 @@
             <div class="container">
                 <div class="content-bottom">
                     <div class="copy-right">
-                        Copyright © 2026 <a href="index-2.html" class="fw-bold">IbexMoto</a>. Designed & Developed by Themesflat
+                        Copyright © 2026 <a href="index-2.html" class="fw-bold">IbexMoto</a>. Designed & Developed by Ebenezarkanmani & Bharathi
                     </div>
                     <ul class="menu-bottom flex-center">
                         <li>

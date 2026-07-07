@@ -2498,6 +2498,25 @@ h5 {
   transform: scale(1.05);
   filter: brightness(60%);
 }
+
+/* Keep homepage best-selling cards in a permanent hover state */
+.best-selling-section .item {
+  box-shadow: 0 30px 60px 0 rgba(0, 0, 0, 0.2);
+}
+
+.best-selling-section .hover-img img:not(.icon) {
+  transform: scale(1.05);
+  filter: brightness(60%);
+}
+
+.best-selling-section .item .tag-meta .count {
+  background-color: var(--primary-color);
+  color: var(--white);
+}
+
+.best-selling-section .item .tag-meta .count img {
+  filter: brightness(0) invert(1);
+}
 .hover-img.not-overlay .img-style::after {
   content: none;
 }

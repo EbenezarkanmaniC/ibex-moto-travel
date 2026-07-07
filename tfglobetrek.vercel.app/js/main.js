@@ -137,37 +137,46 @@
     var $overlay = $(".overlay");
     var $closeBtn = $(".close-btn");
 
-    if ($toggleBtn.length && $menu.length && $overlay.length && $closeBtn.length) {
-        $toggleBtn.on("click", function () {
-            $menu.addClass("active");
-            $overlay.addClass("active");
-            $closeBtn.addClass("active");
-        });
+    if (!$toggleBtn.length || !$menu.length || !$overlay.length) return;
 
-        $overlay.add($closeBtn).on("click", function () {
-            $menu.removeClass("active");
-            $overlay.removeClass("active");
-            $closeBtn.removeClass("active");
-        });
+    var openMenu = function () {
+      $menu.addClass("active");
+      $overlay.addClass("active");
+      $closeBtn.addClass("active");
+    };
+
+    var closeMenu = function () {
+      $menu.removeClass("active");
+      $overlay.removeClass("active");
+      $closeBtn.removeClass("active");
+    };
+
+    $toggleBtn.on("click", openMenu);
+    $overlay.on("click", closeMenu);
+
+    if ($closeBtn.length) {
+      $closeBtn.on("click", closeMenu);
     }
+
+    $menu.find("a").on("click", closeMenu);
   };
 
   var mobileSubmenuLevel1 = function () {
       $(".mobile-dropdown").on("click", function (e) {
-          e.preventDefault();
-
           var $parent = $(this).parent();
           var $subMenu = $parent.find(".mb-sub-menu").first();
 
-          if ($subMenu.length) {
-              $(".nav-item.active").each(function () {
-                  if (!$(this).is($parent)) {
-                      $(this).removeClass("active");
-                  }
-              });
+        if (!$subMenu.length) return;
 
-              $parent.toggleClass("active");
+        e.preventDefault();
+
+        $(".nav-item.active").each(function () {
+          if (!$(this).is($parent)) {
+            $(this).removeClass("active");
           }
+        });
+
+        $parent.toggleClass("active");
       });
   };
 
@@ -1844,34 +1853,22 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     const inputs = document.querySelectorAll(".otp-input");
+    if (!inputs.length) return;
   
     // Focus first input modal shown
     const modalOTP = document.getElementById("modalOTP");
-    modalOTP.addEventListener("shown.bs.modal", () => {
-      inputs[0].focus();
-    });
-  
-    inputs.forEach((input, index) => {
-      // NumberOnly
-      input.addEventListener("input", (e) => {
-        const value = e.target.value.replace(/\D/g, "");
-        e.target.value = value;
-  
-        if (value && index < inputs.length - 1) {
-          inputs[index + 1].focus();
-        }
+    if (modalOTP) {
+      modalOTP.addEventListener("shown.bs.modal", () => {
+        inputs[0].focus();
       });
-  
-      // Backspace
-      input.addEventListener("keydown", (e) => {
-        if (e.key === "Backspace" && !input.value && index > 0) {
-          inputs[index - 1].focus();
-        }
-      });
-    });
-  
-    // Paste 6 auto fill
-    document.getElementById("otpForm").addEventListener("paste", (e) => {
+    }
+
+    const otpForm = document.getElementById("otpForm");
+    const btnOtpContinue = document.getElementById("btnOtpContinue");
+
+    if (!otpForm || !btnOtpContinue) return;
+
+    otpForm.addEventListener("paste", (e) => {
       const paste = e.clipboardData.getData("text").replace(/\D/g, "");
       if (paste.length === inputs.length) {
         inputs.forEach((input, i) => {
@@ -1880,14 +1877,33 @@
         inputs[inputs.length - 1].focus();
       }
     });
-  
+
     // Get OTP value on submit
-    document.getElementById("btnOtpContinue").addEventListener("click", () => {
+    btnOtpContinue.addEventListener("click", (e) => {
       e.preventDefault();
       const otp = Array.from(inputs)
         .map((i) => i.value)
         .join("");
       console.log("OTP:", otp);
+    });
+
+    inputs.forEach((input, index) => {
+      // NumberOnly
+      input.addEventListener("input", (e) => {
+        const value = e.target.value.replace(/\D/g, "");
+        e.target.value = value;
+
+        if (value && index < inputs.length - 1) {
+          inputs[index + 1].focus();
+        }
+      });
+
+      // Backspace
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value && index > 0) {
+          inputs[index - 1].focus();
+        }
+      });
     });
   });
   
