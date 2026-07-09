@@ -4393,12 +4393,15 @@ h5 {
   gap: 4px;
 }
 .footer .inner-footer .widget-info .widget-contact .content span {
-  color: var(--terms-color);
+  color: var(--note-color);
   font-size: 14px;
   font-weight: 400;
   line-height: 19.6px;
 }
 .footer .inner-footer .widget-info .widget-contact .content h4 {
+  color: var(--white);
+}
+.footer .inner-footer .widget-info .widget-contact .content .h4 {
   color: var(--white);
 }
 .footer .inner-footer .widget-info .widget-contact .content p {
@@ -4431,12 +4434,12 @@ h5 {
 .footer .inner-footer .widget-newseletter .input-send {
   background: transparent;
   border: 1px solid var(--border-icon);
-  color: var(--terms-color);
+  color: var(--note-color);
   font-style: unset;
   padding: 16px;
 }
 .footer .inner-footer .widget-newseletter .input-send::placeholder {
-  color: var(--terms-color);
+  color: var(--note-color);
   opacity: 1;
 }
 .footer .inner-footer .widget-newseletter .agree-terms {
@@ -4444,7 +4447,7 @@ h5 {
   align-items: center;
   gap: 10px;
   font-size: 16px;
-  color: var(--terms-color);
+  color: var(--note-color);
 }
 .footer .inner-footer .widget-newseletter .agree-terms a {
   color: var(--primary-color);

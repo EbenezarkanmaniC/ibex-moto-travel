@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                         </div>
                                         <div class="content">
                                             <span>Booking Number</span>
-                                            <div class="h4">(229) 555-0109</div>
+                                            <div class="h4">(+91) 70 10 35 65 56</div>
                                         </div>
                                     </div>
                                     <div class="widget-contact">
