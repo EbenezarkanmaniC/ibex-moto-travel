@@ -20,67 +20,352 @@
     <link rel="stylesheet" href="css/nouislider.min.css">
     <link rel="stylesheet" href="css/fancybox.css">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        .property-calendar .wg-calendar.calendar-compact {
+            max-width: none;
+            width: 100%;
+            overflow: hidden;
+            border: 0;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .box-head-calendar {
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .box-head-calendar .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--stoke-color);
+            border-radius: 10px;
+            transition: opacity 0.2s ease;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .box-head-calendar .nav-btn[disabled] {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact #monthYearCustom {
+            font-size: 18px;
+            text-align: center;
+            flex: 1;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .weekdays,
+        .property-calendar .wg-calendar.calendar-compact .days-grid {
+            width: 100%;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            border: 1px solid var(--stoke-color);
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .calendar-date-cell,
+        .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+            min-height: 40px;
+            min-width: 0;
+            padding: 3px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--three-color);
+            border-right: 1px solid var(--stoke-color);
+            border-bottom: 1px solid var(--stoke-color);
+            box-sizing: border-box;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+            background: #F7F7F6;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .day-number {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .day-name {
+            display: none;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .selected-start,
+        .property-calendar .wg-calendar.calendar-compact .selected-end {
+            border-radius: 0 !important;
+        }
+
+        @media (max-width: 991px) {
+            .property-calendar .wg-calendar.calendar-compact #monthYearCustom {
+                font-size: 17px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .calendar-date-cell,
+            .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+                min-height: 34px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .property-calendar,
+            .property-calendar .wg-calendar,
+            .property-calendar .days-grid,
+            .property-calendar .box-head-calendar {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
+            .box-property-detail.property-calendar {
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+                overflow-x: hidden !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact {
+                max-width: 100%;
+                overflow-x: hidden;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .weekdays {
+                display: none !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .days-grid {
+                display: grid !important;
+                grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+                gap: 0 !important;
+                overflow-x: hidden;
+                border: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact #monthYearCustom {
+                font-size: 13px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .box-head-calendar .nav-btn {
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .calendar-date-cell,
+            .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+                min-height: 36px;
+                padding: 2px 0 !important;
+                border-right: 0 !important;
+                border-bottom: 0 !important;
+                min-width: 0 !important;
+                overflow: hidden !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .day-number {
+                font-size: 10px;
+                line-height: 1;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .day-name {
+                display: block;
+                font-size: 8px;
+                line-height: 1;
+                font-weight: 600;
+                margin-bottom: 2px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            .property-calendar .wg-calendar.calendar-compact {
+                border: 2px solid var(--secondary-color);
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .calendar-date-cell,
+            .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+                min-height: 32px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact #monthYearCustom {
+                font-size: 12px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .day-number {
+                font-size: 9px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .day-name {
+                font-size: 7px;
+            }
+        }
+    </style>
     <!-- Favicon -->
     <link rel="shortcut icon" href="images/logo/logo.png">
     <link rel="apple-touch-icon-precomposed" href="images/logo/logo.png">
 </head>
 <script>
-    const fixedMonth = 8; // September (0-based)
-const fixedYear = 2026;
+    const calendarYear = 2026;
+const allowedMonths = [8, 9]; // September, October
+let activeMonthPointer = 0;
 
-function renderCalendar() {
+function isMobileCalendarView() {
+    return window.matchMedia("(max-width: 767px)").matches;
+}
 
-    const daysGrid = document.getElementById("daysGrid");
-    const monthYear = document.getElementById("monthYear");
+function syncTourInfoPlacement() {
+    const overviewAnchor = document.getElementById("tourInfoOverviewAnchor");
+    const sidebarAnchor = document.getElementById("tourInfoSidebarAnchor");
+    const infoForm = document.getElementById("tourInfoCard");
+
+    if (!overviewAnchor || !sidebarAnchor || !infoForm) {
+        return;
+    }
+
+    if (window.innerWidth < 1200) {
+        overviewAnchor.insertAdjacentElement("afterend", infoForm);
+    } else {
+        sidebarAnchor.insertAdjacentElement("afterend", infoForm);
+    }
+}
+
+function isInSelectedRange(month, day) {
+    if (month === 8 && day >= 24) return true;
+    if (month === 9 && day <= 4) return true;
+    return false;
+}
+
+function updateNavButtons() {
+    const prevBtn = document.getElementById("prevMonthBtn");
+    const nextBtn = document.getElementById("nextMonthBtn");
+
+    if (prevBtn) {
+        prevBtn.disabled = activeMonthPointer === 0;
+    }
+
+    if (nextBtn) {
+        nextBtn.disabled = activeMonthPointer === allowedMonths.length - 1;
+    }
+}
+
+function renderLimitedCalendar() {
+    const daysGrid = document.getElementById("daysGridCustom");
+    const monthYear = document.getElementById("monthYearCustom");
 
     if (!daysGrid || !monthYear) {
         return;
     }
 
-    monthYear.textContent = "September 2026";
+    const currentMonth = allowedMonths[activeMonthPointer];
+    const monthNames = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
 
+    monthYear.textContent = `${monthNames[currentMonth]} ${calendarYear}`;
     daysGrid.innerHTML = "";
 
-    const firstDay = new Date(fixedYear, fixedMonth, 1).getDay();
-    const totalDays = new Date(fixedYear, fixedMonth + 1, 0).getDate();
+    const mobileView = isMobileCalendarView();
+    const firstDayOfMonth = new Date(calendarYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(calendarYear, currentMonth + 1, 0).getDate();
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-    // Empty cells before Sep 1
-    for (let i = 0; i < firstDay; i++) {
-        const empty = document.createElement("div");
-        empty.classList.add("empty-day");
-        daysGrid.appendChild(empty);
+    daysGrid.style.display = "grid";
+    daysGrid.style.gridTemplateColumns = "repeat(7, minmax(0, 1fr))";
+    daysGrid.style.width = "100%";
+    daysGrid.style.maxWidth = "100%";
+    daysGrid.style.overflowX = "hidden";
+    daysGrid.style.padding = "0";
+    daysGrid.style.margin = "0";
+    daysGrid.style.border = "0";
+    daysGrid.style.gap = "0";
+
+    const prevMonthDays = new Date(calendarYear, currentMonth, 0).getDate();
+    for (let i = 0; i < firstDayOfMonth; i++) {
+        const dayValue = prevMonthDays - firstDayOfMonth + i + 1;
+        const leadingCell = document.createElement("div");
+        leadingCell.classList.add("calendar-empty-cell", "disabled");
+        leadingCell.innerHTML = `
+            <div class="day-number">${dayValue}</div>
+            <div class="day-name">${dayNames[i]}</div>
+        `;
+        daysGrid.appendChild(leadingCell);
     }
 
-    // September Dates
-    for (let day = 1; day <= totalDays; day++) {
-
+    for (let day = 1; day <= daysInMonth; day++) {
         const cell = document.createElement("div");
-        cell.classList.add("calendar-day");
+        cell.classList.add("calendar-date-cell");
 
-        // Highlight Sep 1 - Sep 10
-        if (day >= 1 && day <= 10) {
-
+        if (isInSelectedRange(currentMonth, day)) {
             cell.classList.add("selected-range");
-
-            if (day === 1) {
-                cell.classList.add("selected-start");
-            }
-
-            if (day === 10) {
-                cell.classList.add("selected-end");
-            }
+            if (currentMonth === 8 && day === 24) cell.classList.add("selected-start");
+            if (currentMonth === 9 && day === 4) cell.classList.add("selected-end");
         }
 
+        const dayName = dayNames[new Date(calendarYear, currentMonth, day).getDay()];
+        const dayNameLabel = mobileView ? dayName : dayName;
         cell.innerHTML = `
             <div class="day-number">${day}</div>
+            <div class="day-name">${dayNameLabel}</div>
         `;
 
         daysGrid.appendChild(cell);
     }
+
+    const totalCells = firstDayOfMonth + daysInMonth;
+    const trailingEmptyCells = (7 - (totalCells % 7)) % 7;
+    for (let i = 0; i < trailingEmptyCells; i++) {
+        const nextDay = i + 1;
+        const dayIndex = (firstDayOfMonth + daysInMonth + i) % 7;
+        const trailingCell = document.createElement("div");
+        trailingCell.classList.add("calendar-empty-cell", "disabled");
+        trailingCell.innerHTML = `
+            <div class="day-number">${nextDay}</div>
+            <div class="day-name">${dayNames[dayIndex]}</div>
+        `;
+        daysGrid.appendChild(trailingCell);
+    }
+
+    updateNavButtons();
 }
 
+window.prevLimitedMonth = function () {
+    if (activeMonthPointer > 0) {
+        activeMonthPointer -= 1;
+        renderLimitedCalendar();
+    }
+};
+
+window.nextLimitedMonth = function () {
+    if (activeMonthPointer < allowedMonths.length - 1) {
+        activeMonthPointer += 1;
+        renderLimitedCalendar();
+    }
+};
+
 document.addEventListener("DOMContentLoaded", function () {
-    renderCalendar();
+    renderLimitedCalendar();
+    syncTourInfoPlacement();
+});
+
+window.addEventListener("load", function () {
+    activeMonthPointer = 0;
+    renderLimitedCalendar();
+    setTimeout(renderLimitedCalendar, 80);
+    syncTourInfoPlacement();
+});
+
+window.addEventListener("resize", function () {
+    renderLimitedCalendar();
+    syncTourInfoPlacement();
 });
 function getShareableUrl() {
     const { protocol, origin, pathname } = window.location;
@@ -517,6 +802,7 @@ function copyShareLink() {
                             sed feugiat eros sagittis.
                         </p>
                     </div>
+                    <div id="tourInfoOverviewAnchor"></div>
                     <div class="box-property-detail property-schedule wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">Tour Plan</div>
@@ -911,26 +1197,26 @@ function copyShareLink() {
                     <div class="box-property-detail property-calendar wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">Calendar & Price</div>
-                        <div class="wg-calendar">
+                        <div class="wg-calendar calendar-compact">
                             <div class="box-head-calendar">
-                                <button class="nav-prev-month nav-btn" onclick="prevMonth()">
+                                <button type="button" class="nav-btn" id="prevMonthBtn" onclick="prevLimitedMonth()" aria-label="Previous month">
                                     <i class="icon icon-CaretLeft"></i>
                                 </button>
-                                <div id="monthYear" class="h4">No Value</div>
-                                <button class="nav-next-month nav-btn" onclick="nextMonth()">
+                                <div id="monthYearCustom" class="h4">No Value</div>
+                                <button type="button" class="nav-btn" id="nextMonthBtn" onclick="nextLimitedMonth()" aria-label="Next month">
                                     <i class="icon icon-CaretRight"></i>
                                 </button>
                             </div>
                             <div class="weekdays">
-                                <div class="weekday">Sun</div>
-                                <div class="weekday">Mon</div>
-                                <div class="weekday">Tue</div>
-                                <div class="weekday">Wed</div>
-                                <div class="weekday">Thu</div>
-                                <div class="weekday">Fri</div>
-                                <div class="weekday">Sat</div>
+                                <div class="weekday">S</div>
+                                <div class="weekday">M</div>
+                                <div class="weekday">T</div>
+                                <div class="weekday">W</div>
+                                <div class="weekday">T</div>
+                                <div class="weekday">F</div>
+                                <div class="weekday">S</div>
                             </div>
-                            <div class="days-grid" id="daysGrid"></div>
+                            <div class="days-grid" id="daysGridCustom"></div>
                         </div>
                     </div>
                     <div class="box-property-detail property-map wow animate__animated animate__fadeInUp" id="tour-map"
@@ -1053,7 +1339,8 @@ function copyShareLink() {
                     <div class="sticky-sidebar sidebar-tour wow animate__animated animate__fadeInDown"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="tf-booking-sidebar">
-                            <div class="tf-form-book info-form">
+                            <div id="tourInfoSidebarAnchor"></div>
+                            <div class="tf-form-book info-form" id="tourInfoCard">
                                 <div class="form-topic h3">Tour Information</div>
                                 <ul class="info-list">
                                     <li class="info-item">
