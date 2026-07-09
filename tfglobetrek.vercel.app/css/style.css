@@ -7721,6 +7721,10 @@ input[type=checkbox]:checked {
   color: var(--text-color);
 }
 
+.flat-testimonial {
+  padding-top: 48px;
+}
+
 .flat-testimonial .box-testimonial-item {
   display: flex;
   align-items: center;
