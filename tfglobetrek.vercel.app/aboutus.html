@@ -182,6 +182,31 @@
                     <!-- Banner AboutUs -->
                     <div class="wd-banner">
                         <img src="images/backgrounds/bg-about-us.jpg" alt="About Us Banner">
+                        <!-- Rotating badge -->
+                        <div class="rotating-badge wow animate__animated animate__zoomIn pos-01" data-wow-duration="1s"
+                            data-wow-delay="0.5s">
+                            <div class="circle">
+                                <svg viewBox="0 0 180 180">
+                                    <defs>
+                                        <path id="circlePath" d="M 90, 90 m -65, 0 a 65,65 0 1,1 130,0 a 65,65 0 1,1 -130,0">
+                                        </path>
+                                    </defs>
+                                    <text class="brand">
+                                        <textPath href="#circlePath" startOffset="0%">
+                                            TripNomad
+                                        </textPath>
+                                    </text>
+                                    <text>
+                                        <textPath href="#circlePath" startOffset="38%">
+                                            Explore new lands
+                                        </textPath>
+                                    </text>
+                                </svg>
+                            </div>
+                            <div class="icon">
+                                <img src="images/icons/arrow-up.svg" alt="icon">
+                            </div>
+                        </div>
                     </div>
                     <!-- Services -->
                     <div class="flat-service">
@@ -222,31 +247,6 @@
                         <a href="liststylefullwidth.html" class="tf-btn primary hover-1">
                             Booking Now
                         </a>
-                    </div>
-                </div>
-                <!-- Rotating badge -->
-                <div class="rotating-badge wow animate__animated animate__zoomIn pos-01" data-wow-duration="1s"
-                    data-wow-delay="0.5s">
-                    <div class="circle">
-                        <svg viewBox="0 0 180 180">
-                            <defs>
-                                <path id="circlePath" d="M 90, 90 m -65, 0 a 65,65 0 1,1 130,0 a 65,65 0 1,1 -130,0">
-                                </path>
-                            </defs>
-                            <text class="brand">
-                                <textPath href="#circlePath" startOffset="0%">
-                                    TripNomad
-                                </textPath>
-                            </text>
-                            <text>
-                                <textPath href="#circlePath" startOffset="38%">
-                                    Explore new lands
-                                </textPath>
-                            </text>
-                        </svg>
-                    </div>
-                    <div class="icon">
-                        <img src="images/icons/arrow-up.svg" alt="icon">
                     </div>
                 </div>
             </div>
@@ -569,7 +569,7 @@
                                 data-wow-duration="1s"
                                 data-wow-delay="0.2s"
                                 >
-                                <h3 class="text-black text-capitalize">Featured tour</h3>
+                                <!-- <h3 class="text-black text-capitalize">Featured tour</h3>
                                 <ul>
                                     <li>
                                         <div
@@ -658,7 +658,7 @@
                                             </div>
                                         </div>
                                     </li>
-                                </ul>
+                                </ul> -->
                             </div>
                             <div
                                 class="widget-box booking wow animate__animated animate__fadeInUp"
