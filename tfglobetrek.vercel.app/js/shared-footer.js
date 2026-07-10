@@ -12,11 +12,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     <path d="M16 3C8.82 3 3 8.82 3 16c0 2.5.73 4.93 2.1 7L3 29l6.22-2.04A12.9 12.9 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.03 0-4.01-.55-5.73-1.6l-.41-.24-3.69 1.21 1.2-3.59-.27-.43A10.5 10.5 0 1 1 16 26.6zm5.76-7.88c-.31-.15-1.82-.9-2.11-1-.28-.1-.48-.15-.68.16s-.78 1-.96 1.21c-.17.2-.35.23-.66.08-.31-.15-1.29-.47-2.46-1.5-.91-.81-1.53-1.8-1.71-2.11-.18-.31-.02-.48.13-.63.13-.13.31-.35.46-.53.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.25-.6-.5-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.31-1.06 1.03-1.06 2.5s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.13 4.54.72.31 1.29.49 1.73.63.73.23 1.39.2 1.92.12.58-.09 1.82-.74 2.08-1.46.26-.72.26-1.33.18-1.46-.08-.13-.28-.21-.59-.36z"/>
                 </svg>
             </a>
-            <a href="https://www.facebook.com/ibexmoto" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page" class="floating-social-icon facebook-icon">
-                <span class="icon-facebook" aria-hidden="true"></span>
-            </a>
             <a href="https://www.instagram.com/ibexmoto/" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram page" class="floating-social-icon instagram-icon">
                 <span class="icon-instgram" aria-hidden="true"></span>
+            </a>
+            <a href="https://www.facebook.com/ibexmoto" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page" class="floating-social-icon facebook-icon">
+                <span class="icon-facebook" aria-hidden="true"></span>
             </a>
         `;
         document.body.appendChild(floatingSocials);
