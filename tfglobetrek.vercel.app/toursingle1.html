@@ -237,6 +237,27 @@ function syncTourInfoPlacement() {
     }
 }
 
+function syncTourSectionPlacement() {
+    const calendarSection = document.querySelector(".property-calendar");
+    const mapSection = document.getElementById("tour-map");
+    const faqSection = document.querySelector(".property-faqs");
+    const bookingSection = document.querySelector(".booking-form");
+    const infoForm = document.getElementById("tourInfoCard");
+
+    if (!calendarSection || !faqSection || !mapSection || !bookingSection || !infoForm) {
+        return;
+    }
+
+    if (window.innerWidth < 1200) {
+        calendarSection.insertAdjacentElement("afterend", bookingSection);
+        bookingSection.insertAdjacentElement("afterend", mapSection);
+        mapSection.insertAdjacentElement("afterend", faqSection);
+    } else {
+        mapSection.insertAdjacentElement("afterend", faqSection);
+        infoForm.insertAdjacentElement("afterend", bookingSection);
+    }
+}
+
 function isInSelectedRange(month, day) {
     if (month === 8 && day >= 24) return true;
     if (month === 9 && day <= 4) return true;
@@ -354,6 +375,7 @@ window.nextLimitedMonth = function () {
 document.addEventListener("DOMContentLoaded", function () {
     renderLimitedCalendar();
     syncTourInfoPlacement();
+    syncTourSectionPlacement();
 });
 
 window.addEventListener("load", function () {
@@ -361,11 +383,13 @@ window.addEventListener("load", function () {
     renderLimitedCalendar();
     setTimeout(renderLimitedCalendar, 80);
     syncTourInfoPlacement();
+    syncTourSectionPlacement();
 });
 
 window.addEventListener("resize", function () {
     renderLimitedCalendar();
     syncTourInfoPlacement();
+    syncTourSectionPlacement();
 });
 function getShareableUrl() {
     const { protocol, origin, pathname } = window.location;
@@ -1196,7 +1220,7 @@ function copyShareLink() {
                     </div>
                     <div class="box-property-detail property-calendar wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic mb-6 h3">Calendar & Price</div>
+                        <div class="property-topic mb-6 h3">Calendar</div>
                         <div class="wg-calendar calendar-compact">
                             <div class="box-head-calendar">
                                 <button type="button" class="nav-btn" id="prevMonthBtn" onclick="prevLimitedMonth()" aria-label="Previous month">
