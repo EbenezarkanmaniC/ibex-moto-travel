@@ -2705,6 +2705,12 @@ h5 {
 .register-account{
   border: 1px solid var(--primary-color);
   border-radius: 1px;
+  background-color: var(--primary-color) !important;
+  color: var(--white) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.tf-btn.register-account.primary.hover-1:hover {
   background-color: var(--white) !important;
   color: var(--primary-color) !important;
   border-color: var(--primary-color) !important;
@@ -7431,8 +7437,8 @@ input[type=checkbox]:checked {
   display: flex;
   align-items: center;
   padding: 6px 12px;
-  background-color: var(--white);
-  color: var(--primary-color);
+  background-color: var(--primary-color);
+  color: var(--white);
   font-weight: 500;
   font-size: 14px;
   line-height: 100%;
@@ -7953,8 +7959,8 @@ input[type=checkbox]:checked {
 }
 
 .tf-best-trip {
-  padding-top: 153px;
-  padding-bottom: 11px;
+  padding-top: 100px;
+  padding-bottom: 100px;
 }
 .tf-best-trip .tf-scroll-text {
   position: relative;
@@ -7990,14 +7996,15 @@ input[type=checkbox]:checked {
 .tf-best-trip .tf-scroll-text .tag-3 {
   width: 63px;
   height: 63px;
-  left: 66%;
+  left: 80%;
   bottom: auto;
 }
 .tf-best-trip .tf-scroll-text .tag-4 {
   width: 260px;
   height: 260px;
-  right: 6%;
-  top: -110%;
+  margin-top: 7%;
+  right: 40%;
+  top: -210%;
 }
 
 .tf-vacation-hero.style-01 {
@@ -10223,6 +10230,7 @@ input[type=checkbox]:checked {
   .tf-best-trip .tf-scroll-text .tag-4 {
     width: 170px;
     height: 170px;
+    top: 22%;
   }
   .tf-perfect-tour,
   .tf-sw-hero {
@@ -10336,25 +10344,29 @@ input[type=checkbox]:checked {
     font-size: 100px !important;
   }
   .tf-best-trip .tf-scroll-text .tag-1 {
-    width: 80px !important;
-    height: 80px !important;
+    width: 60px !important;
+    height: 60px !important;
     left: 10% !important;
-    bottom: -55% !important;
+    bottom: -65% !important;
+    border-radius: 12px !important;
   }
   .tf-best-trip .tf-scroll-text .tag-2 {
-    width: 70px !important;
-    height: 70px !important;
-    top: -50% !important;
+    width: 50px !important;
+    height: 50px !important;
+    top: -60% !important;
+    border-radius: 12px !important;
   }
   .tf-best-trip .tf-scroll-text .tag-3 {
-    width: 45px !important;
-    height: 45px !important;
-    bottom: -20% !important;
+    width: 35px !important;
+    height: 35px !important;
+    bottom: -30% !important;
+    border-radius: 8px !important;
   }
   .tf-best-trip .tf-scroll-text .tag-4 {
-    width: 150px !important;
-    height: 150px !important;
-    top: -100% !important;
+    width: 130px !important;
+    height: 130px !important;
+    top: 24% !important;
+    border-radius: 12px !important;
   }
   .flat-img-with-text {
     flex-direction: column !important;
@@ -10528,7 +10540,7 @@ input[type=checkbox]:checked {
   .tf-best-trip .tf-scroll-text .tag-4 {
     width: 130px !important;
     height: 130px !important;
-    top: -120% !important;
+    top: 24% !important;
     border-radius: 12px !important;
   }
   .flat-tour-with-map {
@@ -10948,6 +10960,7 @@ input[type=checkbox]:checked {
   .tf-best-trip .tf-scroll-text .tag-4 {
     width: 100px !important;
     height: 100px !important;
+    top: 20% !important;
     border-radius: 12px !important;
   }
   .tf-promo-section .content-left {
@@ -11129,7 +11142,7 @@ input[type=checkbox]:checked {
   .tf-best-trip .tf-scroll-text .tag-4 {
     width: 70px !important;
     height: 70px !important;
-    top: -130% !important;
+    top: 20% !important;
     border-radius: 12px !important;
   }
   .tf-vacation-hero-v2 .flat-img-with-contact .box-info {
