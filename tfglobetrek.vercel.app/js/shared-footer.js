@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <div class="content-top-footer">
                         <div class="footer-logo logo">
                             <div class="logo-wrapper">
-                                <a href="index.html">
+                                <a href="aboutus.html">
                                     <img src="images/logo/logo.png" alt="Logo">
                                 </a>
                                 <div class="logo-text">
@@ -118,19 +118,19 @@ document.addEventListener('DOMContentLoaded', function () {
                                             </a>
                                         </li>
                                         <li class="tour-item">
-                                            <a href="contactus.html">
+                                            <a href="aboutus.html">
                                                 <span class="icon icon-CaretRight"></span>
                                                 Why choose us?
                                             </a>
                                         </li>
                                         <li class="tour-item">
-                                            <a href="liststyle.html">
+                                            <a href="liststylefullwidth.html">
                                                 <span class="icon icon-CaretRight"></span>
                                                 Our tour
                                             </a>
                                         </li>
                                         <li class="tour-item">
-                                            <a href="asqquestion.html">
+                                            <a href="aboutus.html#faq-overview">
                                                 <span class="icon icon-CaretRight"></span>
                                                 FAQs
                                             </a>

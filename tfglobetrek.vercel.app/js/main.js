@@ -287,6 +287,11 @@
 
     var currentPath = window.location.pathname.split('/').pop() || 'index.html';
 
+    // Treat tour detail pages as part of "Our Tours" for header highlighting.
+    if (/^toursingle\d+\.html$/i.test(currentPath)) {
+      currentPath = 'liststylefullwidth.html';
+    }
+
     $navLinks.each(function () {
         var $link = $(this);
         var href = ($link.attr('href') || '').split('/').pop();

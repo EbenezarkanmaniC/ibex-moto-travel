@@ -11367,4 +11367,8 @@ input[type=checkbox]:checked {
   }
 }
 
+#faq-overview {
+  scroll-margin-top: 120px;
+}
+
 /*# sourceMappingURL=style.css.map */
