@@ -395,7 +395,7 @@
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
       const monthNames = [
-        "January",
+        "Jan",
         "February",
         "March",
         "April",
@@ -780,7 +780,7 @@
           const lastDate = lastDay.getDate();
 
           const monthNames = [
-            "January",
+            "Jan",
             "February",
             "March",
             "April",
