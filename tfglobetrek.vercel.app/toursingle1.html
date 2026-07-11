@@ -384,7 +384,33 @@ window.addEventListener("load", function () {
     syncTourSectionPlacement();
 });
 
+let lastResponsiveWidth = window.innerWidth;
+
+function shouldSkipKeyboardResize() {
+    const activeEl = document.activeElement;
+    if (!activeEl) return false;
+
+    const isEditable =
+        activeEl.tagName === "INPUT" ||
+        activeEl.tagName === "TEXTAREA" ||
+        activeEl.tagName === "SELECT" ||
+        activeEl.isContentEditable;
+
+    if (!isEditable) return false;
+
+    const bookingScope = activeEl.closest(".tf-form-book.booking-form");
+    if (!bookingScope) return false;
+
+    // Mobile keyboard resize usually changes height only; skip reflow to preserve focus.
+    return window.innerWidth === lastResponsiveWidth;
+}
+
 window.addEventListener("resize", function () {
+    if (shouldSkipKeyboardResize()) {
+        return;
+    }
+
+    lastResponsiveWidth = window.innerWidth;
     renderLimitedCalendar();
     syncTourInfoPlacement();
     syncTourSectionPlacement();
