@@ -251,34 +251,6 @@
       }
   };
 
-  var likeUnlike = function () {
-      var actions = $(".action");
-
-      actions.each(function () {
-          var action = $(this);
-          var likeBtn = action.find(".like-btn");
-          var unlikeBtn = action.find(".unlike-btn");
-
-          if (!likeBtn.length || !unlikeBtn.length) return;
-
-          likeBtn.on("click", function () {
-              likeBtn.toggleClass("active");
-
-              if (likeBtn.hasClass("active")) {
-                  unlikeBtn.removeClass("active");
-              }
-          });
-
-          unlikeBtn.on("click", function () {
-              unlikeBtn.toggleClass("active");
-
-              if (unlikeBtn.hasClass("active")) {
-                  likeBtn.removeClass("active");
-              }
-          });
-      });
-  };
-
   var setActiveMenu = function () {
     var $navLinks = $('.menu-nav .nav-link, .sub-menu a, .mega-menu a');
 
@@ -1037,6 +1009,98 @@
     const bookingForm = document.querySelector(".tf-form-book.booking-form form");
     if (!bookingForm) return;
 
+    const BOOKING_WEBHOOK_URL = (window.BOOKING_WEBHOOK_URL || "").trim();
+
+    function getWebhookUrl() {
+      return (bookingForm.dataset.webhookUrl || BOOKING_WEBHOOK_URL || "").trim();
+    }
+
+    function setSubmitState(isLoading) {
+      const submitButton = bookingForm.querySelector('button[type="submit"]');
+      if (!submitButton) return;
+      submitButton.disabled = isLoading;
+      bookingForm.classList.toggle("is-submitting", isLoading);
+    }
+
+    function showBookingMessage(message, isError) {
+      let feedback = bookingForm.querySelector(".booking-submit-feedback");
+      if (!feedback) {
+        feedback = document.createElement("p");
+        feedback.className = "booking-submit-feedback subtitle mt-3";
+        const submitButton = bookingForm.querySelector('button[type="submit"]');
+        if (submitButton && submitButton.parentNode) {
+          submitButton.parentNode.insertBefore(feedback, submitButton.nextSibling);
+        } else {
+          bookingForm.appendChild(feedback);
+        }
+      }
+
+      feedback.textContent = message;
+      feedback.style.color = isError ? "#d93025" : "#1e8e3e";
+    }
+
+    function buildLeadPayload(isTourSingle1, bookingInfo) {
+      const formData = new FormData(bookingForm);
+      const payload = {
+        tour_page: window.location.pathname.split("/").pop() || "",
+        rider_type: formData.get("rider_type") || (bookingInfo?.riderType || "single"),
+        single_name: formData.get("single_name") || "",
+        single_age: formData.get("single_age") || "",
+        single_location: formData.get("single_location") || "",
+        single_phone: formData.get("single_phone") || "",
+        person1_name: formData.get("person1_name") || "",
+        person1_age: formData.get("person1_age") || "",
+        person1_location: formData.get("person1_location") || "",
+        person1_phone: formData.get("person1_phone") || "",
+        person2_name: formData.get("person2_name") || "",
+        person2_age: formData.get("person2_age") || "",
+        person2_location: formData.get("person2_location") || "",
+        person2_phone: formData.get("person2_phone") || "",
+        same_as_person1: formData.has("same_as_person1"),
+        total_amount: formData.get("total_amount") || (bookingInfo?.totalAmount ?? ""),
+        tour_title: bookingInfo?.tourTitle || "",
+        tour_date: formData.get("tour_date") || bookingInfo?.tourDate || "",
+        tour_time: formData.get("tour_time") || bookingInfo?.tourTime || "",
+        adults: bookingInfo?.adults ?? "",
+        children: bookingInfo?.children ?? "",
+      };
+
+      if (!isTourSingle1) {
+        // Non-toursingle1 pages use a simpler booking form.
+        payload.rider_type = payload.rider_type || "single";
+      }
+
+      return payload;
+    }
+
+    async function submitLeadToWebhook(payload) {
+      const webhookUrl = getWebhookUrl();
+      if (!webhookUrl) return { skipped: true };
+
+      const requestBody = JSON.stringify(payload);
+
+      // Use fire-and-forget transport to avoid CORS blocking on Apps Script endpoints.
+      if (navigator.sendBeacon) {
+        const blob = new Blob([requestBody], {
+          type: "text/plain;charset=UTF-8",
+        });
+        const queued = navigator.sendBeacon(webhookUrl, blob);
+        if (queued) {
+          return { skipped: false, transport: "sendBeacon" };
+        }
+      }
+
+      await fetch(webhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: requestBody,
+        keepalive: true,
+      });
+
+      return { skipped: false, transport: "no-cors" };
+    }
+
     function formatINRCurrency(value) {
       const amount = Number(value) || 0;
       return `₹${amount.toFixed(2)}`;
@@ -1163,9 +1227,29 @@
         };
       };
 
-      bookingForm.addEventListener("submit", function () {
+      bookingForm.addEventListener("submit", async function (e) {
+        e.preventDefault();
+
         const bookingInfo = window.getBookingInfo();
         localStorage.setItem("bookingData", JSON.stringify(bookingInfo));
+
+        const webhookUrl = getWebhookUrl();
+        if (!webhookUrl) {
+          showBookingMessage("Webhook URL not configured. Booking not submitted.", true);
+          return;
+        }
+
+        setSubmitState(true);
+
+        try {
+          await submitLeadToWebhook(buildLeadPayload(true, bookingInfo));
+          showBookingMessage("Booking received successfully.", false);
+        } catch (error) {
+          showBookingMessage("Unable to submit booking right now. Please try again.", true);
+          console.error("Booking webhook error:", error);
+        } finally {
+          setSubmitState(false);
+        }
       });
 
       return;
@@ -1379,7 +1463,9 @@
     };
 
     // Form Submit Handler
-    bookingForm.addEventListener("submit", function (e) {
+    bookingForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
       // Validate guest count
       if (!validateGuestCount()) {
         return;
@@ -1388,6 +1474,24 @@
       // Get all booking info
       const bookingInfo = window.getBookingInfo();
       localStorage.setItem("bookingData", JSON.stringify(bookingInfo));
+
+      const webhookUrl = getWebhookUrl();
+      if (!webhookUrl) {
+        showBookingMessage("Webhook URL not configured. Booking not submitted.", true);
+        return;
+      }
+
+      setSubmitState(true);
+
+      try {
+        await submitLeadToWebhook(buildLeadPayload(false, bookingInfo));
+        showBookingMessage("Booking received successfully.", false);
+      } catch (error) {
+        showBookingMessage("Unable to submit booking right now. Please try again.", true);
+        console.error("Booking webhook error:", error);
+      } finally {
+        setSubmitState(false);
+      }
     });
   });
 
@@ -1536,6 +1640,11 @@
   };
 
   var initRangeSlider = function () {
+    // Skip setup when pages do not include range slider markup or libraries.
+    if (!$('.slider-range').length || typeof wNumb === 'undefined' || typeof noUiSlider === 'undefined') {
+      return;
+    }
+
     var moneyFormat = wNumb({
         decimals: 0,
         thousand: ",",
@@ -1956,7 +2065,6 @@
     activeMenu();
     wishlistToggle();
     filterWishlist();
-    likeUnlike();
     setActiveMenu();
     formSearchSubmit();
     initRangeSlider();
