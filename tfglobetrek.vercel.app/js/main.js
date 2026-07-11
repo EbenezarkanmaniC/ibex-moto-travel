@@ -309,7 +309,7 @@
 
   const tour_data_detail = {
     title:
-      "Discovering Da Bia, the hamlet that captured an ASEAN Community Tourism Award",
+      "Ladakh: Where Rugged Mountains, Endless Roads, and Extraordinary Adventures Meet",
     place: "2972 Westheimer Rd. Santa Ana, Illinois 85486",
     maxGuest: 40,
     minAge: 10,
@@ -347,7 +347,7 @@
   if (/toursingle1\.html$/i.test(window.location.pathname)) {
     tour_data_detail.place = "Ladhak";
     tour_data_detail.maxGuest = 10;
-    tour_data_detail.minAge = 18;
+    tour_data_detail.minAge = "18+";
     tour_data_detail.contact = "+91 7010356556";
     tour_data_detail.languages = ["Tamil", "English", "Hindi", "Urdu"];
   }
@@ -1687,6 +1687,20 @@
     updatePeopleCurrent();
   };
 
+  var normalizeButtonArrowIcons = function () {
+    var arrowSelector = '.tf-btn img.icon[src*="icon-arrow-right.svg"]';
+    var arrowImages = document.querySelectorAll(arrowSelector);
+
+    if (!arrowImages.length) return;
+
+    arrowImages.forEach(function (img) {
+      var fontArrow = document.createElement('span');
+      fontArrow.className = 'icon icon-arrow-right btn-arrow-icon';
+      fontArrow.setAttribute('aria-hidden', 'true');
+      img.replaceWith(fontArrow);
+    });
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     // ===== HANDLE STAR RATING =====
     document.querySelectorAll(".list-star").forEach((list) => {
@@ -1947,6 +1961,7 @@
     formSearchSubmit();
     initRangeSlider();
     peopleTourWidget();
+    normalizeButtonArrowIcons();
 
   });
 })(jQuery);

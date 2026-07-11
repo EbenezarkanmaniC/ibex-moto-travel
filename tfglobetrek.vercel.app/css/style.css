@@ -2732,6 +2732,10 @@ h5 {
   font-size: 20px;
   flex-shrink: 0;
 }
+.tf-btn .btn-arrow-icon {
+  color: currentColor;
+  line-height: 1;
+}
 .tf-btn.hover-1:hover {
   color: var(--white);
   background-color: var(--primary-color);
