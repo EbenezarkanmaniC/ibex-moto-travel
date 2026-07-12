@@ -249,6 +249,7 @@
         }
 
         .terms-complete-btn {
+            --terms-progress: 0%;
             margin-top: 14px;
             width: 100%;
             border: 1.5px solid #2e7d32;
@@ -257,13 +258,37 @@
             border-radius: 10px;
             padding: 10px 14px;
             font-weight: 600;
-            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
 
-        .terms-complete-btn:hover {
+        .terms-complete-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: var(--terms-progress);
+            background: #2e7d32;
+            transition: width 0.2s ease;
+            z-index: 0;
+        }
+
+        .terms-complete-btn .terms-complete-btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .terms-complete-btn:not(.is-complete):hover {
             background: #f4fbf4;
             color: #1b5e20;
             border-color: #1b5e20;
+        }
+
+        .terms-complete-btn.is-complete {
+            color: #fff;
+            border-color: #2e7d32;
         }
 
         #termsAndConditionsSection {
@@ -614,10 +639,9 @@ function initTermsAgreementGate() {
     const termsScroll = document.getElementById("termsPdfScroll");
     const agreeCheckbox = document.getElementById("agreeTermsBooking");
     const bookNowBtn = document.getElementById("bookingNowBtn");
-    const bookingCard = document.getElementById("bookNowCard");
     const termsCompleteBtn = document.getElementById("termsCompleteBtn");
 
-    if (!termsScroll || !agreeCheckbox || !bookNowBtn || !bookingCard) {
+    if (!termsScroll || !agreeCheckbox || !bookNowBtn) {
         return;
     }
 
@@ -626,35 +650,81 @@ function initTermsAgreementGate() {
     bookNowBtn.disabled = true;
     let isUnlocked = false;
 
+    const updateProgressUI = (progressPercent) => {
+        if (!termsCompleteBtn) {
+            return;
+        }
+
+        const safeProgress = Math.max(0, Math.min(100, Math.round(progressPercent)));
+        const progressText = termsCompleteBtn.querySelector(".terms-complete-btn-text");
+
+        termsCompleteBtn.style.setProperty("--terms-progress", `${safeProgress}%`);
+
+        if (safeProgress >= 100) {
+            termsCompleteBtn.classList.add("is-complete");
+            if (progressText) {
+                progressText.textContent = "I Have Read Complete Terms - Completed";
+            }
+            return;
+        }
+
+        termsCompleteBtn.classList.remove("is-complete");
+        if (progressText) {
+            progressText.textContent = `I Have Read Complete Terms - ${safeProgress}%`;
+        }
+    };
+
     const unlockAgreement = () => {
         if (isUnlocked) {
             return;
         }
         isUnlocked = true;
+        updateProgressUI(100);
         agreeCheckbox.disabled = false;
-        bookingCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        agreeCheckbox.scrollIntoView({ behavior: "smooth", block: "center" });
         agreeCheckbox.focus({ preventScroll: true });
         termsScroll.removeEventListener("scroll", onTermsScroll);
     };
 
     const onTermsScroll = () => {
+        const readProgress = termsScroll.scrollHeight <= termsScroll.clientHeight
+            ? 100
+            : ((termsScroll.scrollTop + termsScroll.clientHeight) / termsScroll.scrollHeight) * 100;
+
+        updateProgressUI(readProgress);
+
         const isAtBottom = Math.ceil(termsScroll.scrollTop + termsScroll.clientHeight) >= termsScroll.scrollHeight - 4;
         if (isAtBottom) {
             unlockAgreement();
         }
     };
 
+    if (termsScroll._termsScrollHandler) {
+        termsScroll.removeEventListener("scroll", termsScroll._termsScrollHandler);
+    }
+    termsScroll._termsScrollHandler = onTermsScroll;
     termsScroll.addEventListener("scroll", onTermsScroll);
 
+    onTermsScroll();
+
     if (termsCompleteBtn) {
-        termsCompleteBtn.addEventListener("click", function () {
+        if (termsCompleteBtn._termsClickHandler) {
+            termsCompleteBtn.removeEventListener("click", termsCompleteBtn._termsClickHandler);
+        }
+        termsCompleteBtn._termsClickHandler = function () {
+            updateProgressUI(100);
             unlockAgreement();
-        });
+        };
+        termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
     }
 
-    agreeCheckbox.addEventListener("change", function () {
+    if (agreeCheckbox._termsCheckboxHandler) {
+        agreeCheckbox.removeEventListener("change", agreeCheckbox._termsCheckboxHandler);
+    }
+    agreeCheckbox._termsCheckboxHandler = function () {
         bookNowBtn.disabled = !agreeCheckbox.checked;
-    });
+    };
+    agreeCheckbox.addEventListener("change", agreeCheckbox._termsCheckboxHandler);
 }
 
 function scrollToTermsHeading() {
@@ -1304,8 +1374,7 @@ function scrollToTermsHeading() {
                                 aria-label="Terms and Conditions PDF">
                             </iframe>
                         </div>
-                        <button type="button" id="termsCompleteBtn" class="terms-complete-btn">
-                            I Have Read Complete Terms
+                        <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
                         </button>
                     </div>
                 </div>

@@ -1040,6 +1040,35 @@
     }
 
     function showBookingSuccessPopup() {
+      function resetBookingFormAfterSuccess() {
+        bookingForm.reset();
+
+        bookingForm
+          .querySelectorAll("input, select, textarea")
+          .forEach((input) => input.setCustomValidity(""));
+
+        const checkedRiderType = bookingForm.querySelector(
+          'input[name="rider_type"]:checked',
+        );
+        if (checkedRiderType) {
+          checkedRiderType.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+
+        const sameAsPerson1 = bookingForm.querySelector("#same_as_person1");
+        if (sameAsPerson1) {
+          sameAsPerson1.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+
+        const feedback = bookingForm.querySelector(".booking-submit-feedback");
+        if (feedback) {
+          feedback.textContent = "";
+        }
+
+        if (typeof window.initTermsAgreementGate === "function") {
+          window.initTermsAgreementGate();
+        }
+      }
+
       const existingPopup = document.getElementById("bookingSuccessPopup");
       if (existingPopup) {
         existingPopup.style.display = "flex";
@@ -1096,6 +1125,7 @@
 
       function closePopup() {
         popup.style.display = "none";
+        resetBookingFormAfterSuccess();
       }
 
       closeBtn.addEventListener("click", closePopup);
