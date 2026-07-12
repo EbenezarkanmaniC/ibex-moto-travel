@@ -1009,6 +1009,9 @@
     const bookingForm = document.querySelector(".tf-form-book.booking-form form");
     if (!bookingForm) return;
 
+    // Use custom validation flow only; prevents native validation from targeting hidden rider fields.
+    bookingForm.noValidate = true;
+
     const BOOKING_WEBHOOK_URL = (window.BOOKING_WEBHOOK_URL || "").trim();
 
     function getWebhookUrl() {
@@ -1090,7 +1093,7 @@
       popup.style.padding = "20px";
 
       const box = document.createElement("div");
-      box.style.background = "#fff";
+      box.style.background = "var(--three-color)";
       box.style.borderRadius = "14px";
       box.style.maxWidth = "560px";
       box.style.width = "100%";
@@ -1105,7 +1108,7 @@
       title.style.lineHeight = "1.25";
 
       const message = document.createElement("p");
-      message.textContent = "Thank you for registering. Excited to see you in the adventure. You will receive a payment link to your WhatsApp to confirm the booking.";
+      message.textContent = "Excited to see you in the adventure. You will receive a payment link to your WhatsApp to confirm the booking.";
       message.style.margin = "0";
       message.style.fontSize = "16px";
       message.style.lineHeight = "1.65";
@@ -1118,7 +1121,7 @@
       closeBtn.style.border = "0";
       closeBtn.style.borderRadius = "10px";
       closeBtn.style.padding = "10px 18px";
-      closeBtn.style.background = "#2e7d32";
+      closeBtn.style.background = "var(--primary-color)";
       closeBtn.style.color = "#fff";
       closeBtn.style.fontWeight = "600";
       closeBtn.style.cursor = "pointer";
