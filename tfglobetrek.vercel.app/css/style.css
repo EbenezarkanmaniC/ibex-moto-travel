@@ -9366,6 +9366,15 @@ input[type=checkbox]:checked {
   height: 800px;
 }
 
+.flat-map .map {
+  height: 800px;
+}
+.flat-map .map iframe {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
 .flat-tour-with-map {
   overflow: hidden;
   padding-right: 16px;
