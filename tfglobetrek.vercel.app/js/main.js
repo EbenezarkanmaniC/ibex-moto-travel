@@ -2169,6 +2169,253 @@
     });
   };
 
+  var registerInterestModalInit = function () {
+    var triggerButtons = Array.from(document.querySelectorAll(".register-account"));
+    if (!triggerButtons.length) return;
+
+    var registerInterestTriggers = triggerButtons.filter(function (btn) {
+      return /register\s*interest/i.test((btn.textContent || "").trim());
+    });
+
+    if (!registerInterestTriggers.length) return;
+
+    if (!document.getElementById("registerInterestModalStyles")) {
+      var style = document.createElement("style");
+      style.id = "registerInterestModalStyles";
+      style.textContent =
+        ".register-interest-modal .modal-content{border-radius:16px;border:0;overflow:hidden}" +
+        ".register-interest-modal .modal-header{padding:18px 22px;border-bottom:1px solid #efefef}" +
+        ".register-interest-modal .modal-body{padding:20px 22px 24px}" +
+        ".register-interest-modal .form-control{height:46px;border-radius:10px}" +
+        ".register-interest-modal .field-label{display:block;margin-bottom:7px;font-weight:600;color:#1f1f1f}" +
+        ".register-interest-modal .submit-wrap{margin-top:10px}" +
+        ".register-interest-modal .register-interest-feedback{margin-top:12px;font-size:14px;color:#1e8e3e}";
+      document.head.appendChild(style);
+    }
+
+    var modalEl = document.getElementById("registerInterestModal");
+    if (!modalEl) {
+      modalEl = document.createElement("div");
+      modalEl.className = "modal fade register-interest-modal";
+      modalEl.id = "registerInterestModal";
+      modalEl.tabIndex = -1;
+      modalEl.setAttribute("aria-hidden", "true");
+      modalEl.innerHTML =
+        '<div class="modal-dialog modal-dialog-centered">' +
+          '<div class="modal-content">' +
+            '<div class="modal-header">' +
+              '<h4 class="modal-title">Register Interest</h4>' +
+              '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
+            '</div>' +
+            '<div class="modal-body">' +
+              '<form id="registerInterestForm" data-webhook-url="https://script.google.com/macros/s/AKfycbzxaASOSSPmQczE3Am5LE_vK12avTH3pcqlx4C6a9zOlmOR9FMywr6pBXVf1CDYxlwU/exec" novalidate>' +
+                '<div class="mb-3">' +
+                  '<label class="field-label" for="ri_name">Name</label>' +
+                  '<input type="text" class="form-control" id="ri_name" name="name" required>' +
+                '</div>' +
+                '<div class="mb-3">' +
+                  '<label class="field-label" for="ri_email">Email</label>' +
+                  '<input type="email" class="form-control" id="ri_email" name="email" required>' +
+                '</div>' +
+                '<div class="mb-3">' +
+                  '<label class="field-label" for="ri_mobile">Mobile</label>' +
+                  '<input type="tel" class="form-control" id="ri_mobile" name="mobile" required>' +
+                '</div>' +
+                '<div class="mb-3">' +
+                  '<label class="field-label" for="ri_location">Location</label>' +
+                  '<input type="text" class="form-control" id="ri_location" name="location" placeholder="Your Location" required>' +
+                '</div>' +
+                '<input type="hidden" id="ri_expedition" name="expedition" value="Register Interest">' +
+                '<div class="submit-wrap">' +
+                  '<button type="submit" class="tf-btn primary hover-1 w-100">Join the Adventure</button>' +
+                '</div>' +
+                '<p class="register-interest-feedback" id="registerInterestFeedback" style="display:none;">Thanks for registering your interest.</p>' +
+              '</form>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modalEl);
+    }
+
+    var modalInstance = typeof bootstrap !== "undefined" && bootstrap.Modal
+      ? bootstrap.Modal.getOrCreateInstance(modalEl)
+      : null;
+
+    var registerForm = modalEl.querySelector("#registerInterestForm");
+    var feedback = modalEl.querySelector("#registerInterestFeedback");
+    var mobileInput = modalEl.querySelector("#ri_mobile");
+    var modalTitle = modalEl.querySelector(".modal-title");
+    var expeditionInput = modalEl.querySelector("#ri_expedition");
+
+    var REGISTER_INTEREST_WEBHOOK_URL = (window.REGISTER_INTEREST_WEBHOOK_URL || "").trim();
+    var BOOKING_WEBHOOK_URL = (window.BOOKING_WEBHOOK_URL || "").trim();
+
+    function getRegisterWebhookUrl() {
+      var fromForm = (registerForm?.dataset?.webhookUrl || "").trim();
+      return fromForm || REGISTER_INTEREST_WEBHOOK_URL || BOOKING_WEBHOOK_URL || "";
+    }
+
+    async function submitRegisterInterestLead(payload) {
+      var webhookUrl = getRegisterWebhookUrl();
+      if (!webhookUrl) {
+        return { skipped: true };
+      }
+
+      var requestBody = JSON.stringify(payload);
+
+      if (navigator.sendBeacon) {
+        var blob = new Blob([requestBody], {
+          type: "text/plain;charset=UTF-8",
+        });
+        var queued = navigator.sendBeacon(webhookUrl, blob);
+        if (queued) {
+          return { skipped: false, transport: "sendBeacon" };
+        }
+      }
+
+      await fetch(webhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: requestBody,
+        keepalive: true,
+      });
+
+      return { skipped: false, transport: "no-cors" };
+    }
+
+    function getExpeditionNameFromTrigger(triggerButton) {
+      if (!triggerButton) return "";
+
+      var expeditionTitle = "";
+      var cardRoot = triggerButton.closest(".item, .archive-bottom, .swiper-slide, .tour-item");
+      if (cardRoot) {
+        var titleEl = cardRoot.querySelector(".tour-title, .title, h5");
+        if (titleEl) {
+          expeditionTitle = (titleEl.textContent || "").trim();
+        }
+      }
+
+      if (!expeditionTitle) {
+        var dataTitle = (triggerButton.getAttribute("data-expedition") || "").trim();
+        if (dataTitle) {
+          expeditionTitle = dataTitle;
+        }
+      }
+
+      if (!expeditionTitle) {
+        expeditionTitle = "Register Interest";
+      }
+
+      return expeditionTitle;
+    }
+
+    function isValidMobileNumber(value) {
+      var cleaned = (value || "").replace(/\D/g, "");
+      return cleaned.length >= 10 && cleaned.length <= 15;
+    }
+
+    if (registerForm) {
+      registerForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        var isValid = registerForm.checkValidity();
+        if (mobileInput) {
+          var mobileValue = (mobileInput.value || "").trim();
+          if (!isValidMobileNumber(mobileValue)) {
+            mobileInput.setCustomValidity("Enter a valid mobile number (10-15 digits).");
+            isValid = false;
+          } else {
+            mobileInput.setCustomValidity("");
+          }
+        }
+
+        if (!isValid) {
+          registerForm.reportValidity();
+          return;
+        }
+
+        var submitBtn = registerForm.querySelector('button[type="submit"]');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+        }
+
+        var payload = {
+          lead_type: "register_interest",
+          source_page: window.location.pathname.split("/").pop() || "",
+          expedition: (expeditionInput?.value || modalTitle?.textContent || "Register Interest").trim(),
+          name: (registerForm.querySelector("#ri_name")?.value || "").trim(),
+          email: (registerForm.querySelector("#ri_email")?.value || "").trim(),
+          mobile: (registerForm.querySelector("#ri_mobile")?.value || "").trim(),
+          location: (registerForm.querySelector("#ri_location")?.value || "").trim(),
+          submitted_at: new Date().toISOString(),
+          send_email: true,
+        };
+
+        try {
+          await submitRegisterInterestLead(payload);
+
+          if (feedback) {
+            feedback.textContent = "Thanks for registering your interest. We'll share expedition updates with you shortly.";
+            feedback.style.color = "#1e8e3e";
+            feedback.style.display = "block";
+          }
+
+          setTimeout(function () {
+            if (modalInstance) {
+              modalInstance.hide();
+            }
+            registerForm.reset();
+            if (feedback) {
+              feedback.style.display = "none";
+            }
+          }, 900);
+        } catch (error) {
+          if (feedback) {
+            feedback.textContent = "Unable to submit right now. Please try again.";
+            feedback.style.color = "#d93025";
+            feedback.style.display = "block";
+          }
+          console.error("Register interest webhook error:", error);
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+          }
+        }
+      });
+    }
+
+    registerInterestTriggers.forEach(function (btn) {
+      btn.addEventListener("click", function (event) {
+        event.preventDefault();
+
+        if (feedback) {
+          feedback.style.display = "none";
+        }
+
+        if (registerForm) {
+          registerForm.reset();
+        }
+
+        if (modalTitle) {
+          modalTitle.textContent = getExpeditionNameFromTrigger(btn);
+        }
+
+        if (expeditionInput && modalTitle) {
+          expeditionInput.value = modalTitle.textContent;
+        }
+
+        if (modalInstance) {
+          modalInstance.show();
+          setTimeout(function () {
+            var firstInput = modalEl.querySelector("#ri_name");
+            if (firstInput) firstInput.focus();
+          }, 150);
+        }
+      });
+    });
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     // ===== HANDLE STAR RATING =====
     document.querySelectorAll(".list-star").forEach((list) => {
@@ -2429,6 +2676,7 @@
     initRangeSlider();
     peopleTourWidget();
     normalizeButtonArrowIcons();
+    registerInterestModalInit();
 
   });
 })(jQuery);

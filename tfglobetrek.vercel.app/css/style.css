@@ -143,6 +143,39 @@ body {
   font-style: inherit;
   font-weight: inherit;
 }
+
+/* Keep typography consistent with the IBEXMOTO logo style across the site. */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+span,
+li,
+button,
+input,
+textarea,
+select,
+label,
+small,
+strong,
+em,
+.title,
+.subtitle,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+.text,
+.text-white {
+  font-family: "Outfit", sans-serif !important;
+}
 body::-webkit-scrollbar {
   width: 0;
   height: 0px;
