@@ -250,7 +250,8 @@
 
         .terms-complete-btn {
             --terms-progress: 0%;
-            margin-top: 14px;
+            margin-top: 0;
+            margin-bottom: 14px;
             width: 100%;
             border: 1.5px solid #2e7d32;
             color: #2e7d32;
@@ -1367,6 +1368,8 @@ function scrollToTermsHeading() {
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">Terms & Conditions</div>
                         <p class="subtitle mb-4">Read the terms in full. Once you scroll to the end, we will return you to the booking card so you can accept and continue.</p>
+                        <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
+                        </button>
                         <div class="terms-pdf-scroll" id="termsPdfScroll" aria-label="Terms and conditions PDF scroll area">
                             <iframe
                                 src="finland.pdf#toolbar=1&navpanes=0&scrollbar=1"
@@ -1374,8 +1377,6 @@ function scrollToTermsHeading() {
                                 aria-label="Terms and Conditions PDF">
                             </iframe>
                         </div>
-                        <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
-                        </button>
                     </div>
                 </div>
                 <div class="col-xl-4">

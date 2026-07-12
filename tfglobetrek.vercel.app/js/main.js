@@ -1293,13 +1293,20 @@
       bookingForm
         .querySelectorAll('input[name="rider_type"]')
         .forEach((radio) => {
-          radio.addEventListener("change", toggleRiderTypeSections);
+          radio.addEventListener("change", function () {
+            toggleRiderTypeSections();
+            refreshReactiveValidationState();
+          });
         });
 
-      sameAsPerson1?.addEventListener("change", syncContactRequirement);
+      sameAsPerson1?.addEventListener("change", function () {
+        syncContactRequirement();
+        refreshReactiveValidationState();
+      });
 
       toggleRiderTypeSections();
       updateTotalByRiderType();
+      refreshReactiveValidationState();
 
       window.getBookingInfo = function () {
         const formData = new FormData(bookingForm);
@@ -1342,24 +1349,13 @@
         return (label?.textContent || "This field").trim();
       }
 
-      function normalizeInputValue(input) {
-        if (!input) return "";
-        const normalized = (input.value || "").trim();
-        input.value = normalized;
-        return normalized;
-      }
-
-      function markInvalid(input, message) {
-        input.setCustomValidity(message);
-        input.reportValidity();
-        input.focus({ preventScroll: true });
-        return false;
-      }
-
       function clearValidationState() {
         bookingForm
           .querySelectorAll("input, select, textarea")
-          .forEach((input) => input.setCustomValidity(""));
+          .forEach((input) => {
+            input.setCustomValidity("");
+            input.classList.remove("is-invalid");
+          });
       }
 
       function isValidEmail(value) {
@@ -1367,12 +1363,16 @@
       }
 
       function isValidPhone(value) {
-        return /^[0-9+()\-\s]{7,15}$/.test(value);
+        const trimmed = (value || "").trim();
+        if (!/^[0-9+()\-\s]+$/.test(trimmed)) {
+          return false;
+        }
+
+        const digitsOnly = trimmed.replace(/\D/g, "");
+        return digitsOnly.length >= 10 && digitsOnly.length <= 15;
       }
 
-      function validateActiveBookingForm() {
-        clearValidationState();
-
+      function getRequiredSelectorsForCurrentState() {
         const riderType = getRiderType();
         const sameContact = !!sameAsPerson1?.checked;
         const requiredSelectors =
@@ -1402,38 +1402,183 @@
           );
         }
 
-        for (const selector of requiredSelectors) {
-          const input = bookingForm.querySelector(selector);
-          if (!input) continue;
+        return requiredSelectors;
+      }
 
-          const value = normalizeInputValue(input);
-          if (!value) {
-            return markInvalid(input, `${getLabelText(input)} is required.`);
-          }
+      function clearFieldValidation(input) {
+        input.setCustomValidity("");
+        input.classList.remove("is-invalid");
+      }
 
-          if (input.type === "email" && !isValidEmail(value)) {
-            return markInvalid(input, "Please enter a valid email address.");
-          }
+      function setFieldInvalid(input, message, showMessage, showVisual) {
+        input.setCustomValidity(message);
+        if (showVisual) {
+          input.classList.add("is-invalid");
+        } else {
+          input.classList.remove("is-invalid");
+        }
+        if (showMessage) {
+          input.reportValidity();
+        }
+        return false;
+      }
 
-          if (input.type === "tel" && !isValidPhone(value)) {
-            return markInvalid(input, "Please enter a valid phone number.");
-          }
+      function validateSingleField(input, options) {
+        const config = options || {};
+        const showMessage = !!config.showMessage;
+        const trimValue = !!config.trimValue;
+        const touched = input?.dataset?.touched === "true";
+        const showVisual = showMessage || touched;
 
-          if (input.type === "number") {
-            const ageValue = Number(value);
-            if (!Number.isFinite(ageValue) || ageValue < 18) {
-              return markInvalid(input, "Age must be 18 or above.");
-            }
+        if (!input || !input.id) {
+          return true;
+        }
+
+        const requiredSelectors = getRequiredSelectorsForCurrentState();
+        const selector = `#${input.id}`;
+        const isRequiredNow = requiredSelectors.includes(selector);
+
+        if (!isRequiredNow) {
+          clearFieldValidation(input);
+          return true;
+        }
+
+        const rawValue = input.value || "";
+        const value = rawValue.trim();
+        if (trimValue && value !== rawValue) {
+          input.value = value;
+        }
+
+        if (!value) {
+          return setFieldInvalid(
+            input,
+            `${getLabelText(input)} is required.`,
+            showMessage,
+            showVisual,
+          );
+        }
+
+        if (input.type === "email" && !isValidEmail(value)) {
+          return setFieldInvalid(
+            input,
+            "Please enter a valid email address.",
+            showMessage,
+            showVisual,
+          );
+        }
+
+        if (input.type === "tel" && !isValidPhone(value)) {
+          return setFieldInvalid(
+            input,
+            "Please enter a valid phone number.",
+            showMessage,
+            showVisual,
+          );
+        }
+
+        if (input.type === "number") {
+          const ageValue = Number(value);
+          if (!Number.isFinite(ageValue) || ageValue < 18) {
+            return setFieldInvalid(
+              input,
+              "Age must be 18 or above.",
+              showMessage,
+              showVisual,
+            );
           }
         }
 
-        const termsCheckbox = bookingForm.querySelector("#agreeTermsBooking");
-        if (termsCheckbox && !termsCheckbox.checked) {
-          return markInvalid(termsCheckbox, "Please agree to the Terms and Conditions.");
-        }
-
+        clearFieldValidation(input);
         return true;
       }
+
+      function validateTermsCheckbox(showMessage) {
+        const termsCheckbox = bookingForm.querySelector("#agreeTermsBooking");
+        if (!termsCheckbox) {
+          return true;
+        }
+
+        const touched = termsCheckbox.dataset.touched === "true";
+        const showVisual = showMessage || touched;
+
+        termsCheckbox.setCustomValidity("");
+        termsCheckbox.classList.remove("is-invalid");
+
+        if (termsCheckbox.checked) {
+          return true;
+        }
+
+        termsCheckbox.setCustomValidity("Please agree to the Terms and Conditions.");
+        if (showVisual) {
+          termsCheckbox.classList.add("is-invalid");
+        }
+        if (showMessage) {
+          termsCheckbox.reportValidity();
+        }
+        return false;
+      }
+
+      function validateVisibleFields(showMessage) {
+        const requiredSelectors = getRequiredSelectorsForCurrentState();
+        let isValid = true;
+
+        requiredSelectors.forEach((selector) => {
+          const input = bookingForm.querySelector(selector);
+          if (!input) return;
+
+          const fieldOk = validateSingleField(input, {
+            showMessage: showMessage && isValid,
+            trimValue: false,
+          });
+
+          if (!fieldOk) {
+            isValid = false;
+          }
+        });
+
+        return isValid;
+      }
+
+      function refreshReactiveValidationState() {
+        validateVisibleFields(false);
+        validateTermsCheckbox(false);
+      }
+
+      function setupReactiveValidation() {
+        const textLikeInputs = bookingForm.querySelectorAll(
+          "#singleRiderFields input, #coupleRiderFields input, #person2ContactFields input",
+        );
+
+        textLikeInputs.forEach((input) => {
+          input.addEventListener("input", function () {
+            if (input.dataset.touched !== "true") {
+              clearFieldValidation(input);
+              return;
+            }
+            validateSingleField(input, { showMessage: false, trimValue: false });
+          });
+
+          input.addEventListener("blur", function () {
+            input.dataset.touched = "true";
+            validateSingleField(input, { showMessage: true, trimValue: true });
+          });
+        });
+
+        const termsCheckbox = bookingForm.querySelector("#agreeTermsBooking");
+        termsCheckbox?.addEventListener("change", function () {
+          termsCheckbox.dataset.touched = "true";
+          validateTermsCheckbox(false);
+        });
+      }
+
+      function validateActiveBookingForm() {
+        clearValidationState();
+        const fieldsValid = validateVisibleFields(true);
+        const termsValid = validateTermsCheckbox(true);
+        return fieldsValid && termsValid;
+      }
+
+      setupReactiveValidation();
 
       bookingForm.addEventListener("submit", async function (e) {
         e.preventDefault();
