@@ -214,11 +214,100 @@
             background: #fff;
         }
 
-        .terms-pdf-scroll iframe {
-            width: 100%;
-            min-height: 1200px;
+        .terms-modal .modal-dialog {
+            max-width: 900px;
+        }
+
+        .terms-modal .modal-content {
+            background: var(--three-color);
             border: 0;
+            border-radius: 14px;
+        }
+
+        .terms-modal .modal-header {
+            border-bottom: 1px solid var(--stoke-color);
+            padding: 18px 20px;
+        }
+
+        .terms-modal .modal-body {
+            padding: 18px 20px 20px;
+        }
+
+        .terms-pdf-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 12px;
+        }
+
+        .terms-pdf-actions .terms-pdf-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            background: #fff;
+            font-weight: 600;
+            line-height: 1.2;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .terms-pdf-actions .terms-pdf-action:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .terms-modal .terms-pdf-scroll {
+            height: 70vh;
+            max-height: 760px;
+        }
+
+        .terms-pdf-preview {
+            margin-top: 16px;
+            border: 1px solid var(--stoke-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .terms-pdf-preview iframe {
             display: block;
+            width: 100%;
+            height: 260px;
+            border: 0;
+        }
+
+        .terms-pdf-preview .preview-note {
+            padding: 12px 14px;
+            border-top: 1px solid var(--stoke-color);
+            background: #fff;
+        }
+
+        .terms-pdf-viewer {
+            padding: 12px;
+        }
+
+        .terms-pdf-page {
+            width: 100%;
+            margin: 0 0 12px;
+            display: block;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .terms-pdf-page:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-pdf-page canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #fff;
         }
 
         #bookingNowBtn[disabled] {
@@ -227,25 +316,39 @@
         }
 
         .read-terms-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            border: 1.5px solid #2e7d32;
-            color: #2e7d32;
-            background: #fff;
-            border-radius: 10px;
-            padding: 10px 14px;
-            font-weight: 600;
-            line-height: 1.3;
-            text-align: center;
-            transition: all 0.2s ease;
+            display: inline-block;
+            width: auto;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            color: var(--primary-color);
+            font-style: italic;
+            font-weight: 500;
+            line-height: 1.5;
+            text-decoration: underline !important;
+            text-decoration-color: var(--primary-color) !important;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+            text-decoration-skip-ink: auto;
+            cursor: pointer;
+            transition: color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .read-terms-wrap {
+            margin-top: 40px;
         }
 
         .read-terms-btn:hover {
-            background: #f4fbf4;
-            color: #1b5e20;
-            border-color: #1b5e20;
+            color: var(--secondary-color);
+            text-decoration-color: var(--secondary-color) !important;
+            opacity: 0.9;
+        }
+
+        .read-terms-btn:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+            border-radius: 2px;
         }
 
         .terms-complete-btn {
@@ -253,26 +356,42 @@
             margin-top: 0;
             margin-bottom: 14px;
             width: 100%;
-            border: 1.5px solid #2e7d32;
-            color: #2e7d32;
-            background: #fff;
-            border-radius: 10px;
-            padding: 10px 14px;
+            border: 0;
+            color: var(--primary-color);
+            background: transparent;
+            border-radius: 0;
+            padding: 0 0 4px;
             font-weight: 600;
             position: relative;
             overflow: hidden;
+            text-align: left;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
             transition: color 0.2s ease, border-color 0.2s ease;
         }
 
         .terms-complete-btn::before {
             content: "";
             position: absolute;
-            top: 0;
             left: 0;
-            height: 100%;
+            bottom: 0;
+            height: 2px;
             width: var(--terms-progress);
-            background: #2e7d32;
+            background: var(--primary-color);
             transition: width 0.2s ease;
+            z-index: 0;
+        }
+
+        .terms-complete-btn::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--primary-color);
+            opacity: 0.35;
             z-index: 0;
         }
 
@@ -282,14 +401,11 @@
         }
 
         .terms-complete-btn:not(.is-complete):hover {
-            background: #f4fbf4;
-            color: #1b5e20;
-            border-color: #1b5e20;
+            color: var(--primary-color);
         }
 
         .terms-complete-btn.is-complete {
-            color: #fff;
-            border-color: #2e7d32;
+            color: var(--primary-color);
         }
 
         #termsAndConditionsSection {
@@ -598,7 +714,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (readTermsBtn) {
         readTermsBtn.addEventListener("click", function (e) {
             e.preventDefault();
-            scrollToTermsHeading();
+            openTermsModal();
         });
     }
 
@@ -636,13 +752,75 @@ function copyShareLink() {
     }, 2000);
 }
 
+const TERMS_PDF_URL = "finland.pdf";
+let termsPdfRenderPromise = null;
+
+async function renderTermsPdf() {
+    const viewer = document.getElementById("termsPdfViewer");
+    const scrollContainer = document.getElementById("termsPdfScroll");
+
+    if (!viewer || !scrollContainer || typeof pdfjsLib === "undefined") {
+        return;
+    }
+
+    if (viewer.dataset.rendered === "true") {
+        return;
+    }
+
+    if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    if (!termsPdfRenderPromise) {
+        termsPdfRenderPromise = (async () => {
+            try {
+                viewer.innerHTML = "";
+                const pdf = await pdfjsLib.getDocument(TERMS_PDF_URL).promise;
+                const availableWidth = Math.max(300, scrollContainer.clientWidth - 24);
+
+                for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+                    const page = await pdf.getPage(pageNumber);
+                    const baseViewport = page.getViewport({ scale: 1 });
+                    const scale = availableWidth / baseViewport.width;
+                    const viewport = page.getViewport({ scale });
+
+                    const pageWrap = document.createElement("div");
+                    pageWrap.className = "terms-pdf-page";
+
+                    const canvas = document.createElement("canvas");
+                    const context = canvas.getContext("2d");
+
+                    canvas.width = Math.floor(viewport.width);
+                    canvas.height = Math.floor(viewport.height);
+
+                    pageWrap.appendChild(canvas);
+                    viewer.appendChild(pageWrap);
+
+                    await page.render({ canvasContext: context, viewport }).promise;
+                }
+
+                viewer.dataset.rendered = "true";
+            } catch (error) {
+                viewer.dataset.rendered = "false";
+                viewer.innerHTML = '<div class="subtitle" style="padding:16px;">Unable to load the PDF preview. Please check the file path or network access.</div>';
+                throw error;
+            }
+        })().finally(() => {
+            termsPdfRenderPromise = null;
+        });
+    }
+
+    return termsPdfRenderPromise;
+}
+
 function initTermsAgreementGate() {
     const termsScroll = document.getElementById("termsPdfScroll");
+    const termsModalEl = document.getElementById("termsModal");
     const agreeCheckbox = document.getElementById("agreeTermsBooking");
     const bookNowBtn = document.getElementById("bookingNowBtn");
     const termsCompleteBtn = document.getElementById("termsCompleteBtn");
 
-    if (!termsScroll || !agreeCheckbox || !bookNowBtn) {
+    if (!termsScroll || !termsModalEl || !agreeCheckbox || !bookNowBtn) {
         return;
     }
 
@@ -650,6 +828,14 @@ function initTermsAgreementGate() {
     agreeCheckbox.disabled = true;
     bookNowBtn.disabled = true;
     let isUnlocked = false;
+    let hasCompletedReading = false;
+    let hasClosedAfterReading = false;
+
+    const updateUnlockState = () => {
+        if (hasCompletedReading && hasClosedAfterReading) {
+            unlockAgreement();
+        }
+    };
 
     const updateProgressUI = (progressPercent) => {
         if (!termsCompleteBtn) {
@@ -663,16 +849,26 @@ function initTermsAgreementGate() {
 
         if (safeProgress >= 100) {
             termsCompleteBtn.classList.add("is-complete");
+            hasCompletedReading = true;
             if (progressText) {
-                progressText.textContent = "I Have Read Complete Terms - Completed";
+                progressText.textContent = "Reading complete. Close this popup to continue.";
             }
             return;
         }
 
         termsCompleteBtn.classList.remove("is-complete");
         if (progressText) {
-            progressText.textContent = `I Have Read Complete Terms - ${safeProgress}%`;
+            progressText.textContent = `Reading progress: ${safeProgress}%`;
         }
+    };
+
+    const resetProgressState = () => {
+        hasCompletedReading = false;
+        hasClosedAfterReading = false;
+        if (termsCompleteBtn) {
+            termsCompleteBtn.classList.remove("is-complete");
+        }
+        updateProgressUI(0);
     };
 
     const unlockAgreement = () => {
@@ -696,8 +892,27 @@ function initTermsAgreementGate() {
 
         const isAtBottom = Math.ceil(termsScroll.scrollTop + termsScroll.clientHeight) >= termsScroll.scrollHeight - 4;
         if (isAtBottom) {
-            unlockAgreement();
+            hasCompletedReading = true;
+            updateUnlockState();
         }
+    };
+
+    const onTermsModalHidden = () => {
+        if (!hasCompletedReading) {
+            return;
+        }
+        hasClosedAfterReading = true;
+        updateUnlockState();
+    };
+
+    const onTermsModalShown = () => {
+        resetProgressState();
+        renderTermsPdf().then(() => {
+            termsScroll.scrollTop = 0;
+            requestAnimationFrame(() => {
+                updateProgressUI(0);
+            });
+        });
     };
 
     if (termsScroll._termsScrollHandler) {
@@ -706,18 +921,29 @@ function initTermsAgreementGate() {
     termsScroll._termsScrollHandler = onTermsScroll;
     termsScroll.addEventListener("scroll", onTermsScroll);
 
-    onTermsScroll();
-
     if (termsCompleteBtn) {
         if (termsCompleteBtn._termsClickHandler) {
             termsCompleteBtn.removeEventListener("click", termsCompleteBtn._termsClickHandler);
         }
         termsCompleteBtn._termsClickHandler = function () {
+            hasCompletedReading = true;
             updateProgressUI(100);
-            unlockAgreement();
+            updateUnlockState();
         };
         termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
     }
+
+    if (termsModalEl._termsModalHiddenHandler) {
+        termsModalEl.removeEventListener("hidden.bs.modal", termsModalEl._termsModalHiddenHandler);
+    }
+    termsModalEl._termsModalHiddenHandler = onTermsModalHidden;
+    termsModalEl.addEventListener("hidden.bs.modal", termsModalEl._termsModalHiddenHandler);
+
+    if (termsModalEl._termsModalShownHandler) {
+        termsModalEl.removeEventListener("shown.bs.modal", termsModalEl._termsModalShownHandler);
+    }
+    termsModalEl._termsModalShownHandler = onTermsModalShown;
+    termsModalEl.addEventListener("shown.bs.modal", termsModalEl._termsModalShownHandler);
 
     if (agreeCheckbox._termsCheckboxHandler) {
         agreeCheckbox.removeEventListener("change", agreeCheckbox._termsCheckboxHandler);
@@ -726,19 +952,63 @@ function initTermsAgreementGate() {
         bookNowBtn.disabled = !agreeCheckbox.checked;
     };
     agreeCheckbox.addEventListener("change", agreeCheckbox._termsCheckboxHandler);
+
+    resetProgressState();
 }
 
-function scrollToTermsHeading() {
-    const termsSection = document.getElementById("termsAndConditionsSection");
-    if (!termsSection) {
+function openTermsModal() {
+    const termsModalEl = document.getElementById("termsModal");
+    if (!termsModalEl) {
         return;
     }
 
-    const topOffset = 120;
-    const sectionTop = termsSection.getBoundingClientRect().top + window.pageYOffset - topOffset;
-    window.scrollTo({ top: sectionTop, behavior: "smooth" });
+    if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+        const termsModal = bootstrap.Modal.getOrCreateInstance(termsModalEl);
+        termsModal.show();
+        return;
+    }
+
+    termsModalEl.style.display = "block";
+    termsModalEl.classList.add("show");
+    termsModalEl.removeAttribute("aria-hidden");
 }
 </script>
+<!-- Terms Modal -->
+<div class="modal fade terms-modal" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="termsModalLabel">Terms &amp; Conditions</h4>
+                <button
+                    type="button"
+                    class="btn-close"
+                    id="termsModalCloseBtn"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                    title="Close">
+                    <span class="visually-hidden">Close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p class="subtitle mb-3">Read till the end, then close this popup to enable the agreement checkbox.</p>
+                <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
+                    <span class="terms-complete-btn-text">Reading progress: 0%</span>
+                </button>
+                <div class="terms-pdf-actions">
+                    <a class="terms-pdf-action" href="finland.pdf" download target="_blank" rel="noopener noreferrer">
+                        Download PDF
+                    </a>
+                    <a class="terms-pdf-action" href="finland.pdf" target="_blank" rel="noopener noreferrer">
+                        Open PDF
+                    </a>
+                </div>
+                <div class="terms-pdf-scroll" id="termsPdfScroll" aria-label="Terms and conditions PDF scroll area">
+                    <div class="terms-pdf-viewer" id="termsPdfViewer" aria-label="Terms and Conditions PDF viewer"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- Share Modal -->
 <!-- Share Modal -->
 <div class="modal fade" id="shareModal" tabindex="-1">
@@ -1364,20 +1634,6 @@ function scrollToTermsHeading() {
                             </div>
                         </div>
                     </div>
-                    <div id="termsAndConditionsSection" class="box-property-detail property-faqs wow animate__animated animate__fadeInUp"
-                        data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic mb-6 h3">Terms & Conditions</div>
-                        <p class="subtitle mb-4">Read the terms in full. Once you scroll to the end, we will return you to the booking card so you can accept and continue.</p>
-                        <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
-                        </button>
-                        <div class="terms-pdf-scroll" id="termsPdfScroll" aria-label="Terms and conditions PDF scroll area">
-                            <iframe
-                                src="finland.pdf#toolbar=1&navpanes=0&scrollbar=1"
-                                title="Terms and Conditions PDF"
-                                aria-label="Terms and Conditions PDF">
-                            </iframe>
-                        </div>
-                    </div>
                 </div>
                 <div class="col-xl-4">
                     <div class="sticky-sidebar sidebar-tour wow animate__animated animate__fadeInDown"
@@ -1534,14 +1790,16 @@ function scrollToTermsHeading() {
                                             </div>
                                         </div>
                                     </div>
-                                    <a id="readTermsBtn" href="#termsAndConditionsSection" class="read-terms-btn form-group">
-                                        Read Terms &amp; Conditions
-                                    </a>
                                     <!-- Total -->
                                     <div class="tf-booking-totals form-group">
                                         <div class="tf-total-label h5">Total:</div>
                                         <div class="tf-total-value h5">₹50000.00</div>
                                         <input type="hidden" name="total_amount" value="260.00">
+                                    </div>
+                                    <div class="read-terms-wrap">
+                                        <a id="readTermsBtn" class="read-terms-btn" href="#">
+                                            Read Terms &amp; Conditions
+                                        </a>
                                     </div>
                                     <div class="form-wg save-in mt-3">
                                         <label class="check-box">
@@ -1932,6 +2190,7 @@ function scrollToTermsHeading() {
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/swiper-bundle.min.js"></script>
     <script src="js/swiper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     
     <script src="js/wow.min.js"></script>
     <script src="js/fancybox.umd.js"></script>
