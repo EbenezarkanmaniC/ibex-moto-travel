@@ -2208,7 +2208,7 @@
               '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
             '</div>' +
             '<div class="modal-body">' +
-              '<form id="registerInterestForm" data-webhook-url="https://script.google.com/macros/s/AKfycbzxaASOSSPmQczE3Am5LE_vK12avTH3pcqlx4C6a9zOlmOR9FMywr6pBXVf1CDYxlwU/exec" novalidate>' +
+              '<form id="registerInterestForm" data-webhook-url="https://script.google.com/macros/s/AKfycbx1ui2UV_Y6BHpG6W6c7SiTYB90d-SAORe88vWe6GKkSyQ0w-gAa_rzoRTR75Bn_Ta8/exec" novalidate>' +
                 '<div class="mb-3">' +
                   '<label class="field-label" for="ri_name">Name</label>' +
                   '<input type="text" class="form-control" id="ri_name" name="name" required>' +
