@@ -1039,6 +1039,79 @@
       feedback.style.color = isError ? "#d93025" : "#1e8e3e";
     }
 
+    function showBookingSuccessPopup() {
+      const existingPopup = document.getElementById("bookingSuccessPopup");
+      if (existingPopup) {
+        existingPopup.style.display = "flex";
+        return;
+      }
+
+      const popup = document.createElement("div");
+      popup.id = "bookingSuccessPopup";
+      popup.setAttribute("role", "dialog");
+      popup.setAttribute("aria-modal", "true");
+      popup.setAttribute("aria-label", "Booking successful");
+      popup.style.position = "fixed";
+      popup.style.inset = "0";
+      popup.style.background = "rgba(0, 0, 0, 0.45)";
+      popup.style.display = "flex";
+      popup.style.alignItems = "center";
+      popup.style.justifyContent = "center";
+      popup.style.zIndex = "99999";
+      popup.style.padding = "20px";
+
+      const box = document.createElement("div");
+      box.style.background = "#fff";
+      box.style.borderRadius = "14px";
+      box.style.maxWidth = "560px";
+      box.style.width = "100%";
+      box.style.padding = "28px 24px";
+      box.style.boxShadow = "0 20px 50px rgba(0, 0, 0, 0.2)";
+      box.style.textAlign = "center";
+
+      const title = document.createElement("h3");
+      title.textContent = "Thank You For Registering";
+      title.style.margin = "0 0 12px";
+      title.style.fontSize = "28px";
+      title.style.lineHeight = "1.25";
+
+      const message = document.createElement("p");
+      message.textContent = "Thank you for registering. Excited to see you in the adventure. You will receive a payment link to your WhatsApp to confirm the booking.";
+      message.style.margin = "0";
+      message.style.fontSize = "16px";
+      message.style.lineHeight = "1.65";
+      message.style.color = "#2d2d2d";
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.textContent = "Close";
+      closeBtn.style.marginTop = "20px";
+      closeBtn.style.border = "0";
+      closeBtn.style.borderRadius = "10px";
+      closeBtn.style.padding = "10px 18px";
+      closeBtn.style.background = "#2e7d32";
+      closeBtn.style.color = "#fff";
+      closeBtn.style.fontWeight = "600";
+      closeBtn.style.cursor = "pointer";
+
+      function closePopup() {
+        popup.style.display = "none";
+      }
+
+      closeBtn.addEventListener("click", closePopup);
+      popup.addEventListener("click", function (event) {
+        if (event.target === popup) {
+          closePopup();
+        }
+      });
+
+      box.appendChild(title);
+      box.appendChild(message);
+      box.appendChild(closeBtn);
+      popup.appendChild(box);
+      document.body.appendChild(popup);
+    }
+
     function buildLeadPayload(isTourSingle1, bookingInfo) {
       const formData = new FormData(bookingForm);
       const payload = {
@@ -1047,14 +1120,17 @@
         single_name: formData.get("single_name") || "",
         single_age: formData.get("single_age") || "",
         single_location: formData.get("single_location") || "",
+        single_email: formData.get("single_email") || "",
         single_phone: formData.get("single_phone") || "",
         person1_name: formData.get("person1_name") || "",
         person1_age: formData.get("person1_age") || "",
         person1_location: formData.get("person1_location") || "",
+        person1_email: formData.get("person1_email") || "",
         person1_phone: formData.get("person1_phone") || "",
         person2_name: formData.get("person2_name") || "",
         person2_age: formData.get("person2_age") || "",
         person2_location: formData.get("person2_location") || "",
+        person2_email: formData.get("person2_email") || "",
         person2_phone: formData.get("person2_phone") || "",
         same_as_person1: formData.has("same_as_person1"),
         total_amount: formData.get("total_amount") || (bookingInfo?.totalAmount ?? ""),
@@ -1209,6 +1285,7 @@
             name: formData.get("single_name") || "",
             age: formData.get("single_age") || "",
             location: formData.get("single_location") || "",
+            email: formData.get("single_email") || "",
             phone: formData.get("single_phone") || "",
           },
           couple: {
@@ -1217,9 +1294,11 @@
             person2Name: formData.get("person2_name") || "",
             person2Age: formData.get("person2_age") || "",
             person1Location: formData.get("person1_location") || "",
+            person1Email: formData.get("person1_email") || "",
             person1Phone: formData.get("person1_phone") || "",
             sameAsPerson1: !!formData.get("same_as_person1"),
             person2Location: formData.get("person2_location") || "",
+            person2Email: formData.get("person2_email") || "",
             person2Phone: formData.get("person2_phone") || "",
           },
           totalAmount: parseFloat(totalHiddenInput?.value) || 0,
@@ -1227,8 +1306,111 @@
         };
       };
 
+      function getLabelText(input) {
+        if (!input || !input.id) return "This field";
+        const label = bookingForm.querySelector(`label[for="${input.id}"]`);
+        return (label?.textContent || "This field").trim();
+      }
+
+      function normalizeInputValue(input) {
+        if (!input) return "";
+        const normalized = (input.value || "").trim();
+        input.value = normalized;
+        return normalized;
+      }
+
+      function markInvalid(input, message) {
+        input.setCustomValidity(message);
+        input.reportValidity();
+        input.focus({ preventScroll: true });
+        return false;
+      }
+
+      function clearValidationState() {
+        bookingForm
+          .querySelectorAll("input, select, textarea")
+          .forEach((input) => input.setCustomValidity(""));
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      }
+
+      function isValidPhone(value) {
+        return /^[0-9+()\-\s]{7,15}$/.test(value);
+      }
+
+      function validateActiveBookingForm() {
+        clearValidationState();
+
+        const riderType = getRiderType();
+        const sameContact = !!sameAsPerson1?.checked;
+        const requiredSelectors =
+          riderType === "single"
+            ? [
+                "#single_name",
+                "#single_age",
+                "#single_location",
+                "#single_email",
+                "#single_phone",
+              ]
+            : [
+                "#person1_name",
+                "#person1_age",
+                "#person2_name",
+                "#person2_age",
+                "#person1_location",
+                "#person1_email",
+                "#person1_phone",
+              ];
+
+        if (riderType === "couple" && !sameContact) {
+          requiredSelectors.push(
+            "#person2_location",
+            "#person2_email",
+            "#person2_phone",
+          );
+        }
+
+        for (const selector of requiredSelectors) {
+          const input = bookingForm.querySelector(selector);
+          if (!input) continue;
+
+          const value = normalizeInputValue(input);
+          if (!value) {
+            return markInvalid(input, `${getLabelText(input)} is required.`);
+          }
+
+          if (input.type === "email" && !isValidEmail(value)) {
+            return markInvalid(input, "Please enter a valid email address.");
+          }
+
+          if (input.type === "tel" && !isValidPhone(value)) {
+            return markInvalid(input, "Please enter a valid phone number.");
+          }
+
+          if (input.type === "number") {
+            const ageValue = Number(value);
+            if (!Number.isFinite(ageValue) || ageValue < 18) {
+              return markInvalid(input, "Age must be 18 or above.");
+            }
+          }
+        }
+
+        const termsCheckbox = bookingForm.querySelector("#agreeTermsBooking");
+        if (termsCheckbox && !termsCheckbox.checked) {
+          return markInvalid(termsCheckbox, "Please agree to the Terms and Conditions.");
+        }
+
+        return true;
+      }
+
       bookingForm.addEventListener("submit", async function (e) {
         e.preventDefault();
+
+        if (!validateActiveBookingForm()) {
+          return;
+        }
 
         const bookingInfo = window.getBookingInfo();
         localStorage.setItem("bookingData", JSON.stringify(bookingInfo));
@@ -1244,6 +1426,7 @@
         try {
           await submitLeadToWebhook(buildLeadPayload(true, bookingInfo));
           showBookingMessage("Booking received successfully.", false);
+          showBookingSuccessPopup();
         } catch (error) {
           showBookingMessage("Unable to submit booking right now. Please try again.", true);
           console.error("Booking webhook error:", error);
@@ -1486,6 +1669,7 @@
       try {
         await submitLeadToWebhook(buildLeadPayload(false, bookingInfo));
         showBookingMessage("Booking received successfully.", false);
+        showBookingSuccessPopup();
       } catch (error) {
         showBookingMessage("Unable to submit booking right now. Please try again.", true);
         console.error("Booking webhook error:", error);
