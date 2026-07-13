@@ -217,8 +217,8 @@
         }
 
         .terms-pdf-scroll {
-            height: 520px;
-            overflow-y: auto;
+            height: auto;
+            overflow: visible;
             border: 1px solid var(--stoke-color);
             border-radius: 12px;
             background: #fff;
@@ -241,6 +241,12 @@
 
         .terms-modal .modal-body {
             padding: 18px 20px 20px;
+        }
+
+        .terms-fixed-head {
+            background: var(--three-color);
+            padding: 14px 20px 10px;
+            border-bottom: 1px solid var(--stoke-color);
         }
 
         .terms-pdf-actions {
@@ -271,9 +277,31 @@
             color: #fff;
         }
 
+        .terms-agree-wrap {
+            margin-top: 12px;
+        }
+
+        .terms-agree-wrap .check-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        .terms-agree-wrap .checkmark {
+            margin: 0;
+        }
+
+        .terms-agree-wrap #agreeTermsBooking {
+            border-color: var(--primary-color) !important;
+        }
+
+        .terms-agree-wrap #agreeTermsBooking:checked {
+            border-color: var(--primary-color) !important;
+        }
+
         .terms-modal .terms-pdf-scroll {
-            height: 70vh;
-            max-height: 760px;
+            max-height: none;
         }
 
         .terms-pdf-preview {
@@ -420,6 +448,14 @@
 
         #termsAndConditionsSection {
             scroll-margin-top: 120px;
+        }
+
+        @media (max-width: 767px) {
+            body.modal-open .floating-social-icons,
+            body.modal-open .shared-floating-socials,
+            body.modal-open .whatsapp-float {
+                display: none !important;
+            }
         }
     </style>
     <!-- Favicon -->
@@ -824,7 +860,7 @@ async function renderTermsPdf() {
 }
 
 function initTermsAgreementGate() {
-    const termsScroll = document.getElementById("termsPdfScroll");
+    const termsScroll = document.getElementById("termsModalBody");
     const termsModalEl = document.getElementById("termsModal");
     const agreeCheckbox = document.getElementById("agreeTermsBooking");
     const bookNowBtn = document.getElementById("bookingNowBtn");
@@ -839,10 +875,9 @@ function initTermsAgreementGate() {
     bookNowBtn.disabled = true;
     let isUnlocked = false;
     let hasCompletedReading = false;
-    let hasClosedAfterReading = false;
 
     const updateUnlockState = () => {
-        if (hasCompletedReading && hasClosedAfterReading) {
+        if (hasCompletedReading) {
             unlockAgreement();
         }
     };
@@ -861,7 +896,7 @@ function initTermsAgreementGate() {
             termsCompleteBtn.classList.add("is-complete");
             hasCompletedReading = true;
             if (progressText) {
-                progressText.textContent = "Reading complete. Close this popup to continue.";
+                progressText.textContent = "Reading complete.";
             }
             return;
         }
@@ -874,7 +909,6 @@ function initTermsAgreementGate() {
 
     const resetProgressState = () => {
         hasCompletedReading = false;
-        hasClosedAfterReading = false;
         if (termsCompleteBtn) {
             termsCompleteBtn.classList.remove("is-complete");
         }
@@ -907,14 +941,6 @@ function initTermsAgreementGate() {
         }
     };
 
-    const onTermsModalHidden = () => {
-        if (!hasCompletedReading) {
-            return;
-        }
-        hasClosedAfterReading = true;
-        updateUnlockState();
-    };
-
     const onTermsModalShown = () => {
         resetProgressState();
         renderTermsPdf().then(() => {
@@ -943,12 +969,6 @@ function initTermsAgreementGate() {
         termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
     }
 
-    if (termsModalEl._termsModalHiddenHandler) {
-        termsModalEl.removeEventListener("hidden.bs.modal", termsModalEl._termsModalHiddenHandler);
-    }
-    termsModalEl._termsModalHiddenHandler = onTermsModalHidden;
-    termsModalEl.addEventListener("hidden.bs.modal", termsModalEl._termsModalHiddenHandler);
-
     if (termsModalEl._termsModalShownHandler) {
         termsModalEl.removeEventListener("shown.bs.modal", termsModalEl._termsModalShownHandler);
     }
@@ -960,6 +980,20 @@ function initTermsAgreementGate() {
     }
     agreeCheckbox._termsCheckboxHandler = function () {
         bookNowBtn.disabled = !agreeCheckbox.checked;
+
+        if (!agreeCheckbox.checked) {
+            return;
+        }
+
+        if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+            const termsModal = bootstrap.Modal.getOrCreateInstance(termsModalEl);
+            termsModal.hide();
+            return;
+        }
+
+        termsModalEl.classList.remove("show");
+        termsModalEl.style.display = "none";
+        termsModalEl.setAttribute("aria-hidden", "true");
     };
     agreeCheckbox.addEventListener("change", agreeCheckbox._termsCheckboxHandler);
 
@@ -999,21 +1033,21 @@ function openTermsModal() {
                     <span class="visually-hidden">Close</span>
                 </button>
             </div>
-            <div class="modal-body">
-                <p class="subtitle mb-3">Read till the end, then close this popup to enable the agreement checkbox.</p>
-                <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
-                    <span class="terms-complete-btn-text">Reading progress: 0%</span>
-                </button>
-                <div class="terms-pdf-actions">
-                    <a class="terms-pdf-action" href="finland.pdf" download target="_blank" rel="noopener noreferrer">
-                        Download PDF
-                    </a>
-                    <a class="terms-pdf-action" href="finland.pdf" target="_blank" rel="noopener noreferrer">
-                        Open PDF
-                    </a>
+                <div class="terms-fixed-head">
+                    <p class="subtitle mb-3">Read till the end, then tick the agreement checkbox below.</p>
+                    <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
+                        <span class="terms-complete-btn-text">Reading progress: 0%</span>
+                    </button>
                 </div>
+                <div class="modal-body" id="termsModalBody">
                 <div class="terms-pdf-scroll" id="termsPdfScroll" aria-label="Terms and conditions PDF scroll area">
                     <div class="terms-pdf-viewer" id="termsPdfViewer" aria-label="Terms and Conditions PDF viewer"></div>
+                </div>
+                <div class="form-wg save-in terms-agree-wrap">
+                    <label class="check-box">
+                        <input type="checkbox" id="agreeTermsBooking" name="agree_terms_booking" class="tf-checkbox" disabled>
+                        <span class="checkmark subtitle">I agree to the Terms and Conditions.</span>
+                    </label>
                 </div>
             </div>
         </div>
@@ -1808,14 +1842,8 @@ function openTermsModal() {
                                     </div>
                                     <div class="read-terms-wrap">
                                         <a id="readTermsBtn" class="read-terms-btn" href="#">
-                                            Read Terms &amp; Conditions
+                                            Read the Terms &amp; Conditions
                                         </a>
-                                    </div>
-                                    <div class="form-wg save-in mt-3">
-                                        <label class="check-box">
-                                            <input type="checkbox" id="agreeTermsBooking" name="agree_terms_booking" class="tf-checkbox" disabled>
-                                            <span class="checkmark subtitle">I have read and agree to the Terms and Conditions.</span>
-                                        </label>
                                     </div>
                                     <!-- Submit Button -->
                                     <button id="bookingNowBtn" class="form-group tf-btn primary hover-1 w-full" type="submit" disabled>

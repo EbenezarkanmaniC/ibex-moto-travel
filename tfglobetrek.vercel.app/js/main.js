@@ -1496,7 +1496,7 @@
       }
 
       function validateTermsCheckbox(showMessage) {
-        const termsCheckbox = bookingForm.querySelector("#agreeTermsBooking");
+        const termsCheckbox = document.getElementById("agreeTermsBooking");
         if (!termsCheckbox) {
           return true;
         }
@@ -1567,7 +1567,7 @@
           });
         });
 
-        const termsCheckbox = bookingForm.querySelector("#agreeTermsBooking");
+        const termsCheckbox = document.getElementById("agreeTermsBooking");
         termsCheckbox?.addEventListener("change", function () {
           termsCheckbox.dataset.touched = "true";
           validateTermsCheckbox(false);
