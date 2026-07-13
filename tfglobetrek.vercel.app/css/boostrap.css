@@ -417,6 +417,10 @@ a {
   margin: 0;
   padding: 0;
 }
+
+.col-lg-8{
+ width: fit-content !important;
+}
 fieldset {
   min-width: 0;
   padding: 0;
