@@ -19,7 +19,20 @@
     <link rel="stylesheet" href="css/animate.css">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        .tf-best-trip {
+            display: none !important;
+        }
+
         @media (max-width: 575px) {
+            .tf-best-trip {
+                display: block !important;
+                padding-bottom: 0 !important;
+            }
+
+            .tf-best-trip + .flat-section {
+                padding-top: 0 !important;
+            }
+
             .tf-best-trip .tf-scroll-text {
                 min-height: 220px;
                 padding: 30px 0;
