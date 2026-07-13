@@ -18,6 +18,66 @@
     <link rel="stylesheet" href="css/swiper-bundle.min.css">
     <link rel="stylesheet" href="css/animate.css">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        @media (max-width: 767px) {
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 18px !important;
+            }
+
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .content-right {
+                order: 1;
+                width: 100% !important;
+                align-items: center !important;
+                text-align: center;
+            }
+
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image {
+                order: 2;
+                display: flex !important;
+                flex-direction: column;
+                width: calc(100% + 94px) !important;
+                margin: 0 -47px !important;
+                padding: 0 !important;
+                gap: 12px;
+            }
+
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image .image-left,
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image .image-right {
+                position: static !important;
+                left: auto !important;
+                top: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                aspect-ratio: 1 / 1 !important;
+                overflow: hidden;
+                border-radius: 16px;
+                flex: none !important;
+            }
+
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image .image-left img,
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image .image-right img {
+                width: 100% !important;
+                height: 100% !important;
+                object-fit: cover !important;
+                display: block !important;
+                transition: transform 0.35s ease, filter 0.35s ease;
+            }
+
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image .image-left:hover img,
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image .image-right:hover img {
+                filter: brightness(0.88);
+                transform: scale(1.02);
+            }
+
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image .hover-img-wrap::before,
+            .tf-vacation-hero.mx-4.style-01 .flat-img-with-text .box-image .hover-img-wrap::after {
+                opacity: 0 !important;
+                background: transparent !important;
+            }
+        }
+    </style>
     <!-- Favicon -->
     <link rel="shortcut icon" href="images/logo/logo.png">
     <link rel="apple-touch-icon-precomposed" href="images/logo/logo.png">
@@ -338,9 +398,7 @@
                 <div class="box-title wow animate__animated animate__fadeInUp" data-wow-duration="1s"
                     data-wow-delay="0.2s">
                     <div class="title h1">Why choose IbexMoto.</div>
-                    <div class="subtitle">
-                        Discover the Most Popular Places to Visit.
-                    </div>
+                    
                 </div>
             </div>
         </div>
