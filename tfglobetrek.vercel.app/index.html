@@ -128,6 +128,13 @@
             margin-bottom: 0;
         }
 
+        @media (min-width: 768px) {
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-name,
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-role {
+                color: var(--primary-color) !important;
+            }
+        }
+
         @keyframes founder-wave {
             0%,
             100% {
@@ -682,7 +689,10 @@
                     <div class="flat-service wow animate__animated animate__fadeInUp" data-wow-delay="0.3s">
                         <div class="left">
                             <div class="profile">
-                                <img src="images/vacation/vc-01.jpg" alt="Founder">
+                                <picture>
+                                    <source media="(max-width: 767px)" srcset="images/vacation/siraj2.jpeg">
+                                    <img src="images/vacation/siraj.jpeg" alt="Founder">
+                                </picture>
                             </div>
                             <h3 class="founder-name">SIRAJHUDIN AMMAAN</h3>
                             <p class="role founder-role">Founder & Lead Rider</p>
