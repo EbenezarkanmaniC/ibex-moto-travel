@@ -2419,6 +2419,127 @@
     });
   };
 
+  var contactFormInit = function () {
+    var form = document.getElementById("contactform");
+    if (!form) return;
+
+    if (!document.getElementById("contactThanksModalStyles")) {
+      var style = document.createElement("style");
+      style.id = "contactThanksModalStyles";
+      style.textContent =
+        ".contact-thanks-modal .modal-content{border-radius:16px;border:0;overflow:hidden}" +
+        ".contact-thanks-modal .modal-body{padding:22px 24px;text-align:center}" +
+        ".contact-thanks-modal .thanks-title{margin:0 0 8px;font-size:24px;font-weight:700}" +
+        ".contact-thanks-modal .thanks-text{margin:0;color:#5c5e61}";
+      document.head.appendChild(style);
+    }
+
+    var modalEl = document.getElementById("contactThanksModal");
+    if (!modalEl) {
+      modalEl = document.createElement("div");
+      modalEl.className = "modal fade contact-thanks-modal";
+      modalEl.id = "contactThanksModal";
+      modalEl.tabIndex = -1;
+      modalEl.setAttribute("aria-hidden", "true");
+      modalEl.innerHTML =
+        '<div class="modal-dialog modal-dialog-centered">' +
+          '<div class="modal-content">' +
+            '<div class="modal-body">' +
+              '<h4 class="thanks-title">Thank You</h4>' +
+              '<p class="thanks-text">Thanks for reaching us. We will get in touch soon.</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      document.body.appendChild(modalEl);
+    }
+
+    var thanksModal = typeof bootstrap !== "undefined" && bootstrap.Modal
+      ? bootstrap.Modal.getOrCreateInstance(modalEl)
+      : null;
+
+    var BOOKING_WEBHOOK_URL = (window.BOOKING_WEBHOOK_URL || "").trim();
+    var REGISTER_INTEREST_WEBHOOK_URL = (window.REGISTER_INTEREST_WEBHOOK_URL || "").trim();
+
+    function getContactWebhookUrl() {
+      var fromForm = (form?.dataset?.webhookUrl || "").trim();
+      return fromForm || REGISTER_INTEREST_WEBHOOK_URL || BOOKING_WEBHOOK_URL || "";
+    }
+
+    async function submitContactLead(payload) {
+      var webhookUrl = getContactWebhookUrl();
+      if (!webhookUrl) {
+        return { skipped: true };
+      }
+
+      var requestBody = JSON.stringify(payload);
+
+      if (navigator.sendBeacon) {
+        var blob = new Blob([requestBody], {
+          type: "text/plain;charset=UTF-8",
+        });
+        var queued = navigator.sendBeacon(webhookUrl, blob);
+        if (queued) {
+          return { skipped: false, transport: "sendBeacon" };
+        }
+      }
+
+      await fetch(webhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: requestBody,
+        keepalive: true,
+      });
+
+      return { skipped: false, transport: "no-cors" };
+    }
+
+    var requiredFields = ["name", "email", "phone", "interest", "message"];
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      var formData = new FormData(form);
+      var hasAllRequired = requiredFields.every(function (field) {
+        return (formData.get(field) || "").toString().trim() !== "";
+      });
+
+      if (!hasAllRequired || !form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      var submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      var payload = {
+        lead_type: "contact_enquiry",
+        source_page: window.location.pathname.split("/").pop() || "",
+        name: (formData.get("name") || "").toString().trim(),
+        email: (formData.get("email") || "").toString().trim(),
+        phone: (formData.get("phone") || "").toString().trim(),
+        interest: (formData.get("interest") || "").toString().trim(),
+        message: (formData.get("message") || "").toString().trim(),
+        submitted_at: new Date().toISOString(),
+        send_email: true,
+      };
+
+      try {
+        await submitContactLead(payload);
+        form.reset();
+        if (thanksModal) {
+          thanksModal.show();
+        } else {
+          alert("Thanks for reaching us. We will get in touch soon.");
+        }
+      } catch (error) {
+        console.error("Contact form webhook error:", error);
+        alert("Unable to submit right now. Please try again.");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     // ===== HANDLE STAR RATING =====
     document.querySelectorAll(".list-star").forEach((list) => {
@@ -2680,6 +2801,7 @@
     peopleTourWidget();
     normalizeButtonArrowIcons();
     registerInterestModalInit();
+    contactFormInit();
 
   });
 })(jQuery);
