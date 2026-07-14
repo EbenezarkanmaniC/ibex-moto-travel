@@ -2081,6 +2081,14 @@ h5 {
   padding-right: 20px !important;
 }
 
+@media (min-width: 680px) {
+  .about-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+  }
+
+}
+
 .shadow-none {
   box-shadow: none;
 }
