@@ -17,6 +17,49 @@
         <link rel="stylesheet" href="css/swiper-bundle.min.css">
         <link rel="stylesheet" href="css/animate.css">
         <link rel="stylesheet" href="css/style.css">
+        <style>
+            @media (max-width: 767px) {
+                .listing-main-section {
+                    padding-top: 104px !important;
+                }
+
+                .listing-main-section .box-listing-top {
+                    padding-bottom: 0 !important;
+                    margin-bottom: 20px !important;
+                }
+
+                .listing-main-section .box-listing-top .box-title {
+                    margin-bottom: 20px !important;
+                    border-bottom: 0 !important;
+                }
+            }
+
+            @media (min-width: 768px) {
+                .listing-main-section {
+                    padding-top: 128px !important;
+                }
+            }
+
+            @media (width: 344px) and (height: 882px) {
+                .listing-main-section {
+                    padding-top: 104px !important;
+                }
+
+                .listing-main-section .box-listing-top {
+                    margin-bottom: 48px !important;
+                }
+            }
+
+            @media (width: 540px) and (height: 720px) {
+                .listing-main-section {
+                    padding-top: 104px !important;
+                }
+
+                .listing-main-section .box-listing-top {
+                    margin-bottom: 48px !important;
+                }
+            }
+        </style>
         <!-- Favicon -->
         <link rel="shortcut icon" href="images/logo/logo.png">
         <link rel="apple-touch-icon-precomposed" href="images/logo/logo.png">
@@ -29,7 +72,7 @@
             </div>
         </div>
         <!-- Header -->
-        <header id="header" class="header style-1 color-1">
+        <header id="header" class="header style-1 position-fixed color-1">
             <div class="container">
                 <div class="header-wrap relative w-full">
                     <div class="header-ct-left flex-left z-5">
@@ -150,8 +193,15 @@
                 </div>
             </div>
         </header>
-        <div class="flat-section">
+        <div class="flat-section flat-recommended listing-main-section">
             <div class="container">
+                <div class="box-listing-top">
+                    <div class="box-title wow animate__animated animate__fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="title h1">Experiencing the Culture and Beauty</div>
+                    </div>
+                </div>
+                <div class="flat-tab-recommend">
+                    <div class="row">
                 <div
                     class="blog-list tf-grid-layout tf-col-3 xl-col-2 sm-col-1 wow animate__animated animate__fadeIn"
                     data-wow-duration="1s"
@@ -317,6 +367,8 @@
                                 >
                             </a>
                         </div>
+                    </div>
+                </div>
                     </div>
                 </div>
                 <div
