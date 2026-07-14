@@ -10387,13 +10387,6 @@ input[type=checkbox]:checked {
   }
   .tf-vacation-hero.style-01 .box-image {
     flex-direction: column;
-    order: 2;
-        display: flex !important;
-        flex-direction: column;
-        width: calc(100% + 94px) !important;
-        margin: 0 -47px !important;
-        padding: 0 !important;
-        gap: 12px;
   }
   .tf-vacation-hero.style-01 .box-image .image-left img,
   .tf-vacation-hero.style-01 .box-image .image-right img {
