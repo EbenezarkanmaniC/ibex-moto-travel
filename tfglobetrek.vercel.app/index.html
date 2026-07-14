@@ -60,6 +60,17 @@
             z-index: 1;
         }
 
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service {
+            align-items: stretch;
+            gap: 24px;
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service .left {
+            position: relative;
+            flex: 0 0 240px;
+            min-width: 240px;
+        }
+
         .tf-vacation-hero .content-right.w-style-01 > .flat-service h3,
         .tf-vacation-hero .content-right.w-style-01 > .flat-service .role,
         .tf-vacation-hero .content-right.w-style-01 > .flat-service .description {
@@ -67,8 +78,45 @@
         }
 
         .tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-name {
-            font-size: 14px;
-            line-height: 1.2;
+            font-size: 15px !important;
+            line-height: 1.15;
+            margin: 0;
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 34px;
+            z-index: 2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-role {
+            font-size: 13px !important;
+            line-height: 1.3;
+            margin: 0;
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 14px;
+            z-index: 2;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service .left .profile {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            border: 0;
+            border-radius: 18px;
+            overflow: hidden;
+            position: static;
+            left: auto;
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service .left .profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: none;
         }
 
         .tf-vacation-hero .content-right.w-style-01 > .flat-service .description {
@@ -101,6 +149,21 @@
                 padding: 16px;
             }
 
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service .left .profile {
+                width: 120px;
+                height: 120px;
+                margin: 0 auto 22px;
+                border-radius: 50%;
+                position: static;
+                left: auto;
+            }
+
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service .left {
+                position: static;
+                flex: none;
+                min-width: 0;
+            }
+
             .tf-vacation-hero .content-right.w-style-01 > .flat-service .description {
                 text-align: justify;
                 text-align-last: center;
@@ -108,6 +171,21 @@
 
             .tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-name {
                 font-size: 20px;
+                position: static;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                margin-bottom: 6px;
+                text-shadow: none;
+            }
+
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-role {
+                font-size: 13px !important;
+                position: static;
+                left: auto;
+                right: auto;
+                bottom: auto;
+                text-shadow: none;
             }
 
             .tf-vacation-hero .content-right.w-style-01 > .flat-service .description .first-line {
@@ -607,7 +685,7 @@
                                 <img src="images/vacation/vc-01.jpg" alt="Founder">
                             </div>
                             <h3 class="founder-name">SIRAJHUDIN AMMAAN</h3>
-                            <p class="role">Founder & Lead Rider</p>
+                            <p class="role founder-role">Founder & Lead Rider</p>
                         </div>
                         <div class="right">
                             <p class="description">
