@@ -396,6 +396,20 @@
             border-radius: 2px;
         }
 
+        #tourInfoCard .info-list .info-item {
+            align-items: flex-start;
+        }
+
+        #tourInfoCard .info-list .info-item .label {
+            flex: 0 0 auto;
+        }
+
+        #tourInfoCard .info-list .info-item .value {
+            margin-left: auto;
+            text-align: right;
+            max-width: 58%;
+        }
+
         .terms-complete-btn {
             --terms-progress: 0%;
             margin-top: 0;
@@ -1721,7 +1735,7 @@ function openTermsModal() {
                                     </li>
                                     <li class="info-item">
                                         <span class="subtitle label">Terrain:</span>
-                                        <div class="value h5">Road | Off-Road (varies by stage)</div>
+                                        <div class="value h5">Road | Off-Road (varies&nbsp;by&nbsp;stage)</div>
                                     </li>
                                    
                                 </ul>
