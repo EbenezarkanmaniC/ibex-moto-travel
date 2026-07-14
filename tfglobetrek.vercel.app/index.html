@@ -19,11 +19,96 @@
     <link rel="stylesheet" href="css/animate.css">
     <link rel="stylesheet" href="css/style.css">
     <style>
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background-color: #bd6c41;
+            border-radius: 22px;
+            padding: 24px;
+            margin-top: 12px;
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service::before,
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service::after {
+            content: "";
+            position: absolute;
+            left: -30%;
+            width: 160%;
+            height: 140px;
+            border-radius: 45%;
+            pointer-events: none;
+            z-index: 0;
+            animation: founder-wave 9s ease-in-out infinite;
+            transform-origin: top left;
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service::before {
+            top: -90px;
+            background: rgba(255, 255, 255, 0.138);
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service::after {
+            bottom: -95px;
+            background: rgba(255, 255, 255, 0);
+            animation-duration: 12s;
+            animation-direction: alternate;
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service h3,
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service .role,
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service .description {
+            color: var(--three-color) !important;
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service .description {
+            text-align: justify;
+            margin: 0 0 14px;
+        }
+
+        .tf-vacation-hero .content-right.w-style-01 > .flat-service .description:last-child {
+            margin-bottom: 0;
+        }
+
+        @keyframes founder-wave {
+            0%,
+            100% {
+                transform: translate3d(0, 0, 0) rotate(0deg);
+            }
+
+            50% {
+                transform: translate3d(5%, 8%, 0) rotate(2deg);
+            }
+        }
+
         .tf-best-trip {
             display: none !important;
         }
 
+        @media (max-width: 767px) {
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service {
+                border-radius: 16px;
+                padding: 16px;
+            }
+
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service .description {
+                text-align: justify;
+                text-align-last: center;
+            }
+
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service .description .first-line {
+                display: block;
+                text-align: center;
+            }
+        }
+
         @media (max-width: 575px) {
+
             .tf-best-trip {
                 display: block !important;
                 padding-bottom: 0 !important;
@@ -213,7 +298,7 @@
                                 </div>
                                 <div class="content">
                                     <p class="label">Toll-free call</p>
-                                    <a href="tel:">(+91) 70 10 35 65 56</a>
+                                    <a href="tel:">(+91) 79 04 00 55 88</a>
                                 </div>
                             </div>
                             <div class="email d-flex">
@@ -498,42 +583,38 @@
                     </div>
                 </div>
                 <!-- CONTENT RIGHT -->
-                <div class="content-right">
+                <div class="content-right w-style-01">
                     <!-- Title + subtitle -->
                     <div class="box-title wow animate__animated animate__fadeInUp" data-wow-duration="1s"
                         data-wow-delay="0.2s">
-                        <div class="title h1">
+                        <div class="title h3">
                             The map ends, and your expedition begins.
-                        </div>
-                        <div class="subtitle">
-                            Abandon the predictable tourist circuits for precision-engineered, motorcycle operations. 
-                            We provide the machine, logistics, and total support required to 
-                            onquer the planet's most formidable frontiers.
                         </div>
                     </div>
                     <!-- Services -->
-                    <div class="flat-service">
-                        <div class="box-benefit wow animate__animated animate__fadeInUp" data-wow-delay="0.3s">
-                            <div class="icon-box">
-                                <img src="images/icons/national.svg" alt="icon" class="icon">
+                    <div class="flat-service wow animate__animated animate__fadeInUp" data-wow-delay="0.3s">
+                        <div class="left">
+                            <div class="profile">
+                                <img src="images/vacation/vc-01.jpg" alt="Founder">
                             </div>
-                            <div class="content-box">
-                                <div class="h3 link name">The IbexMoto Protocol</div>
-                                <div class="description">
-                                    We don’t plan vacations; we execute elite motorcycle expeditions. From technical clearances to machine logistics, we handle the friction so you can dominate the ride.
-                                </div>
-                            </div>
+                            <h3>SIRAJUDIN</h3>
+                            <p class="role">Founder</p>
                         </div>
-                        <div class="box-benefit wow animate__animated animate__fadeInUp" data-wow-delay="0.45s">
-                            <div class="icon-box">
-                                <img src="images/icons/location.svg" alt="icon" class="icon">
-                            </div>
-                            <div class="content-box">
-                                <div class="h3 link name">Expedition Mandates</div>
-                                <div class="description">
-                                    Review our strict rules of engagement before claiming your saddle. To conquer restricted terrain, total squad discipline and operational readiness are mandatory.
-                                </div>
-                            </div>
+                        <div class="right">
+                            <p class="description">
+                                <span class="first-line">For over a decade, I've</span>
+                                chased horizons on two wheels, carving my way across India—from the sun-kissed shores of Kanyakumari to the snow-capped valleys of Kashmir. Every mile has been a story, every road a lesson,
+                                and every journey a reminder that adventure begins where comfort ends.
+                            </p>
+                            <p class="description">
+                                <span class="first-line">Today, my compass points beyond</span>
+                                borders. Having explored the length and breadth of India, I'm now riding into new countries,
+                                new cultures, and new landscapes—collecting experiences that can't be found on a map.
+                            </p>
+                            <p class="description">
+                                <span class="first-line">This company was born from</span>
+                                a simple belief: the best roads are the ones that change you. So come ride with me, and let's turn miles into memories.
+                            </p>
                         </div>
                     </div>
                     <!-- Contact -->
@@ -542,7 +623,7 @@
                             <i class="icon-phone icon"></i>
                             <div class="content">
                                 <div class="subtitle">Booking Number</div>
-                                <div class="phone h4"><a href="tel:">(+91) 70 10 35 65 56</a></div>
+                                <div class="phone h4"><a href="tel:">(+91) 79 04 00 55 88</a></div>
                             </div>
                         </div>
                         <a href="liststylefullwidth.html" class="tf-btn primary hover-1">
@@ -827,7 +908,7 @@
                                     </div>
                                     <div class="content">
                                         <span>Booking Number</span>
-                                        <div class="h4">(+91) 70 10 35 65 56</div>
+                                        <div class="h4">(+91) 79 04 00 55 88</div>
                                     </div>
                                 </div>
                                 <div class="widget-contact">
