@@ -6205,6 +6205,12 @@ input[type=checkbox]:checked {
   background-color: var(--primary-color);
 }
 
+@media (min-width: 680px) {
+  .about-row {
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+  }
+}
 .slide-indicator {
   position: absolute;
   width: auto;
@@ -10379,6 +10385,13 @@ input[type=checkbox]:checked {
   }
   .tf-vacation-hero.style-01 .box-image {
     flex-direction: column;
+    order: 2;
+        display: flex !important;
+        flex-direction: column;
+        width: calc(100% + 94px) !important;
+        margin: 0 -47px !important;
+        padding: 0 !important;
+        gap: 12px;
   }
   .tf-vacation-hero.style-01 .box-image .image-left img,
   .tf-vacation-hero.style-01 .box-image .image-right img {
@@ -11147,6 +11160,20 @@ input[type=checkbox]:checked {
   
   .feature-list{
     gap:0px;
+  }
+}
+
+@media screen and (min-width: 991px) {
+   
+      .tf-vacation-hero.style-01 .box-image {
+    flex-direction: column;
+    order: 2;
+        display: flex !important;
+        flex-direction: column;
+        width: calc(100% + 94px) !important;
+        margin: 0 -47px !important;
+        padding: 0 !important;
+        gap: 12px;
   }
 }
 /*# sourceMappingURL=style.css.map */
