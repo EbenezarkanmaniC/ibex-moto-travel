@@ -141,6 +141,26 @@
             }
         }
 
+        #faq-section .container {
+            max-width: 100%;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+
+        #faq-section .row {
+            --bs-gutter-x: 0;
+            --bs-gutter-y: 0;
+            margin-top: 0 !important;
+            margin-right: 0 !important;
+            margin-left: 0 !important;
+            justify-content: center;
+        }
+
+        #faq-section .row > [class*="col-"] {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
         @media (max-width: 767px) {
             .tf-vacation-hero .content-right.w-style-01 > .flat-service {
                 border-radius: 16px;
@@ -587,7 +607,7 @@
     <!-- End-Benefit -->
              <div class="faq-question flat-section" id="faq-section">
             <div class="container">
-                <div class="row">
+                <div class="row" style="justify-content: center;">
                     <div class="col-lg-8">
                         <div class="wg-faq">
                             <h2 class="topic" id="faq-overview">Overview</h2>
