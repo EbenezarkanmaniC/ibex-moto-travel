@@ -139,6 +139,78 @@
     });
   };
 
+  var optimizeMediaLoading = function () {
+    var eagerZoneSelectors = [
+      ".preload",
+      "header",
+      ".flat-slider",
+      ".tf-vacation-hero",
+      ".flat-map",
+      ".wg-form-contact",
+      ".blog-detail-main",
+    ];
+
+    var isInEagerZone = function (element) {
+      return eagerZoneSelectors.some(function (selector) {
+        return !!element.closest(selector);
+      });
+    };
+
+    var isLikelyAboveFold = function (element, index) {
+      if (isInEagerZone(element)) return true;
+
+      var rect = element.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.2) return true;
+
+      return index < 3;
+    };
+
+    document.querySelectorAll("img").forEach(function (image, index) {
+      if (!image.getAttribute("decoding")) {
+        image.setAttribute("decoding", "async");
+      }
+
+      if (!image.getAttribute("fetchpriority") && index === 0) {
+        image.setAttribute("fetchpriority", "high");
+      }
+
+      if (image.closest("noscript")) return;
+
+      if (!image.getAttribute("loading")) {
+        image.setAttribute(
+          "loading",
+          isLikelyAboveFold(image, index) ? "eager" : "lazy",
+        );
+      }
+    });
+
+    document.querySelectorAll("iframe").forEach(function (frame, index) {
+      if (!frame.getAttribute("loading")) {
+        frame.setAttribute(
+          "loading",
+          isLikelyAboveFold(frame, index) ? "eager" : "lazy",
+        );
+      }
+
+      if (!frame.getAttribute("referrerpolicy")) {
+        frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      }
+    });
+
+    document.querySelectorAll("video").forEach(function (video, index) {
+      if (!video.getAttribute("playsinline")) {
+        video.setAttribute("playsinline", "");
+      }
+
+      if (!video.getAttribute("preload")) {
+        video.setAttribute(
+          "preload",
+          isLikelyAboveFold(video, index) ? "metadata" : "none",
+        );
+      }
+    });
+  };
+
   var preloadRemove = function () {
     var $preload = $('.preload');
 
@@ -2974,6 +3046,7 @@
   $(function () {
 
     applyLocalRouteFallback();
+    optimizeMediaLoading();
     forcePageTopOnLoad();
     refreshPageOnFormSubmit();
 
