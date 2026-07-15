@@ -133,6 +133,17 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                 </div>
             </div>
+
+            <div class="bottom-footer">
+                <div class="container">
+                    <div class="content-bottom">
+                        <div class="copy-right">
+                            Copyright © 2026 <a href="index.html" class="fw-bold">IbexMoto</a>. Developed by Ebenezarkanmani & Bharathi
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
         </footer>
     `;
 });

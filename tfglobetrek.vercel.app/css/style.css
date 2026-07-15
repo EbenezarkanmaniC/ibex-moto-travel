@@ -4944,6 +4944,7 @@ input[type=checkbox]:checked {
 
 .flat-blog-item {
   display: block;
+  box-shadow: 0 10px 26px rgba(18, 24, 33, 0.16);
 }
 .flat-blog-item .detail {
   z-index: 1;
@@ -5057,6 +5058,7 @@ input[type=checkbox]:checked {
   -o-transition: all 0.4s ease-out 0s;
   transition: all 0.4s ease-out 0s;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 65.29%, #000000 100%);
+  pointer-events: none;
 }
 
 .post-author .icon {
@@ -5238,6 +5240,25 @@ input[type=checkbox]:checked {
   gap: 64px;
   justify-content: center;
 }
+
+.blog-detail-main + .flat-section .booking .content-widget.h-2.banner-1 {
+  box-shadow: 0 0 22px rgba(0, 0, 0, 0.22);
+}
+
+@media (min-width: 768px) {
+  .blog-detail-main + .flat-section .booking .content.style-01 {
+    display: flex;
+  }
+
+  .blog-detail-main + .flat-section .booking .content.style-01 .box-name hr {
+    display: none !important;
+  }
+
+  .blog-detail-main + .flat-section .booking .content.style-01 .wg-contact {
+    margin-top: 0 !important;
+  }
+}
+
 .content-widget h2 {
   color: var(--white);
   margin-bottom: 15px;
