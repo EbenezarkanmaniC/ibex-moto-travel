@@ -439,7 +439,7 @@
     tour_data_detail.place = "Ladhak";
     tour_data_detail.maxGuest = 10;
     tour_data_detail.minAge = "18+";
-    tour_data_detail.contact = "+91 7010356556";
+    tour_data_detail.contact = "+91 7904005588";
     tour_data_detail.languages = ["Tamil", "English", "Hindi", "Urdu"];
   }
 
