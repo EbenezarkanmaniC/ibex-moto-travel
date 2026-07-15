@@ -100,7 +100,9 @@
       window.location.hostname === "localhost" ||
       window.location.hostname === "127.0.0.1";
 
-    if (!isLocalPreview) return;
+    var isGithubPages = /\.github\.io$/i.test(window.location.hostname);
+
+    if (!isLocalPreview && !isGithubPages) return;
 
     var toLocalHref = function (href) {
       if (!href || href.indexOf("/") !== 0 || href.indexOf("//") === 0) {

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting...</title>
+  <script>
+    (function () {
+      var routeMap = {
+        "/": "index.html",
+        "/about": "aboutus.html",
+        "/contact": "contactus.html",
+        "/tours": "liststylefullwidth.html",
+        "/tours/himalayan-expedition": "toursingle1.html",
+        "/journal": "bloggrid.html",
+        "/journal/timing-the-mountains": "blogdetail1.html",
+        "/journal/riding-two-up-guide": "blogdetail2.html",
+        "/journal/best-motorcycles-ladakh-expedition": "blogdetail3.html",
+        "/journal/acclimatization-at-high-altitude": "blogdetail4.html",
+        "/journal/essential-gear-ladakh-motorcycle-trip": "blogdetail5.html",
+        "/journal/manali-leh-vs-srinagar-leh": "blogdetail6.html"
+      };
+
+      var path = window.location.pathname;
+      var hash = window.location.hash || "";
+      var query = window.location.search || "";
+      var parts = path.split("/").filter(Boolean);
+
+      var prefix = "";
+      var routePath = path;
+
+      if (parts.length > 1) {
+        prefix = "/" + parts[0];
+        routePath = path.slice(prefix.length) || "/";
+      }
+
+      if (routePath.length > 1 && routePath.endsWith("/")) {
+        routePath = routePath.slice(0, -1);
+      }
+
+      var mapped = routeMap[routePath] || "index.html";
+      var target = prefix + "/" + mapped + query + hash;
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  Redirecting...
+</body>
+</html>
