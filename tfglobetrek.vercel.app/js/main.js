@@ -20,6 +20,125 @@
 (function ($) {
   "use strict";
 
+  var forcePageTopOnLoad = function () {
+    var hasHashTarget = function () {
+      return !!window.location.hash;
+    };
+
+    var shouldForceTop = function () {
+      if (hasHashTarget()) return false;
+
+      var navEntries = window.performance && typeof window.performance.getEntriesByType === "function"
+        ? window.performance.getEntriesByType("navigation")
+        : [];
+      var navType = navEntries.length ? navEntries[0].type : "";
+
+      // Keep scroll reset for refresh/back-forward behavior without breaking hash links.
+      return navType === "reload" || navType === "back_forward";
+    };
+
+    if ("scrollRestoration" in history) {
+      history.scrollRestoration = "manual";
+    }
+
+    if (shouldForceTop()) {
+      window.scrollTo(0, 0);
+    }
+
+    $(window).on("load pageshow", function () {
+      if (shouldForceTop()) {
+        window.scrollTo(0, 0);
+      }
+    });
+  };
+
+  var refreshPageOnFormSubmit = function () {
+    document.addEventListener("submit", function (event) {
+      var form = event.target;
+      if (!(form instanceof HTMLFormElement)) return;
+
+      // Skip forms that are not intended for real navigation/submission.
+      var action = (form.getAttribute("action") || "").trim();
+      if (!action || action === "#") {
+        return;
+      }
+
+      if (typeof form.checkValidity === "function" && !form.checkValidity()) {
+        return;
+      }
+
+      setTimeout(function () {
+        if (event.defaultPrevented) {
+          return;
+        }
+
+        if (document.visibilityState === "visible") {
+          window.location.reload();
+        }
+      }, 2000);
+    });
+  };
+
+  var applyLocalRouteFallback = function () {
+    var routeMap = {
+      "/": "index.html",
+      "/about": "aboutus.html",
+      "/contact": "contactus.html",
+      "/tours": "liststylefullwidth.html",
+      "/tours/himalayan-expedition": "toursingle1.html",
+      "/journal": "bloggrid.html",
+      "/journal/timing-the-mountains": "blogdetail1.html",
+      "/journal/riding-two-up-guide": "blogdetail2.html",
+      "/journal/best-motorcycles-ladakh-expedition": "blogdetail3.html",
+      "/journal/acclimatization-at-high-altitude": "blogdetail4.html",
+      "/journal/essential-gear-ladakh-motorcycle-trip": "blogdetail5.html",
+      "/journal/manali-leh-vs-srinagar-leh": "blogdetail6.html",
+    };
+
+    var isLocalPreview =
+      window.location.protocol === "file:" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+
+    if (!isLocalPreview) return;
+
+    var toLocalHref = function (href) {
+      if (!href || href.indexOf("/") !== 0 || href.indexOf("//") === 0) {
+        return href;
+      }
+
+      var hash = "";
+      var query = "";
+      var pathOnly = href;
+
+      var hashIndex = pathOnly.indexOf("#");
+      if (hashIndex !== -1) {
+        hash = pathOnly.slice(hashIndex);
+        pathOnly = pathOnly.slice(0, hashIndex);
+      }
+
+      var queryIndex = pathOnly.indexOf("?");
+      if (queryIndex !== -1) {
+        query = pathOnly.slice(queryIndex);
+        pathOnly = pathOnly.slice(0, queryIndex);
+      }
+
+      var normalizedPath = pathOnly.length > 1 && pathOnly.endsWith("/")
+        ? pathOnly.slice(0, -1)
+        : pathOnly;
+
+      var mapped = routeMap[normalizedPath];
+      return mapped ? mapped + query + hash : href;
+    };
+
+    document.querySelectorAll('a[href^="/"]').forEach(function (anchor) {
+      var mappedHref = toLocalHref(anchor.getAttribute("href"));
+      if (mappedHref && mappedHref !== anchor.getAttribute("href")) {
+        anchor.setAttribute("href", mappedHref);
+      }
+    });
+  };
+
   var preloadRemove = function () {
     var $preload = $('.preload');
 
@@ -2853,6 +2972,10 @@
 
   // Dom Ready
   $(function () {
+
+    applyLocalRouteFallback();
+    forcePageTopOnLoad();
+    refreshPageOnFormSubmit();
 
     preloadRemove();
     backToTopProgress();

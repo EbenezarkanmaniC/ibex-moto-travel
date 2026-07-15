@@ -1,0 +1,26 @@
+{
+  "rewrites": [
+    { "source": "/css/:path*", "destination": "/tfglobetrek.vercel.app/css/:path*" },
+    { "source": "/js/:path*", "destination": "/tfglobetrek.vercel.app/js/:path*" },
+    { "source": "/images/:path*", "destination": "/tfglobetrek.vercel.app/images/:path*" },
+    { "source": "/fonts/:path*", "destination": "/tfglobetrek.vercel.app/fonts/:path*" },
+    { "source": "/sub.html", "destination": "/tfglobetrek.vercel.app/sub.html" },
+    { "source": "/about", "destination": "/tfglobetrek.vercel.app/aboutus.html" },
+    { "source": "/about/", "destination": "/tfglobetrek.vercel.app/aboutus.html" },
+    { "source": "/contact", "destination": "/tfglobetrek.vercel.app/contactus.html" },
+    { "source": "/contact/", "destination": "/tfglobetrek.vercel.app/contactus.html" },
+    { "source": "/tours", "destination": "/tfglobetrek.vercel.app/liststylefullwidth.html" },
+    { "source": "/tours/", "destination": "/tfglobetrek.vercel.app/liststylefullwidth.html" },
+    { "source": "/tours/himalayan-expedition", "destination": "/tfglobetrek.vercel.app/toursingle1.html" },
+    { "source": "/journal", "destination": "/tfglobetrek.vercel.app/bloggrid.html" },
+    { "source": "/journal/", "destination": "/tfglobetrek.vercel.app/bloggrid.html" },
+    { "source": "/journal/timing-the-mountains", "destination": "/tfglobetrek.vercel.app/blogdetail1.html" },
+    { "source": "/journal/riding-two-up-guide", "destination": "/tfglobetrek.vercel.app/blogdetail2.html" },
+    { "source": "/journal/best-motorcycles-ladakh-expedition", "destination": "/tfglobetrek.vercel.app/blogdetail3.html" },
+    { "source": "/journal/acclimatization-at-high-altitude", "destination": "/tfglobetrek.vercel.app/blogdetail4.html" },
+    { "source": "/journal/essential-gear-ladakh-motorcycle-trip", "destination": "/tfglobetrek.vercel.app/blogdetail5.html" },
+    { "source": "/journal/manali-leh-vs-srinagar-leh", "destination": "/tfglobetrek.vercel.app/blogdetail6.html" },
+    { "source": "/", "destination": "/tfglobetrek.vercel.app/index.html" },
+    { "source": "/:path*", "destination": "/tfglobetrek.vercel.app/:path*" }
+  ]
+}
