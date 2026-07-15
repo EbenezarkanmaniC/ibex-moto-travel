@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <div class="content-top-footer">
                         <div class="footer-logo logo">
                             <div class="logo-wrapper">
-                                <a href="aboutus.html">
+                                <a href="/about">
                                     <img src="images/logo/logo.png" alt="Logo">
                                 </a>
                                 <div class="logo-text">
@@ -103,25 +103,25 @@ document.addEventListener('DOMContentLoaded', function () {
                                 <div class="widget-tour">
                                     <ul class="tour-list tf-grid-layout tf-col-2 gap-list">
                                         <li class="tour-item">
-                                            <a href="contactus.html">
+                                            <a href="/contact">
                                                 <span class="icon icon-CaretRight"></span>
                                                 Contact
                                             </a>
                                         </li>
                                         <li class="tour-item">
-                                            <a href="aboutus.html#why-choose-ibexmoto">
+                                            <a href="/about#why-choose-ibexmoto">
                                                 <span class="icon icon-CaretRight"></span>
                                                 Why choose us?
                                             </a>
                                         </li>
                                         <li class="tour-item">
-                                            <a href="liststylefullwidth.html">
+                                            <a href="/tours">
                                                 <span class="icon icon-CaretRight"></span>
                                                 Our tour
                                             </a>
                                         </li>
                                         <li class="tour-item">
-                                            <a href="aboutus.html#faq-overview">
+                                            <a href="/about#faq-overview">
                                                 <span class="icon icon-CaretRight"></span>
                                                 FAQs
                                             </a>
@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 <div class="container">
                     <div class="content-bottom">
                         <div class="copy-right">
-                            Copyright © 2026 <a href="index.html" class="fw-bold">IbexMoto</a>. Developed by Ebenezarkanmani & Bharathi
+                            Copyright © 2026 <a href="/" class="fw-bold">IbexMoto</a>. Developed by Ebenezarkanmani & Bharathi
                         </div>
                         
                     </div>
