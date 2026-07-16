@@ -2717,28 +2717,27 @@
         throw new Error("Webhook URL not configured.");
       }
 
-      var response = await fetch(webhookUrl, {
+      var requestBody = JSON.stringify(payload);
+
+      if (navigator.sendBeacon) {
+        var blob = new Blob([requestBody], {
+          type: "text/plain;charset=UTF-8",
+        });
+        var queued = navigator.sendBeacon(webhookUrl, blob);
+        if (queued) {
+          return { ok: true, transport: "sendBeacon" };
+        }
+      }
+
+      await fetch(webhookUrl, {
         method: "POST",
+        mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=UTF-8" },
-        body: JSON.stringify(payload),
+        body: requestBody,
+        keepalive: true,
       });
 
-      var responseData = null;
-      try {
-        responseData = await response.json();
-      } catch (_) {
-        responseData = null;
-      }
-
-      if (!response.ok) {
-        throw new Error("Server returned " + response.status + ".");
-      }
-
-      if (responseData && responseData.ok === false) {
-        throw new Error(responseData.error || "Submission failed.");
-      }
-
-      return responseData || { ok: true };
+      return { ok: true, transport: "no-cors" };
     }
 
     var requiredFields = ["name", "email", "phone", "interest", "message"];
