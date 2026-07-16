@@ -133,9 +133,31 @@
       return mapped ? mapped + query + hash : href;
     };
 
-    document.querySelectorAll('a[href^="/"]').forEach(function (anchor) {
-      var mappedHref = toLocalHref(anchor.getAttribute("href"));
-      if (mappedHref && mappedHref !== anchor.getAttribute("href")) {
+    var remapAnchors = function () {
+      document.querySelectorAll('a[href^="/"]').forEach(function (anchor) {
+        var mappedHref = toLocalHref(anchor.getAttribute("href"));
+        if (mappedHref && mappedHref !== anchor.getAttribute("href")) {
+          anchor.setAttribute("href", mappedHref);
+        }
+      });
+    };
+
+    remapAnchors();
+
+    // Some links are injected after initial render (shared footer); remap again.
+    window.setTimeout(remapAnchors, 0);
+    window.setTimeout(remapAnchors, 800);
+
+    // Safety net for any late-injected links.
+    document.addEventListener("click", function (event) {
+      var anchor = event.target.closest('a[href^="/"]');
+      if (!anchor) return;
+
+      var href = anchor.getAttribute("href") || "";
+      if (href.startsWith("//")) return;
+
+      var mappedHref = toLocalHref(href);
+      if (mappedHref && mappedHref !== href) {
         anchor.setAttribute("href", mappedHref);
       }
     });
