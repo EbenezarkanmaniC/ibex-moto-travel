@@ -144,11 +144,11 @@
 
     remapAnchors();
 
-    // Some links are injected after initial render (shared footer); remap again.
+    // Shared footer links are injected after initial DOM ready.
     window.setTimeout(remapAnchors, 0);
     window.setTimeout(remapAnchors, 800);
 
-    // Safety net for any late-injected links.
+    // Safety net for any links injected later.
     document.addEventListener("click", function (event) {
       var anchor = event.target.closest('a[href^="/"]');
       if (!anchor) return;
