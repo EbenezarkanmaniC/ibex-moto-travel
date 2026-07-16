@@ -5324,6 +5324,11 @@ input[type=checkbox]:checked {
 .flat-blog-detail .meta-blog .item img {
   filter: brightness(0) saturate(100%) invert(88%) sepia(0%) saturate(128%) hue-rotate(183deg) brightness(82%) contrast(78%);
 }
+.flat-blog-detail .box-image img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto !important;
+}
 .flat-blog-detail .post-navigation {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
