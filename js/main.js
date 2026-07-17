@@ -20,6 +20,38 @@
 (function ($) {
   "use strict";
 
+  var ROUTE_PAGE_MAP = {
+    "/": "index.html",
+    "/about": "aboutus.html",
+    "/contact": "contactus.html",
+    "/tours": "liststylefullwidth.html",
+    "/tours/himalayan-expedition": "toursingle1.html",
+    "/journal": "bloggrid.html",
+    "/journal/timing-the-mountains": "blogdetail1.html",
+    "/journal/riding-two-up-guide": "blogdetail2.html",
+    "/journal/best-motorcycles-ladakh-expedition": "blogdetail3.html",
+    "/journal/acclimatization-at-high-altitude": "blogdetail4.html",
+    "/journal/essential-gear-ladakh-motorcycle-trip": "blogdetail5.html",
+    "/journal/manali-leh-vs-srinagar-leh": "blogdetail6.html",
+  };
+
+  var normalizePathname = function (pathname) {
+    var path = pathname || "/";
+    return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  };
+
+  var getCanonicalPageName = function (pathname) {
+    var normalizedPath = normalizePathname(pathname || window.location.pathname);
+    var mappedPage = ROUTE_PAGE_MAP[normalizedPath];
+
+    if (mappedPage) {
+      return mappedPage;
+    }
+
+    var parts = normalizedPath.split("/").filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : "index.html";
+  };
+
   var forcePageTopOnLoad = function () {
     var hasHashTarget = function () {
       return !!window.location.hash;
@@ -80,21 +112,6 @@
   };
 
   var applyLocalRouteFallback = function () {
-    var routeMap = {
-      "/": "index.html",
-      "/about": "aboutus.html",
-      "/contact": "contactus.html",
-      "/tours": "liststylefullwidth.html",
-      "/tours/himalayan-expedition": "toursingle1.html",
-      "/journal": "bloggrid.html",
-      "/journal/timing-the-mountains": "blogdetail1.html",
-      "/journal/riding-two-up-guide": "blogdetail2.html",
-      "/journal/best-motorcycles-ladakh-expedition": "blogdetail3.html",
-      "/journal/acclimatization-at-high-altitude": "blogdetail4.html",
-      "/journal/essential-gear-ladakh-motorcycle-trip": "blogdetail5.html",
-      "/journal/manali-leh-vs-srinagar-leh": "blogdetail6.html",
-    };
-
     var isLocalPreview =
       window.location.protocol === "file:" ||
       window.location.hostname === "localhost" ||
@@ -125,11 +142,7 @@
         pathOnly = pathOnly.slice(0, queryIndex);
       }
 
-      var normalizedPath = pathOnly.length > 1 && pathOnly.endsWith("/")
-        ? pathOnly.slice(0, -1)
-        : pathOnly;
-
-      var mapped = routeMap[normalizedPath];
+      var mapped = ROUTE_PAGE_MAP[normalizePathname(pathOnly)];
       return mapped ? mapped + query + hash : href;
     };
 
@@ -472,7 +485,7 @@
     $navLinks.removeClass('active');
     $('.menu-item').removeClass('active');
 
-    var currentPath = window.location.pathname.split('/').pop() || 'index.html';
+    var currentPath = getCanonicalPageName();
 
     // Treat tour detail pages as part of "Our Tours" for header highlighting.
     if (/^toursingle\d+\.html$/i.test(currentPath)) {
@@ -531,7 +544,7 @@
     ],
   };
 
-  if (/toursingle1\.html$/i.test(window.location.pathname)) {
+  if (getCanonicalPageName() === "toursingle1.html") {
     tour_data_detail.place = "Ladhak";
     tour_data_detail.maxGuest = 10;
     tour_data_detail.minAge = "18+";
@@ -540,7 +553,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    const lockSeptember2026 = /toursingle1\.html$/i.test(window.location.pathname);
+    const lockSeptember2026 = getCanonicalPageName() === "toursingle1.html";
     const fixedYear = 2026;
     const fixedMonth = 8;
     const fixedStartDay = 1;
@@ -937,7 +950,7 @@
 
       const isDatepickerForTour = dropdown.classList.contains("datepicker");
       const lockSeptember2026 =
-        isDatepickerForTour && /toursingle1\.html$/i.test(window.location.pathname);
+        isDatepickerForTour && getCanonicalPageName() === "toursingle1.html";
       const fixedYear = 2026;
       const fixedMonth = 8;
       const fixedStartDay = 1;
@@ -1369,7 +1382,7 @@
     function buildLeadPayload(isTourSingle1, bookingInfo) {
       const formData = new FormData(bookingForm);
       const payload = {
-        tour_page: window.location.pathname.split("/").pop() || "",
+        tour_page: getCanonicalPageName(),
         rider_type: formData.get("rider_type") || (bookingInfo?.riderType || "single"),
         single_name: formData.get("single_name") || "",
         single_age: formData.get("single_age") || "",
@@ -1436,7 +1449,7 @@
       return `₹${amount.toFixed(2)}`;
     }
 
-    const isTourSingle1 = /toursingle1\.html$/i.test(window.location.pathname);
+    const isTourSingle1 = getCanonicalPageName() === "toursingle1.html";
     if (isTourSingle1) {
       const totalValueElement = bookingForm.querySelector(".tf-total-value");
       const totalHiddenInput = bookingForm.querySelector(
@@ -2583,7 +2596,7 @@
 
         var payload = {
           lead_type: "register_interest",
-          source_page: window.location.pathname.split("/").pop() || "",
+          source_page: getCanonicalPageName(),
           expedition: (expeditionInput?.value || modalTitle?.textContent || "Register Interest").trim(),
           name: (registerForm.querySelector("#ri_name")?.value || "").trim(),
           email: (registerForm.querySelector("#ri_email")?.value || "").trim(),
@@ -2796,7 +2809,7 @@
 
       var payload = {
         lead_type: "contact_enquiry",
-        source_page: window.location.pathname.split("/").pop() || "",
+        source_page: getCanonicalPageName(),
         name: (formData.get("name") || "").toString().trim(),
         email: (formData.get("email") || "").toString().trim(),
         phone: (formData.get("phone") || "").toString().trim(),
