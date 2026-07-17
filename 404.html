@@ -39,35 +39,8 @@
       }
 
       var mapped = routeMap[routePath] || "index.html";
-
-      var candidates = [
-        prefix + "/" + mapped + query + hash,
-        prefix + "/tfglobetrek.vercel.app/" + mapped + query + hash,
-      ];
-
-      var redirected = false;
-
-      var tryRedirect = function (index) {
-        if (index >= candidates.length || redirected) {
-          window.location.replace(candidates[candidates.length - 1]);
-          return;
-        }
-
-        fetch(candidates[index], { method: "HEAD" })
-          .then(function (response) {
-            if (response.ok) {
-              redirected = true;
-              window.location.replace(candidates[index]);
-            } else {
-              tryRedirect(index + 1);
-            }
-          })
-          .catch(function () {
-            tryRedirect(index + 1);
-          });
-      };
-
-      tryRedirect(0);
+      var target = prefix + "/" + mapped + query + hash;
+      window.location.replace(target);
     })();
   </script>
 </head>

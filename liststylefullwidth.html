@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
     
-<!-- Mirrored from tfglobetrek.vercel.app//contact by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 03 Jul 2026 19:23:11 GMT -->
+<!-- Mirrored from tfglobetrek.vercel.app//tours by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 03 Jul 2026 19:22:46 GMT -->
 <!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
 <head>
         <meta charset="utf-8">
@@ -18,25 +18,86 @@
         <link rel="stylesheet" href="css/animate.css">
         <link rel="stylesheet" href="css/style.css">
         <style>
-            @media (max-width: 991.98px) {
-                .tf-vacation-hero-v2 .flat-img-with-contact {
-                    gap: 20px !important;
+            @media (max-width: 767px) {
+                .listing-main-section {
+                    padding-top: 104px !important;
                 }
 
-                .tf-vacation-hero-v2 .flat-img-with-contact .wg-content {
-                    padding-top: 0 !important;
+                .listing-main-section .box-listing-top {
+                    padding-bottom: 0 !important;
+                    margin-bottom: 20px !important;
+                    
                 }
 
-                .tf-vacation-hero-v2 .flat-img-with-contact .box-title {
-                    margin-bottom: 20px;
+                .listing-main-section .box-listing-top .box-title {
+                    margin-bottom: 20px !important;
+                    border-bottom: 0 !important
                 }
             }
+
+            @media (min-width: 768px) {
+                .listing-main-section {
+                    padding-top: 128px !important;
+                }
+            }
+
+            @media (width: 344px) and (height: 882px) {
+                .listing-main-section {
+                    padding-top: 104px !important;
+                }
+
+                .listing-main-section .box-listing-top {
+                    margin-bottom: 48px !important;
+                }
+            }
+            @media (width: 540px) and (height: 720px) {
+                .listing-main-section {
+                    padding-top: 104px !important;
+                }
+
+                .listing-main-section .box-listing-top {
+                    margin-bottom: 48px !important;
+                }
+            }
+
+            .flat-recommended .item.coming-soon-card {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .flat-recommended .item.coming-soon-card::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: rgba(0, 0, 0, 0.6);
+                z-index: 4;
+                pointer-events: none;
+            }
+
+            .flat-recommended .item.coming-soon-card::after {
+                content: "Coming Soon";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: #C96A37;
+                font-size: 30px;
+                font-weight: 800;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                text-shadow: 0 3px 12px #F0E7D2;
+                z-index: 5;
+                pointer-events: none;
+                white-space: nowrap;
+            }
+
         </style>
         <!-- Favicon -->
         <link rel="shortcut icon" href="images/logo/logo.png">
         <link rel="apple-touch-icon-precomposed" href="images/logo/logo.png">
     </head>
     <body>
+        <!-- Loading -->
         <div class="preload preload-container">
             <div class="preload-logo">
                 <div class="spinner"></div>
@@ -44,13 +105,12 @@
             </div>
         </div>
         <!-- Header -->
-        <header id="header" class="header style-1 color-1">
+        <header id="header" class="header style-1 position-fixed color-1">
             <div class="container">
                 <div class="header-wrap relative w-full">
                     <div class="header-ct-left flex-left z-5">
                         <div class="logo flex-center" id="logo">
-                            <div class="logo-wrapper">
-    <a href="/">
+                              <a href="/">
         <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo.png" alt="Logo">
     </a>
 
@@ -58,7 +118,6 @@
         <span class="logo-ibex-text"> IBEXMOTO</span>
         <span class="logo-text">GLOBAL EXPLORATIONS</span>
     </div>
-</div>
                         </div>
                     </div>
                     <div class="header-ct-center flex-center z-5">
@@ -66,22 +125,22 @@
                             <div class="nav-wrap">
                                 <nav class="list-nav">
                                     <ul class="menu-nav" id="menu-nav">
-                                        <li class="menu-item flex-center gap-1 h-full">
-                                           <a href="/" class="nav-link">Home </a>
+                                         <li class="menu-item flex-center gap-1 h-full">
+                                        <a href="/" class="nav-link">Home </a>
                                         </li>
                                         <li class="menu-item flex-center gap-1 h-full">
-                                             <a href="/tours" class="nav-link">
+                                            <a href="/tours" class="nav-link">
                                             Our Tours
                                             </a>
                                         </li>
                                         <li class="menu-item flex-center gap-1 h-full">
                                             <a href="/about" class="nav-link"
                                                 >About us 
-                                               </a>
+                                                </a>
                                         </li>
-                                        <li class="menu-item flex-center gap-1 h-full">
-                                            <a href="/journal" class="nav-link">Blog</a>
-                                        </li>
+                                         <li class="menu-item flex-center gap-1 h-full">
+                                        <a href="/journal" class="nav-link">Blog</a>
+                                         </li>
                                         <li class="menu-item flex-center gap-1 h-full">
                                             <a href="/contact" class="nav-link">Contact Us</a>
                                         </li>
@@ -90,12 +149,21 @@
                             </div>
                         </div>
                     </div>
-                    <div class="header-ct-right flex-end gap-4 z-5">
-                         
-                        <div class="toggle-mobile">
-                            <span class="icon icon-list"></span>
-                        </div>
-                    </div>
+                                            <div class="header-ct-right flex-end gap-4 z-5">
+                                                <div class="toggle-mobile">
+                                                        <span class="icon icon-list"></span>
+                                                </div>
+                                </div>
+                    <div class="whatsapp-float">
+                                <a href="https://wa.me/917904005588?text=Hello%20IBEXMOTO" target="_blank" aria-label="Chat with us on WhatsApp">
+                                   <span class="whatsapp-icon">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+            <path d="M16 3C8.82 3 3 8.82 3 16c0 2.5.73 4.93 2.1 7L3 29l6.22-2.04A12.9 12.9 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.03 0-4.01-.55-5.73-1.6l-.41-.24-3.69 1.21 1.2-3.59-.27-.43A10.5 10.5 0 1 1 16 26.6zm5.76-7.88c-.31-.15-1.82-.9-2.11-1-.28-.1-.48-.15-.68.16s-.78 1-.96 1.21c-.17.2-.35.23-.66.08-.31-.15-1.29-.47-2.46-1.5-.91-.81-1.53-1.8-1.71-2.11-.18-.31-.02-.48.13-.63.13-.13.31-.35.46-.53.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.25-.6-.5-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.31-1.06 1.03-1.06 2.5s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.13 4.54.72.31 1.29.49 1.73.63.73.23 1.39.2 1.92.12.58-.09 1.82-.74 2.08-1.46.26-.72.26-1.33.18-1.46-.08-.13-.28-.21-.59-.36z"/>
+        </svg>
+</span>
+                                </a>
+                            </div>
+                       
                 </div>
                 <div class="overlay"></div>
                 <div class="close-btn flex-center">
@@ -153,7 +221,7 @@
                                     </div>
                                     <div class="content">
                                         <p class="label">Email:</p>
-                                        <a href="mailto:example@gmail.com">example@gmail.com</a>
+                                        <a href="mailto:Ride.ibexmoto@gmail.com">Ride.ibexmoto@gmail.com</a>
                                     </div>
                                 </div>
                                 <div class="address d-flex">
@@ -173,135 +241,208 @@
                 </div>
             </div>
         </header>
-
-        <!-- Contact Intro -->
-        <div class="tf-vacation-hero-v2 flat-section pt-0" style="padding-top: 0 !important;">
+        <!-- Tour -->
+         
+        <div class="flat-section flat-recommended listing-main-section">
             <div class="container">
-                <div class="flat-img-with-contact">
-                    <div class="wg-content">
-                        <div
-                            class="box-title wow animate__animated animate__fadeInUp"
-                            data-wow-duration="1s"
-                            data-wow-delay="0.2s"
-                            >
-                            <div class="title mb-8 h1">
-                                Creating memorable adventures, one journey at a time.
-                            </div>
-                            <div class="subtitle">
-                                Your adventure starts here, with end-to-end ride planning and support.
-                            </div>
-                        </div>
-                        <ul class="box-info">
-                            <li class="phone info-item">
-                                <div class="icon">
-                                    <img loading="lazy" decoding="async" src="images/icons/phone-send.svg" alt="icon" >
-                                </div>
-                                <div class="content">
-                                    <label class="subtitle">Request a call back</label>
-                                    <a href="tel:+917904005588">(+91) 79 04 00 55 88</a>
-                                </div>
-                            </li>
-                            <li class="email info-item">
-                                <div class="icon">
-                                    <img loading="lazy" decoding="async" src="images/icons/send-mail.svg" alt="icon" >
-                                </div>
-                                <div class="content">
-                                    <label class="subtitle">Email us</label>
-                                    <a href="mailto:Ride.ibexmoto@gmail.com">Ride.ibexmoto@gmail.com</a>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="box-images hover-img-wrap">
-                        <img loading="lazy" decoding="async" src="images/locations/tour-880.webp" alt="image" >
+                <div class="box-listing-top">
+                    <div class="box-title wow animate__ animate__fadeInUp animated" data-wow-duration="1s" data-wow-delay="0.2s" style="visibility: visible; animation-duration: 1s; animation-delay: 0.2s; animation-name: fadeInUp;">
+                        <div class="title h1">Choose your experience</div>
                     </div>
                 </div>
-            </div>
-        </div>
-        <!-- End Contact Intro -->
-
-        <div class="flat-map">
-            <div class="map" >
-                <iframe loading="lazy"
-                    title="IbexMoto office location map"
-                    src="https://www.google.com/maps?q=Ladakh,India&z=7&output=embed">
-                </iframe>
-            </div>
-        </div>
-        <!-- Form Contact -->
-        <div class="flat-section pt-0 flat-contact" id="contactformmodal">
-            <div class="container">
-                <div class="wg-form-contact">
+                <div class="flat-tab-recommend">
+                    <div class="row">
+                        <div class="tf-grid-layout tf-col-3 xl-col-3 lg-col-2 sm-col-1 wow animate__animated animate__fadeIn"
+                            data-wow-duration="1s" data-wow-delay="0.4s" >
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <a href="/tours/himalayan-expedition" class="image-link">
+                                            <img loading="lazy" decoding="async" src="images/locations/tour-05.webp" alt="image">
+                                        </a>
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">
+                                        <a href="/tours/himalayan-expedition" class="link multi-ellipsis">Ladakh Expedition</a>
+                                    </div>
+                                    <div class="content-info-middle">
+                                        <div class="info date">
+                                            <img loading="lazy" decoding="async" src="images/icons/calendar-white.svg" alt="icon" class="icon">
+                                            <span class="total-day">9 Nights - 10 Days</span>
+                                        </div>
+                                    </div>
+                                    <h3 class="coming-soon">Sep 24th - Oct 4th 2026</h3>
+                                    <div style="margin-top: 10px;">
+                                       <button class="tf-btn register-account primary hover-1"><a href="/tours/himalayan-expedition" class="d-inline-flex align-items-center gap-2">Book Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Ladakh, India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-01.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">South-India Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jan 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-02.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Spiti Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jun 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Himachal Pradesh, India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-03.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Java Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Aug 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Indonesia</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-04.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Vietnam Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Oct 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Vietnam</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-00.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Combodia Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jan 2028</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Combodia</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div
-                        class="box-title wow animate__animated animate__fadeInUp"
+                        class="text-center mt-10 wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s"
                         data-wow-delay="0.2s"
                         >
-                        <div class="title h1">We would love to hear from you</div>
-                        <div class="subtitle text-color desc">
-                            We'll get to know you to understand your selling goals, explain
-                            the selling process so you know what to expect.
-                        </div>
+                        <!-- <ul class="justify-content-center wd-navigation">
+                            <li>
+                                <a href="#" class="nav-item"
+                                    ><i class="icon icon-CaretLeft"></i
+                                    ></a>
+                            </li>
+                            <li><a href="#" class="nav-item">1</a></li>
+                            <li><a href="#" class="nav-item">2</a></li>
+                            <li><a href="#" class="nav-item active">3</a></li>
+                            <li><a href="#" class="nav-item">4</a></li>
+                            <li><a href="#" class="nav-item">...</a></li>
+                            <li>
+                                <a href="#" class="nav-item"
+                                    ><i class="icon icon-CaretRight"></i
+                                    ></a>
+                            </li>
+                        </ul> -->
                     </div>
-                    <form action="#" class="tf-contact-form" id="contactform" data-webhook-url="https://script.google.com/macros/s/AKfycbwIIMkIU9rAaEUcIceNwxV-9wOepTqbNryUMvu-AsKCqLwdoalu0EUigrphB0vXneJk/exec" novalidate>
-                        <div class="form-group">
-                            <label for="name">Name</label>
-                            <input
-                                id="name"
-                                name="name"
-                                type="text"
-                                placeholder="Your name"
-                                >
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input
-                                id="email"
-                                name="email"
-                                type="email"
-                                placeholder="Your email"
-                                >
-                        </div>
-                        <div class="form-group">
-                            <label for="phone">Phone number</label>
-                            <input
-                                id="phone"
-                                name="phone"
-                                type="text"
-                                placeholder="Your phone number"
-                                >
-                        </div>
-                        <div class="form-group">
-                            <label for="interest">What are you interested in?</label>
-                            <select id="interest" name="interest">
-                                <option value="">Select</option>
-                                <option value="Ladakh Expedition">Ladakh Expedition</option>
-                                <option value="South-India Expedition">South-India Expedition</option>
-                                <option value="Spiti Expedition">Spiti Expedition</option>
-                                <option value="Java Expedition">Java Expedition</option>
-                                <option value="Vietnam Expedition">Vietnam Expedition</option>
-                                <option value="Cambodia Expedition">Cambodia Expedition</option>
-                                <option value="Others">Others</option>
-                            </select>
-                        </div>
-                        <div class="form-group full">
-                            <label for="message">Message</label>
-                            <textarea
-                                id="message"
-                                name="message"
-                                placeholder="Your message"
-                                ></textarea>
-                        </div>
-                        <div class="full mt-8">
-                            <button type="submit" class="tf-btn primary hover-1">
-                            Contact our team
-                            </button>
-                        </div>
-                    </form>
                 </div>
             </div>
         </div>
-        <!--End Form Contact -->
+        <!-- End-Tour -->
         <!-- Footer -->
         <footer class="footer">
         <div class="top-footer">
@@ -325,7 +466,7 @@
                                 <a href="https://wa.me/917904005588?text=Hello%20IBEXMOTO" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span class="box-icon w-44 social"><svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C8.82 3 3 8.82 3 16c0 2.5.73 4.93 2.1 7L3 29l6.22-2.04A12.9 12.9 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.03 0-4.01-.55-5.73-1.6l-.41-.24-3.69 1.21 1.2-3.59-.27-.43A10.5 10.5 0 1 1 16 26.6zm5.76-7.88c-.31-.15-1.82-.9-2.11-1-.28-.1-.48-.15-.68.16s-.78 1-.96 1.21c-.17.2-.35.23-.66.08-.31-.15-1.29-.47-2.46-1.5-.91-.81-1.53-1.8-1.71-2.11-.18-.31-.02-.48.13-.63.13-.13.31-.35.46-.53.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.25-.6-.5-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.31-1.06 1.03-1.06 2.5s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.13 4.54.72.31 1.29.49 1.73.63.73.23 1.39.2 1.92.12.58-.09 1.82-.74 2.08-1.46.26-.72.26-1.33.18-1.46-.08-.13-.28-.21-.59-.36z"/></svg></span></a>
                             </li>
                             <li class="">
-                                <a href="https://www.instagram.com/ibexmoto/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span class="box-icon icon-instgram w-44 social"></span></a>
+                                <a href="https://www.instagram.com/ibexmoto?igsh=MTRmY3N2NzZ4MnVhdA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><span class="box-icon icon-instgram w-44 social"></span></a>
                             </li>
                             <li class="">
                                 <a href="https://www.facebook.com/ibexmoto" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><span class="box-icon icon-facebook w-44 social"></span></a>
@@ -466,7 +607,7 @@
                                 <p class="text-note">
                                     Sign up to receive the latest articles
                                 </p>
-                                <form action="https://tfglobetrek.vercel.app/sub.html"  class="footer-send mt-4">
+                                <form action="sub.html"  class="footer-send mt-4">
                                     <div class="input-wrapper">
                                         <input type="email" name="email-form" id="subscribe-email"
                                             placeholder="Your email address" class="input-send" required>
@@ -517,8 +658,14 @@
         </div>
     </footer>
         <!-- End Footer -->
-
-
+        
+        <!-- Back to top -->
+        <button class="backtotop" id="backtotop">
+        <span class="border-progress"></span>
+        <span class="icon icon-arrow-up"></span>
+        </button>
+        
+        <!-- Javascript -->
     <script src="js/jquery.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/swiper-bundle.min.js"></script>
@@ -533,5 +680,5 @@
         <script src="js/shared-footer.js"></script>
 </body>
 
-<!-- Mirrored from tfglobetrek.vercel.app//contact by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 03 Jul 2026 19:23:12 GMT -->
+<!-- Mirrored from tfglobetrek.vercel.app//tours by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 03 Jul 2026 19:22:46 GMT -->
 </html>
