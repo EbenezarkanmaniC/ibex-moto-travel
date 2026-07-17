@@ -350,12 +350,12 @@ textarea {
   height: 18px;
 }
 
-.flat-recommended .swiper-slide .item {
+.flat-recommended .swiper-slide .item.coming-soon-card {
     position: relative;
     overflow: hidden;
 }
 
-.flat-recommended .swiper-slide .item::before {
+.flat-recommended .swiper-slide .item.coming-soon-card::before {
     content: "";
     position: absolute;
   inset: 0;
@@ -364,7 +364,7 @@ textarea {
     pointer-events: none;
 }
 
-.flat-recommended .swiper-slide .item::after {
+.flat-recommended .swiper-slide .item.coming-soon-card::after {
     content: "Coming Soon";
     position: absolute;
   top: 85%;

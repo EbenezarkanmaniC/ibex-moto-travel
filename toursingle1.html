@@ -531,7 +531,7 @@ function syncTourSectionPlacement() {
 }
 
 function isInSelectedRange(month, day) {
-    if (month === 8 && day >= 25) return true;
+    if (month === 8 && day >= 24) return true;
     if (month === 9 && day <= 4) return true;
     return false;
 }
@@ -576,7 +576,7 @@ function renderLimitedCalendar() {
 
         el.classList.add("selected-range");
 
-        if (month === 8 && day === 25) {
+        if (month === 8 && day === 24) {
             el.classList.add("selected-start");
         }
 
@@ -1883,6 +1883,173 @@ function openTermsModal() {
         </div>
     </div>
     <!--End Property -->
+    <!-- Tour -->
+    <div class="flat-recommended flat-section">
+        <div class="container">
+            <div class="box-listing-top">
+                <div class="box-title wow animate__animated animate__fadeInUp" data-wow-duration="1s"
+                    data-wow-delay="0.2s">
+                    <h1 class="title">You may also like</h1>
+                </div>
+                <div class="slider-control style-01">
+                    <a href="#" class="flex-prev nav-prev-tour nav-style-2">
+                        <img loading="lazy" decoding="async" src="images/icons/arrow-left-1.svg" alt="prev">
+                    </a>
+                    <a href="#" class="flex-next nav-next-tour nav-style-2">
+                        <img loading="lazy" decoding="async" src="images/icons/arrow-right-2.svg" alt="next">
+                    </a>
+                </div>
+            </div>
+            <div class="flat-tab-recommend">
+                <!-- Swiper -->
+                <div class="swiper tf-swiper-tour wow animate__animated animate__fadeIn" data-wow-duration="1s"
+                    data-wow-delay="0.2s" data-preview="4" data-tablet="2" data-mobile="1" data-mobile-sm="1"
+                    data-space-lg="40" data-space-md="40" data-space="40">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-01.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">South-India Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jan 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-02.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Spiti Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jun 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Himachal Pradesh, India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-03.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Java Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Aug 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Indonesia</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-04.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Vietnam Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Oct 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Vietnam</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-00.webp" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Combodia Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jan 2028</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Combodia</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-control">
+                        <div class="sw-pagination-2 sw-pagination-tour text-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End-Tour -->
     <!-- Footer -->
     <footer class="footer">
         <div class="top-footer">
