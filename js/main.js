@@ -52,6 +52,18 @@
     return parts.length ? parts[parts.length - 1] : "index.html";
   };
 
+  var getLinkPageName = function (href) {
+    if (!href || href.indexOf("#") === 0 || href.indexOf("javascript:") === 0) {
+      return "";
+    }
+
+    if (href.indexOf("/") === 0) {
+      return getCanonicalPageName(href);
+    }
+
+    return href.split("/").pop() || "index.html";
+  };
+
   var forcePageTopOnLoad = function () {
     var hasHashTarget = function () {
       return !!window.location.hash;
@@ -494,7 +506,7 @@
 
     $navLinks.each(function () {
         var $link = $(this);
-        var href = ($link.attr('href') || '').split('/').pop();
+      var href = getLinkPageName($link.attr('href') || '');
 
         if (href === currentPath) {
             $link.addClass('active');
