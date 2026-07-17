@@ -5187,11 +5187,11 @@ input[type=checkbox]:checked {
   min-height: 470px;
   width: 100%;
   position: relative;
-  background: url(../images/backgrounds/bg-01.jpg) no-repeat center center;
+  background: url(../images/backgrounds/bg-01.webp) no-repeat center center;
   background-size: cover;
 }
 .content-widget.banner-1 {
-  background: url(../images/backgrounds/bg-05.jpg) no-repeat center center;
+  background: url(../images/backgrounds/bg-05.webp) no-repeat center center;
   background-attachment: fixed;
 }
 .content-widget.h-2 {
@@ -6093,13 +6093,13 @@ input[type=checkbox]:checked {
   font-weight: 500;
 }
 .slider-default .home-1 .box-banner.box-banner-1 {
-  background-image: url("../images/banner/bg-slide-01.jpg");
+  background-image: url("../images/banner/bg-slide-01.webp");
 }
 .slider-default .home-1 .box-banner.box-banner-2 {
-  background-image: url("../images/banner/bg-slide-02.jpg");
+  background-image: url("../images/banner/bg-slide-02.webp");
 }
 .slider-default .home-1 .box-banner.box-banner-3 {
-  background-image: url("../images/banner/bg-slide-03.jpg");
+  background-image: url("../images/banner/bg-slide-03.webp");
 }
 .slider-default .home-1 .box-title {
   padding: 246px 0 372px;
@@ -7460,7 +7460,7 @@ input[type=checkbox]:checked {
 }
 
 .banner-section {
-  background: url("../images/backgrounds/bg-01.jpg") no-repeat center center;
+  background: url("../images/backgrounds/bg-01.webp") no-repeat center center;
   background-size: cover;
   padding: 254px 0 232px;
   display: flex;
@@ -8478,22 +8478,22 @@ input[type=checkbox]:checked {
   color: var(--white);
 }
 .box-type.style-02.bg-1 {
-  background-image: url("../images/locations/tour-55.jpg");
+  background-image: url("../images/locations/tour-55.webp");
 }
 .box-type.style-02.bg-2 {
-  background-image: url("../images/locations/tour-56.jpg");
+  background-image: url("../images/locations/tour-56.webp");
 }
 .box-type.style-02.bg-3 {
-  background-image: url("../images/locations/tour-57.jpg");
+  background-image: url("../images/locations/tour-57.webp");
 }
 .box-type.style-02.bg-4 {
-  background-image: url("../images/locations/tour-59.jpg");
+  background-image: url("../images/locations/tour-59.webp");
 }
 .box-type.style-02.bg-5 {
-  background-image: url("../images/locations/tour-13.jpg");
+  background-image: url("../images/locations/tour-13.webp");
 }
 .box-type.style-02.bg-6 {
-  background-image: url("../images/locations/tour-58.jpg");
+  background-image: url("../images/locations/tour-58.webp");
 }
 .box-type.style-02:hover {
   -webkit-transition: all 0.3s linear;
@@ -8651,7 +8651,7 @@ input[type=checkbox]:checked {
 
 .bg-three {
   position: relative;
-  background: url("../images/backgrounds/bg-02.jpg") no-repeat center center;
+  background: url("../images/backgrounds/bg-02.webp") no-repeat center center;
   background-size: cover;
   background-attachment: fixed;
 }

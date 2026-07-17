@@ -40,7 +40,7 @@
         <div class="preload preload-container">
             <div class="preload-logo">
                 <div class="spinner"></div>
-                <img src="images/logo/logo.png" alt="logo-loading" >
+                <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo.png" alt="Logo">
             </div>
         </div>
         <!-- Header -->
@@ -51,7 +51,7 @@
                         <div class="logo flex-center" id="logo">
                             <div class="logo-wrapper">
     <a href="/">
-        <img src="images/logo/logo.png" alt="Logo">
+        <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo.png" alt="Logo">
     </a>
 
     <div class="logo-text-wrapper">
@@ -105,7 +105,7 @@
                     <div class="menu-box">
                         <div class="logo">
                             <a href="/">
-                            <img src="images/logo/logo.png" alt="Logo" >
+                            <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo.png" alt="Logo">
                             </a>
                         </div>
                         <div class="inner-menu">
@@ -140,7 +140,7 @@
                             <div class="list-info d-flex flex-col">
                                 <div class="phone d-flex">
                                     <div class="icon flex-center">
-                                        <img src="images/icons/phone-call.svg" alt="icon" >
+                                        <img loading="lazy" decoding="async" src="images/icons/phone-call.svg" alt="icon" >
                                     </div>
                                     <div class="content">
                                         <p class="label">Toll-free call</p>
@@ -149,7 +149,7 @@
                                 </div>
                                 <div class="email d-flex">
                                     <div class="icon flex-center">
-                                        <img src="images/icons/mail.svg" alt="Email" >
+                                        <img loading="lazy" decoding="async" src="images/icons/mail.svg" alt="Email" >
                                     </div>
                                     <div class="content">
                                         <p class="label">Email:</p>
@@ -158,7 +158,7 @@
                                 </div>
                                 <div class="address d-flex">
                                     <div class="icon flex-center">
-                                        <img src="images/icons/place.svg" alt="Address" >
+                                        <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="Address" >
                                     </div>
                                     <div class="content">
                                         <p class="label">Shop Address:</p>
@@ -194,7 +194,7 @@
                         <ul class="box-info">
                             <li class="phone info-item">
                                 <div class="icon">
-                                    <img src="images/icons/phone-send.svg" alt="icon" >
+                                    <img loading="lazy" decoding="async" src="images/icons/phone-send.svg" alt="icon" >
                                 </div>
                                 <div class="content">
                                     <label class="subtitle">Request a call back</label>
@@ -203,7 +203,7 @@
                             </li>
                             <li class="email info-item">
                                 <div class="icon">
-                                    <img src="images/icons/send-mail.svg" alt="icon" >
+                                    <img loading="lazy" decoding="async" src="images/icons/send-mail.svg" alt="icon" >
                                 </div>
                                 <div class="content">
                                     <label class="subtitle">Email us</label>
@@ -213,7 +213,7 @@
                         </ul>
                     </div>
                     <div class="box-images hover-img-wrap">
-                        <img src="images/locations/tour-880.jpg" alt="image" >
+                        <img loading="lazy" decoding="async" src="images/locations/tour-880.webp" alt="image" >
                     </div>
                 </div>
             </div>
@@ -222,7 +222,7 @@
 
         <div class="flat-map">
             <div class="map" >
-                <iframe
+                <iframe loading="lazy"
                     title="IbexMoto office location map"
                     src="https://www.google.com/maps?q=Ladakh,India&z=7&output=embed">
                 </iframe>
@@ -310,7 +310,7 @@
                     <div class="footer-logo logo">
                          <div class="logo-wrapper">
     <a href="/">
-        <img src="images/logo/logo.png" alt="Logo">
+        <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo.png" alt="Logo">
     </a>
 
     <div class="logo-text">
@@ -346,7 +346,7 @@
                             <div class="widget-info">
                                 <div class="widget-contact">
                                     <div class="icon">
-                                        <img src="images/icons/map.svg" alt="map">
+                                        <img loading="lazy" decoding="async" src="images/icons/map.svg" alt="map">
                                     </div>
                                     <div class="content">
                                         <span>Our office</span>
@@ -355,7 +355,7 @@
                                 </div>
                                 <div class="widget-contact">
                                     <div class="icon">
-                                        <img src="images/icons/phone-call.svg" alt="phone">
+                                        <img loading="lazy" decoding="async" src="images/icons/phone-call.svg" alt="phone">
                                     </div>
                                     <div class="content">
                                         <span>Booking Number</span>
@@ -364,7 +364,7 @@
                                 </div>
                                 <div class="widget-contact">
                                     <div class="icon">
-                                        <img src="images/icons/mail.svg" alt="mail">
+                                        <img loading="lazy" decoding="async" src="images/icons/mail.svg" alt="mail">
                                     </div>
                                     <div class="content">
                                         <span>Need live help</span>
@@ -471,7 +471,7 @@
                                         <input type="email" name="email-form" id="subscribe-email"
                                             placeholder="Your email address" class="input-send" required>
                                         <button type="submit" class="icon pos-2" aria-label="Subscribe">
-                                            <img src="images/icons/icon-send.svg" alt="">
+                                            <img loading="lazy" decoding="async" src="images/icons/icon-send.svg" alt="">
                                         </button>
                                     </div>
                                     <label class="agree-terms mt-2">
@@ -483,10 +483,10 @@
                                 </form>
                                 <div class="action-download mt-10 d-flex gap-3">
                                     <a href="#" class="">
-                                        <img src="images/logo/logo-app.png" alt="app-store">
+                                        <img loading="lazy" decoding="async" src="images/logo/logo-app.png" alt="app-store">
                                     </a>
                                     <a href="#" class="">
-                                        <img src="images/logo/logo-gg.png" alt="google">
+                                        <img loading="lazy" decoding="async" src="images/logo/logo-gg.png" alt="google">
                                     </a>
                                 </div>
                             </div>
