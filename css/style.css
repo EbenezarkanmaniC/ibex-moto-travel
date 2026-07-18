@@ -2417,6 +2417,17 @@ h5 {
   object-fit: cover;
 }
 
+.blog-detail-main .my-8.round-xl.overflow-hidden {
+  height: clamp(320px, 38vw, 520px);
+}
+
+.blog-detail-main .my-8.round-xl.overflow-hidden > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
 .cus-ovl-1 {
   clip-path: inset(0 -66.67% 0 -66.67%);
   overflow: visible;
