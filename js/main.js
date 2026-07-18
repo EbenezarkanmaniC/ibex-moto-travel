@@ -312,6 +312,46 @@
     });
   };
 
+  var deferHeroVideoLoad = function () {
+    var heroVideo = document.querySelector(".hero .hero-video");
+    if (!heroVideo) return;
+
+    var source = heroVideo.querySelector("source[data-src]");
+    if (!source) return;
+
+    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    var saveData = !!(connection && connection.saveData);
+    var effectiveType = connection && connection.effectiveType ? connection.effectiveType : "";
+    var slowConnection = /(^|\b)(slow-2g|2g|3g)(\b|$)/i.test(effectiveType);
+    var smallViewport = window.matchMedia("(max-width: 767px)").matches;
+
+    // Keep poster-only hero for constrained conditions to reduce LCP cost on mobile throttling.
+    if (saveData || slowConnection || smallViewport) {
+      heroVideo.removeAttribute("autoplay");
+      return;
+    }
+
+    var hydrateVideo = function () {
+      if (source.getAttribute("src")) return;
+
+      source.setAttribute("src", source.getAttribute("data-src"));
+      heroVideo.load();
+
+      var playPromise = heroVideo.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(function () {
+          // Autoplay may be blocked in some environments; poster remains visible.
+        });
+      }
+    };
+
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(hydrateVideo, { timeout: 2200 });
+    } else {
+      window.setTimeout(hydrateVideo, 1600);
+    }
+  };
+
   var preloadRemove = function () {
     var $preload = $('.preload');
 
@@ -3165,6 +3205,7 @@
 
     applyLocalRouteFallback();
     optimizeMediaLoading();
+    deferHeroVideoLoad();
     forcePageTopOnLoad();
     refreshPageOnFormSubmit();
 
