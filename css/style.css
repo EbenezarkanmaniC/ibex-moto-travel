@@ -5410,6 +5410,15 @@ input[type=checkbox]:checked {
   margin-top: 40px;
 }
 
+/* On blog detail pages, keep Journey Journal cards compact with visible controls */
+.blog-detail-main ~ .flat-section .tf-swiper-latest {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.blog-detail-main ~ .flat-section .tf-swiper-latest .slider-control {
+  margin-top: 22px;
+}
+
 .list-review-item {
   display: flex;
   gap: 20px;
@@ -10578,6 +10587,16 @@ input[type=checkbox]:checked {
   }
 }
 @media (max-width: 767px) {
+  .best-selling-section.flat-section {
+    padding-bottom: 56px !important;
+  }
+  .best-selling-section + .tf-vacation-hero.flat-section {
+    padding-top: 56px !important;
+  }
+  .best-selling-section .flat-recommended .tf-grid-layout,
+  .best-selling-section .tf-grid-layout {
+    gap: 10px !important;
+  }
   .header .header-ct-left a img {
     max-width: 176px;
     height: auto;
@@ -11222,6 +11241,12 @@ input[type=checkbox]:checked {
 
   .tf-grid-layout {
     display: block !important;
+  }
+
+  .best-selling-section .tf-grid-layout {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
   }
   
   .feature-list{

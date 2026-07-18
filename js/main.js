@@ -65,6 +65,37 @@
     return href.split("/").pop() || "index.html";
   };
 
+  var setFaviconForCurrentHost = function () {
+    var marker = "/ibex-moto-travel/";
+    var pathname = window.location.pathname || "/";
+    var assetBase = pathname.indexOf(marker) === 0 ? marker.slice(0, -1) : "";
+    var faviconHref = assetBase + "/images/logo/logo-app.png";
+
+    var ensureLink = function (rel, extraAttrs) {
+      var selector = 'link[rel="' + rel + '"]';
+      var link = document.querySelector(selector);
+
+      if (!link) {
+        link = document.createElement("link");
+        link.setAttribute("rel", rel);
+        document.head.appendChild(link);
+      }
+
+      link.setAttribute("href", faviconHref);
+      if (extraAttrs) {
+        Object.keys(extraAttrs).forEach(function (key) {
+          link.setAttribute(key, extraAttrs[key]);
+        });
+      }
+    };
+
+    ensureLink("icon", { type: "image/png", sizes: "32x32" });
+    ensureLink("shortcut icon");
+    ensureLink("apple-touch-icon");
+  };
+
+  setFaviconForCurrentHost();
+
   var forcePageTopOnLoad = function () {
     var hasHashTarget = function () {
       return !!window.location.hash;
