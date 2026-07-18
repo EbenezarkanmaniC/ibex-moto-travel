@@ -11248,6 +11248,12 @@ input[type=checkbox]:checked {
     grid-template-columns: 1fr !important;
     gap: 16px !important;
   }
+
+  .listing-main-section .tf-grid-layout {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
   
   .feature-list{
     gap:0px;
