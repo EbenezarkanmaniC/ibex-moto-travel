@@ -1,5 +1,9 @@
 RewriteEngine On
 
+# Force canonical tour pages before file/dir checks (prevents stale folder index pages from being served)
+RewriteRule ^tours/ladhak-expedition/?$ toursingle1.html [L]
+RewriteRule ^tours/himalayan-expedition/?$ toursingle1.html [L]
+
 # Existing routes
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d

@@ -4986,6 +4986,16 @@ input[type=checkbox]:checked {
   border-radius: 16px;
   overflow: hidden;
 }
+.flat-blog-item.style-1 .img-style {
+  aspect-ratio: 4/5;
+  height: auto;
+}
+.flat-blog-item.style-1 .img-style img:not(.icon) {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
 .flat-blog-item.style-1 .content-box {
   position: absolute;
   z-index: 12;
@@ -5124,6 +5134,12 @@ input[type=checkbox]:checked {
   width: 110px;
   height: 74px;
   flex-shrink: 0;
+}
+.recent .recent-post-item .img-style img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
 }
 .recent .recent-post-item .content .subtitle {
   display: flex;

@@ -1596,7 +1596,8 @@
       return `₹${amount.toFixed(2)}`;
     }
 
-    const isTourSingle1 = getCanonicalPageName() === "toursingle1.html";
+    const hasRiderTypePricingForm = !!bookingForm.querySelector('input[name="rider_type"]');
+    const isTourSingle1 = getCanonicalPageName() === "toursingle1.html" || hasRiderTypePricingForm;
     if (isTourSingle1) {
       const totalValueElement = bookingForm.querySelector(".tf-total-value");
       const totalHiddenInput = bookingForm.querySelector(
@@ -1632,7 +1633,7 @@
       }
 
       function updateTotalByRiderType() {
-        const total = getRiderType() === "couple" ? 80000 : 50000;
+        const total = getRiderType() === "couple" ? 78900 : 47900;
         if (totalValueElement) {
           totalValueElement.textContent = formatINRCurrency(total);
         }
