@@ -1,7 +1,35 @@
 // ===============Latest ===========================
+const initSwiperWhenVisible = (selector, initializer, rootMargin = "200px") => {
+  const target = document.querySelector(selector);
+  if (!target) return;
+
+  const run = () => {
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        initializer(target);
+      });
+    });
+  };
+
+  if (!("IntersectionObserver" in window)) {
+    run();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      run();
+    },
+    { rootMargin }
+  );
+
+  observer.observe(target);
+};
+
 document.addEventListener("DOMContentLoaded", () => {
-  const tfSwLatest = document.querySelector(".tf-swiper-latest");
-  if (tfSwLatest) {
+  initSwiperWhenVisible(".tf-swiper-latest", (tfSwLatest) => {
     const preview = tfSwLatest.dataset.preview;
     const tablet = tfSwLatest.dataset.tablet;
     const mobile = tfSwLatest.dataset.mobile;
@@ -10,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const spacingMd = tfSwLatest.dataset.spaceMd;
     const spacing = tfSwLatest.dataset.space;
 
-    const swiper = new Swiper(".tf-swiper-latest", {
+    new Swiper(".tf-swiper-latest", {
       slidesPerView: parseInt(mobile),
       spaceBetween: parseInt(spacing),
       pagination: {
@@ -37,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
         },
       },
     });
-  }
+  });
 });
 // =============== Hero Swiper ===========================
 document.addEventListener("DOMContentLoaded", () => {

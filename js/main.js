@@ -205,16 +205,33 @@
       });
     };
 
+    var viewportThreshold = window.innerHeight * 1.2;
+
     var isLikelyAboveFold = function (element, index) {
       if (isInEagerZone(element)) return true;
 
-      var rect = element.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 1.2) return true;
+      if (index < 3) return true;
 
-      return index < 3;
+      var rect = element.getBoundingClientRect();
+      return rect.top < viewportThreshold;
     };
 
-    document.querySelectorAll("img").forEach(function (image, index) {
+    var images = Array.from(document.querySelectorAll("img"));
+    var imageAboveFoldMap = images.map(function (image, index) {
+      if (image.closest("noscript")) return false;
+      return isLikelyAboveFold(image, index);
+    });
+
+    images.forEach(function (image, index) {
+      var applyImageIntrinsicSize = function (imgEl) {
+        if (!imgEl.getAttribute("width") && imgEl.naturalWidth) {
+          imgEl.setAttribute("width", String(imgEl.naturalWidth));
+        }
+        if (!imgEl.getAttribute("height") && imgEl.naturalHeight) {
+          imgEl.setAttribute("height", String(imgEl.naturalHeight));
+        }
+      };
+
       if (!image.getAttribute("decoding")) {
         image.setAttribute("decoding", "async");
       }
@@ -228,16 +245,29 @@
       if (!image.getAttribute("loading")) {
         image.setAttribute(
           "loading",
-          isLikelyAboveFold(image, index) ? "eager" : "lazy",
+          imageAboveFoldMap[index] ? "eager" : "lazy",
         );
+      }
+
+      if (image.complete) {
+        applyImageIntrinsicSize(image);
+      } else {
+        image.addEventListener("load", function () {
+          applyImageIntrinsicSize(image);
+        }, { once: true });
       }
     });
 
-    document.querySelectorAll("iframe").forEach(function (frame, index) {
+    var iframes = Array.from(document.querySelectorAll("iframe"));
+    var iframeAboveFoldMap = iframes.map(function (frame, index) {
+      return isLikelyAboveFold(frame, index);
+    });
+
+    iframes.forEach(function (frame, index) {
       if (!frame.getAttribute("loading")) {
         frame.setAttribute(
           "loading",
-          isLikelyAboveFold(frame, index) ? "eager" : "lazy",
+          iframeAboveFoldMap[index] ? "eager" : "lazy",
         );
       }
 
@@ -246,7 +276,21 @@
       }
     });
 
-    document.querySelectorAll("video").forEach(function (video, index) {
+    var videos = Array.from(document.querySelectorAll("video"));
+    var videoAboveFoldMap = videos.map(function (video, index) {
+      return isLikelyAboveFold(video, index);
+    });
+
+    videos.forEach(function (video, index) {
+      var applyVideoIntrinsicSize = function (videoEl) {
+        if (!videoEl.getAttribute("width") && videoEl.videoWidth) {
+          videoEl.setAttribute("width", String(videoEl.videoWidth));
+        }
+        if (!videoEl.getAttribute("height") && videoEl.videoHeight) {
+          videoEl.setAttribute("height", String(videoEl.videoHeight));
+        }
+      };
+
       if (!video.getAttribute("playsinline")) {
         video.setAttribute("playsinline", "");
       }
@@ -254,8 +298,16 @@
       if (!video.getAttribute("preload")) {
         video.setAttribute(
           "preload",
-          isLikelyAboveFold(video, index) ? "metadata" : "none",
+          videoAboveFoldMap[index] ? "metadata" : "none",
         );
+      }
+
+      if (video.readyState >= 1) {
+        applyVideoIntrinsicSize(video);
+      } else {
+        video.addEventListener("loadedmetadata", function () {
+          applyVideoIntrinsicSize(video);
+        }, { once: true });
       }
     });
   };
