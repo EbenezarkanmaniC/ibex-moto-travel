@@ -10595,7 +10595,7 @@ input[type=checkbox]:checked {
   }
   .best-selling-section .flat-recommended .tf-grid-layout,
   .best-selling-section .tf-grid-layout {
-    gap: 10px !important;
+    gap: 5px !important;
   }
   .header .header-ct-left a img {
     max-width: 176px;
@@ -11246,7 +11246,7 @@ input[type=checkbox]:checked {
   .best-selling-section .tf-grid-layout {
     display: grid !important;
     grid-template-columns: 1fr !important;
-    gap: 32px !important;
+    gap: 16px !important;
   }
   
   .feature-list{
