@@ -279,6 +279,28 @@
                 border-radius: 12px !important;
             }
         }
+
+        /* Reserve hero text space before webfont/video paint to reduce CLS. */
+        .hero .slider-default.style-video {
+            min-height: 680px;
+        }
+
+        .hero .slider-default.style-video .box-title .mb-8.h1 {
+            min-height: 2.2em;
+            line-height: 1.1;
+        }
+
+        @media (max-width: 991px) {
+            .hero .slider-default.style-video {
+                min-height: 560px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .hero .slider-default.style-video {
+                min-height: 500px;
+            }
+        }
     </style>
     <!-- Favicon -->
     <link rel="shortcut icon" href="images/logo/logo.png">
@@ -423,6 +445,7 @@
                                     <p class="label">Email:</p>
                                     <a href="mailto:Ride.ibexmoto@gmail.com">Ride.ibexmoto@gmail.com</a>
                                 </div>
+                            </div>
                         </div>
                     </div>
                 </div>
