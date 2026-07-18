@@ -345,8 +345,16 @@
 
         .terms-mobile-content ul {
             margin: 0;
-            padding-left: 18px;
-            list-style: disc;
+            padding-left: 22px;
+            margin-left: 10px;
+            list-style: disc !important;
+            list-style-position: outside;
+        }
+
+        .terms-mobile-content li {
+            display: list-item !important;
+            padding-left: 2px;
+            text-align: left;
         }
 
         .terms-mobile-content li + li {
@@ -871,13 +879,16 @@ function copyShareLink() {
 }
 
 function initTermsAgreementGate() {
-    const termsScroll = document.getElementById("termsMobileContent") || document.getElementById("termsModalBody");
     const termsModalEl = document.getElementById("termsModal");
+    const termsContentScroll = document.getElementById("termsMobileContent");
+    const termsModalBody = document.getElementById("termsModalBody");
+    const primaryTermsScrollTarget = termsContentScroll || termsModalBody;
+    const termsScrollTargets = primaryTermsScrollTarget ? [primaryTermsScrollTarget] : [];
     const agreeCheckbox = document.getElementById("agreeTermsBooking");
     const bookNowBtn = document.getElementById("bookingNowBtn");
     const termsCompleteBtn = document.getElementById("termsCompleteBtn");
 
-    if (!termsScroll || !termsModalEl || !agreeCheckbox || !bookNowBtn) {
+    if (!termsScrollTargets.length || !termsModalEl || !agreeCheckbox || !bookNowBtn) {
         return;
     }
 
@@ -935,17 +946,37 @@ function initTermsAgreementGate() {
         agreeCheckbox.disabled = false;
         agreeCheckbox.scrollIntoView({ behavior: "smooth", block: "center" });
         agreeCheckbox.focus({ preventScroll: true });
-        termsScroll.removeEventListener("scroll", onTermsScroll);
+        termsScrollTargets.forEach((target) => {
+            target.removeEventListener("scroll", onTermsScroll);
+            target.removeEventListener("touchmove", onTermsTouchMove);
+            target.removeEventListener("wheel", onTermsScroll);
+        });
     };
 
-    const onTermsScroll = () => {
-        const readProgress = termsScroll.scrollHeight <= termsScroll.clientHeight
-            ? 100
-            : ((termsScroll.scrollTop + termsScroll.clientHeight) / termsScroll.scrollHeight) * 100;
+    const getActiveScrollTarget = () => {
+        if (!primaryTermsScrollTarget) {
+            return null;
+        }
+        return primaryTermsScrollTarget.scrollHeight > primaryTermsScrollTarget.clientHeight + 4
+            ? primaryTermsScrollTarget
+            : null;
+    };
+
+    const onTermsScroll = (event) => {
+        const eventTarget = event && event.currentTarget ? event.currentTarget : null;
+        const activeTarget = eventTarget && eventTarget.scrollHeight > eventTarget.clientHeight + 4
+            ? eventTarget
+            : getActiveScrollTarget();
+        if (!activeTarget) {
+            updateProgressUI(0);
+            return;
+        }
+
+        const readProgress = ((activeTarget.scrollTop + activeTarget.clientHeight) / activeTarget.scrollHeight) * 100;
 
         updateProgressUI(readProgress);
 
-        const isAtBottom = Math.ceil(termsScroll.scrollTop + termsScroll.clientHeight) >= termsScroll.scrollHeight - 4;
+        const isAtBottom = Math.ceil(activeTarget.scrollTop + activeTarget.clientHeight) >= activeTarget.scrollHeight - 4;
         if (isAtBottom) {
             hasCompletedReading = true;
             updateUnlockState();
@@ -954,17 +985,35 @@ function initTermsAgreementGate() {
 
     const onTermsModalShown = () => {
         resetProgressState();
-        termsScroll.scrollTop = 0;
+        if (primaryTermsScrollTarget) {
+            primaryTermsScrollTarget.scrollTop = 0;
+        }
         requestAnimationFrame(() => {
             updateProgressUI(0);
         });
     };
 
-    if (termsScroll._termsScrollHandler) {
-        termsScroll.removeEventListener("scroll", termsScroll._termsScrollHandler);
-    }
-    termsScroll._termsScrollHandler = onTermsScroll;
-    termsScroll.addEventListener("scroll", onTermsScroll);
+    const onTermsTouchMove = () => {
+        onTermsScroll();
+    };
+
+    termsScrollTargets.forEach((target) => {
+        if (target._termsScrollHandler) {
+            target.removeEventListener("scroll", target._termsScrollHandler);
+        }
+        if (target._termsTouchHandler) {
+            target.removeEventListener("touchmove", target._termsTouchHandler);
+        }
+        if (target._termsWheelHandler) {
+            target.removeEventListener("wheel", target._termsWheelHandler);
+        }
+        target._termsScrollHandler = onTermsScroll;
+        target._termsTouchHandler = onTermsTouchMove;
+        target._termsWheelHandler = onTermsScroll;
+        target.addEventListener("scroll", onTermsScroll);
+        target.addEventListener("touchmove", onTermsTouchMove, { passive: true });
+        target.addEventListener("wheel", onTermsScroll, { passive: true });
+    });
 
     if (termsCompleteBtn) {
         if (termsCompleteBtn._termsClickHandler) {
