@@ -17,4 +17,13 @@ RewriteRule ^journal/acclimatization-at-high-altitude/?$ blogdetail4.html [L]
 RewriteRule ^journal/essential-gear-ladakh-motorcycle-trip/?$ blogdetail5.html [L]
 RewriteRule ^journal/manali-leh-vs-srinagar-leh/?$ blogdetail6.html [L]
 
+# Prevent stale markup and script from browser/proxy caches.
+<IfModule mod_headers.c>
+	<FilesMatch "\.(html?|js)$">
+		Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+		Header set Pragma "no-cache"
+		Header set Expires "0"
+	</FilesMatch>
+</IfModule>
+
 ErrorDocument 404 /404.html

@@ -531,7 +531,7 @@ function syncTourSectionPlacement() {
 }
 
 function isInSelectedRange(month, day) {
-    if (month === 8 && day >= 24) return true;
+    if (month === 8 && day >= 25) return true;
     if (month === 9 && day <= 4) return true;
     return false;
 }
@@ -576,7 +576,7 @@ function renderLimitedCalendar() {
 
         el.classList.add("selected-range");
 
-        if (month === 8 && day === 24) {
+        if (month === 8 && day === 25) {
             el.classList.add("selected-start");
         }
 
@@ -2279,7 +2279,7 @@ function openTermsModal() {
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=20260718-3"></script>
     <script src="js/shared-footer.js"></script>
 </body>
 

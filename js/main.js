@@ -556,7 +556,11 @@
     ],
   };
 
-  if (getCanonicalPageName() === "toursingle1.html") {
+  // Keep develop-branch values for the Himalayan expedition detail page.
+  if (
+    /toursingle1\.html$/i.test(window.location.pathname) ||
+    getCanonicalPageName() === "toursingle1.html"
+  ) {
     tour_data_detail.place = "Ladhak";
     tour_data_detail.maxGuest = 10;
     tour_data_detail.minAge = "18+";
@@ -565,25 +569,36 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    const lockSeptember2026 = getCanonicalPageName() === "toursingle1.html";
-    const fixedYear = 2026;
-    const fixedMonth = 8;
-    const fixedStartDay = 1;
-    const fixedEndDay = 10;
+    const lockTourWindow2026 = getCanonicalPageName() === "toursingle1.html";
+    const fixedStartDate = new Date(2026, 8, 25);
+    const fixedEndDate = new Date(2026, 9, 4);
+    fixedStartDate.setHours(0, 0, 0, 0);
+    fixedEndDate.setHours(0, 0, 0, 0);
 
-    function isFixedSelectedDate(year, month, day) {
-      return (
-        year === fixedYear &&
-        month === fixedMonth &&
-        day >= fixedStartDay &&
-        day <= fixedEndDay
-      );
+    const startMonthIndex =
+      fixedStartDate.getFullYear() * 12 + fixedStartDate.getMonth();
+    const endMonthIndex = fixedEndDate.getFullYear() * 12 + fixedEndDate.getMonth();
+
+    function getMonthIndex(date) {
+      return date.getFullYear() * 12 + date.getMonth();
     }
 
-    let currentDate = lockSeptember2026
-      ? new Date(fixedYear, fixedMonth, 1)
+    function isFixedSelectedDate(year, month, day) {
+      const current = new Date(year, month, day);
+      current.setHours(0, 0, 0, 0);
+      return current >= fixedStartDate && current <= fixedEndDate;
+    }
+
+    let currentDate = lockTourWindow2026
+      ? new Date(fixedStartDate.getFullYear(), fixedStartDate.getMonth(), 1)
       : new Date();
-    let activeDate = null;
+    let activeDate = lockTourWindow2026
+      ? formatDate(
+          fixedStartDate.getFullYear(),
+          fixedStartDate.getMonth(),
+          fixedStartDate.getDate(),
+        )
+      : null;
 
     function getDayData(dateStr) {
       return tour_data_detail.calendarData[dateStr] || null;
@@ -606,8 +621,8 @@
     const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
     function renderCalendar() {
-      const year = lockSeptember2026 ? fixedYear : currentDate.getFullYear();
-      const month = lockSeptember2026 ? fixedMonth : currentDate.getMonth();
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
       const firstDayOfMonth = new Date(year, month, 1).getDay();
       const daysInMonth = new Date(year, month + 1, 0).getDate();
 
@@ -655,19 +670,19 @@
         const dateStr = formatDate(year, month, day);
         const dayData = getDayData(dateStr);
         const isPast = date < today;
-        const isForcedSelected = lockSeptember2026
+        const isForcedSelected = lockTourWindow2026
           ? isFixedSelectedDate(year, month, day)
           : false;
 
         const dayCell = document.createElement("div");
         dayCell.className = "day-cell";
 
-        if (!lockSeptember2026 && isPast) dayCell.classList.add("disabled");
-        if (!lockSeptember2026 && !isPast && dateStr === todayStr)
+        if (!lockTourWindow2026 && isPast) dayCell.classList.add("disabled");
+        if (!lockTourWindow2026 && !isPast && dateStr === todayStr)
           dayCell.classList.add("today");
         if (!isPast && activeDate === dateStr) dayCell.classList.add("active");
 
-        if (lockSeptember2026) {
+        if (lockTourWindow2026) {
           if (isForcedSelected) {
             dayCell.classList.add("active");
             dayCell.style.backgroundColor = "var(--primary-color)";
@@ -691,7 +706,7 @@
           `;
         }
 
-        if ((!lockSeptember2026 && !isPast && dayData) || (lockSeptember2026 && isForcedSelected)) {
+        if ((!lockTourWindow2026 && !isPast && dayData) || (lockTourWindow2026 && isForcedSelected)) {
           dayCell.onclick = () => {
             document
               .querySelectorAll(".day-cell.active")
@@ -703,7 +718,7 @@
             activeDate = dateStr;
             dayCell.classList.add("active");
 
-            if (lockSeptember2026) {
+            if (lockTourWindow2026) {
               dayCell.style.backgroundColor = "var(--primary-color)";
               dayCell.style.borderColor = "var(--primary-color)";
               dayCell.style.color = "#ffffff";
@@ -733,13 +748,15 @@
     }
 
     window.prevMonth = function () {
-      if (lockSeptember2026) return;
-      currentDate.setMonth(currentDate.getMonth() - 1);
+      const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+      if (lockTourWindow2026 && getMonthIndex(nextDate) < startMonthIndex) return;
+      currentDate = nextDate;
       renderCalendar();
     };
     window.nextMonth = function () {
-      if (lockSeptember2026) return;
-      currentDate.setMonth(currentDate.getMonth() + 1);
+      const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+      if (lockTourWindow2026 && getMonthIndex(nextDate) > endMonthIndex) return;
+      currentDate = nextDate;
       renderCalendar();
     };
 
@@ -961,35 +978,36 @@
       const nextBtn = dropdown.querySelector(".next-month");
 
       const isDatepickerForTour = dropdown.classList.contains("datepicker");
-      const lockSeptember2026 =
+      const lockTourWindow2026 =
         isDatepickerForTour && getCanonicalPageName() === "toursingle1.html";
-      const fixedYear = 2026;
-      const fixedMonth = 8;
-      const fixedStartDay = 1;
-      const fixedEndDay = 10;
+      const fixedStartDate = new Date(2026, 8, 25);
+      const fixedEndDate = new Date(2026, 9, 4);
+      fixedStartDate.setHours(0, 0, 0, 0);
+      fixedEndDate.setHours(0, 0, 0, 0);
+
+      const startMonthIndex =
+        fixedStartDate.getFullYear() * 12 + fixedStartDate.getMonth();
+      const endMonthIndex =
+        fixedEndDate.getFullYear() * 12 + fixedEndDate.getMonth();
+
+      function getMonthIndex(date) {
+        return date.getFullYear() * 12 + date.getMonth();
+      }
 
       function isFixedSelectedDate(year, month, day) {
-        return (
-          year === fixedYear &&
-          month === fixedMonth &&
-          day >= fixedStartDay &&
-          day <= fixedEndDay
-        );
+        const current = new Date(year, month, day);
+        current.setHours(0, 0, 0, 0);
+        return current >= fixedStartDate && current <= fixedEndDate;
       }
 
       if (dateInput && datepickerDays) {
-        let currentDate = lockSeptember2026
-          ? new Date(fixedYear, fixedMonth, 1)
+        let currentDate = lockTourWindow2026
+          ? new Date(fixedStartDate.getFullYear(), fixedStartDate.getMonth(), 1)
           : new Date();
         let selectedDate = null;
 
         // Render calendar
         function renderCalendar(year, month) {
-          if (lockSeptember2026) {
-            year = fixedYear;
-            month = fixedMonth;
-          }
-
           const firstDay = new Date(year, month, 1);
           const lastDay = new Date(year, month + 1, 0);
 
@@ -1041,13 +1059,13 @@
             dayDate.setHours(0, 0, 0, 0);
             const isPast = dayDate < today;
             const isToday = dayDate.getTime() === today.getTime();
-            const isForcedSelected = lockSeptember2026
+            const isForcedSelected = lockTourWindow2026
               ? isFixedSelectedDate(year, month, i)
               : false;
 
             day.textContent = i;
 
-            if (lockSeptember2026) {
+            if (lockTourWindow2026) {
               if (isForcedSelected) {
                 day.classList.add("selected");
                 day.style.backgroundColor = "var(--primary-color)";
@@ -1092,7 +1110,7 @@
             }
 
             if (
-              !lockSeptember2026 &&
+              !lockTourWindow2026 &&
               i === today.getDate() &&
               month === today.getMonth() &&
               year === today.getFullYear()
@@ -1167,24 +1185,24 @@
         // Navigation
         prevBtn?.addEventListener("click", (e) => {
           e.stopPropagation();
-          if (lockSeptember2026) return;
-          currentDate.setMonth(currentDate.getMonth() - 1);
+          const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
+          if (lockTourWindow2026 && getMonthIndex(nextDate) < startMonthIndex) return;
+          currentDate = nextDate;
           renderCalendar(currentDate.getFullYear(), currentDate.getMonth());
         });
 
         nextBtn?.addEventListener("click", (e) => {
           e.stopPropagation();
-          if (lockSeptember2026) return;
-          currentDate.setMonth(currentDate.getMonth() + 1);
+          const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+          if (lockTourWindow2026 && getMonthIndex(nextDate) > endMonthIndex) return;
+          currentDate = nextDate;
           renderCalendar(currentDate.getFullYear(), currentDate.getMonth());
         });
 
-        if (lockSeptember2026) {
-          if (prevBtn) prevBtn.style.display = "none";
-          if (nextBtn) nextBtn.style.display = "none";
-          dateInput.value = `${String(fixedStartDay).padStart(2, "0")}/${String(
-            fixedMonth + 1,
-          ).padStart(2, "0")}/${fixedYear}`;
+        if (lockTourWindow2026) {
+          dateInput.value = `${String(fixedStartDate.getDate()).padStart(2, "0")}/${String(
+            fixedStartDate.getMonth() + 1,
+          ).padStart(2, "0")}/${fixedStartDate.getFullYear()}`;
         }
 
         renderCalendar(currentDate.getFullYear(), currentDate.getMonth());
