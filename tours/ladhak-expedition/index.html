@@ -258,7 +258,7 @@
 
         .terms-modal .modal-body {
             padding: 18px 20px 20px;
-            overflow: hidden;
+            overflow: auto;
         }
 
         .terms-fixed-head {
@@ -323,7 +323,14 @@
         }
 
         .terms-mobile-content {
-            display: none;
+            display: block;
+            max-height: 58vh;
+            overflow: auto;
+            padding: 14px;
+            border: 1px solid var(--stoke-color);
+            border-radius: 12px;
+            background: var(--three-color);
+            -webkit-overflow-scrolling: touch;
         }
 
         .terms-mobile-content .terms-mobile-section + .terms-mobile-section {
@@ -346,25 +353,8 @@
             margin-top: 8px;
         }
 
-        @media (max-width: 767px) {
-            .terms-modal .modal-body {
-                overflow: auto;
-            }
-
-            .terms-modal .terms-pdf-scroll {
-                display: none;
-            }
-
-            .terms-mobile-content {
-                display: block;
-                max-height: 58vh;
-                overflow: auto;
-                padding: 14px;
-                border: 1px solid var(--stoke-color);
-                border-radius: 12px;
-                background: #f0ebde;
-                -webkit-overflow-scrolling: touch;
-            }
+        .terms-modal .terms-pdf-scroll {
+            display: none;
         }
 
         .terms-pdf-preview {
@@ -880,102 +870,8 @@ function copyShareLink() {
     }, 2000);
 }
 
-const TERMS_PDF_FILE = "Terms_Conditions.pdf";
-let termsPdfRenderPromise = null;
-
-function getTermsPdfCandidates() {
-    const pathname = window.location.pathname || "";
-    const isDirectoryPath = pathname.endsWith("/");
-    const pathSegments = pathname.split("/").filter(Boolean);
-    const depthToRoot = Math.max(0, pathSegments.length - (isDirectoryPath ? 0 : 1));
-    const candidates = [TERMS_PDF_FILE];
-
-    for (let depth = 1; depth <= depthToRoot + 1; depth += 1) {
-        candidates.push(`${"../".repeat(depth)}${TERMS_PDF_FILE}`);
-    }
-
-    candidates.push(`/${TERMS_PDF_FILE}`);
-    return [...new Set(candidates)];
-}
-
-async function renderTermsPdf() {
-    const viewer = document.getElementById("termsPdfViewer");
-    const scrollContainer = document.getElementById("termsPdfScroll");
-    const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
-
-    if (isSmallScreen || !viewer || !scrollContainer || typeof pdfjsLib === "undefined") {
-        return;
-    }
-
-    if (viewer.dataset.rendered === "true") {
-        return;
-    }
-
-    if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-    }
-
-    if (!termsPdfRenderPromise) {
-        termsPdfRenderPromise = (async () => {
-            try {
-                viewer.innerHTML = "";
-                let pdf = null;
-                let lastError = null;
-
-                for (const candidateUrl of getTermsPdfCandidates()) {
-                    try {
-                        pdf = await pdfjsLib.getDocument(candidateUrl).promise;
-                        break;
-                    } catch (error) {
-                        lastError = error;
-                    }
-                }
-
-                if (!pdf) {
-                    throw lastError || new Error("Unable to load Terms PDF");
-                }
-
-                const availableWidth = Math.max(300, scrollContainer.clientWidth - 24);
-                const scaleBoost = 1;
-
-                for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-                    const page = await pdf.getPage(pageNumber);
-                    const baseViewport = page.getViewport({ scale: 1 });
-                    const scale = (availableWidth / baseViewport.width) * scaleBoost;
-                    const viewport = page.getViewport({ scale });
-
-                    const pageWrap = document.createElement("div");
-                    pageWrap.className = "terms-pdf-page";
-
-                    const canvas = document.createElement("canvas");
-                    const context = canvas.getContext("2d");
-
-                    canvas.width = Math.floor(viewport.width);
-                    canvas.height = Math.floor(viewport.height);
-
-                    pageWrap.appendChild(canvas);
-                    viewer.appendChild(pageWrap);
-
-                    await page.render({ canvasContext: context, viewport }).promise;
-                }
-
-                viewer.dataset.rendered = "true";
-            } catch (error) {
-                viewer.dataset.rendered = "false";
-                viewer.innerHTML = '<div class="subtitle" style="padding:16px;">Unable to load the PDF preview. Please check the file path or network access.</div>';
-                throw error;
-            }
-        })().finally(() => {
-            termsPdfRenderPromise = null;
-        });
-    }
-
-    return termsPdfRenderPromise;
-}
-
 function initTermsAgreementGate() {
-    const isMobileTermsView = window.matchMedia("(max-width: 767px)").matches;
-    const termsScroll = (isMobileTermsView ? document.getElementById("termsMobileContent") : null) || document.getElementById("termsPdfScroll") || document.getElementById("termsModalBody");
+    const termsScroll = document.getElementById("termsMobileContent") || document.getElementById("termsModalBody");
     const termsModalEl = document.getElementById("termsModal");
     const agreeCheckbox = document.getElementById("agreeTermsBooking");
     const bookNowBtn = document.getElementById("bookingNowBtn");
@@ -986,10 +882,10 @@ function initTermsAgreementGate() {
     }
 
     agreeCheckbox.checked = false;
-    agreeCheckbox.disabled = !isMobileTermsView;
+    agreeCheckbox.disabled = true;
     bookNowBtn.disabled = true;
-    let isUnlocked = isMobileTermsView;
-    let hasCompletedReading = isMobileTermsView;
+    let isUnlocked = false;
+    let hasCompletedReading = false;
 
     const updateUnlockState = () => {
         if (hasCompletedReading) {
@@ -1023,11 +919,11 @@ function initTermsAgreementGate() {
     };
 
     const resetProgressState = () => {
-        hasCompletedReading = isMobileTermsView;
+        hasCompletedReading = false;
         if (termsCompleteBtn) {
             termsCompleteBtn.classList.remove("is-complete");
         }
-        updateProgressUI(isMobileTermsView ? 100 : 0);
+        updateProgressUI(0);
     };
 
     const unlockAgreement = () => {
@@ -1058,11 +954,9 @@ function initTermsAgreementGate() {
 
     const onTermsModalShown = () => {
         resetProgressState();
-        renderTermsPdf().then(() => {
-            termsScroll.scrollTop = 0;
-            requestAnimationFrame(() => {
-                updateProgressUI(isMobileTermsView ? 100 : 0);
-            });
+        termsScroll.scrollTop = 0;
+        requestAnimationFrame(() => {
+            updateProgressUI(0);
         });
     };
 
@@ -1070,9 +964,7 @@ function initTermsAgreementGate() {
         termsScroll.removeEventListener("scroll", termsScroll._termsScrollHandler);
     }
     termsScroll._termsScrollHandler = onTermsScroll;
-    if (!isMobileTermsView) {
-        termsScroll.addEventListener("scroll", onTermsScroll);
-    }
+    termsScroll.addEventListener("scroll", onTermsScroll);
 
     if (termsCompleteBtn) {
         if (termsCompleteBtn._termsClickHandler) {
@@ -1083,9 +975,7 @@ function initTermsAgreementGate() {
             updateProgressUI(100);
             updateUnlockState();
         };
-        if (!isMobileTermsView) {
-            termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
-        }
+        termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
     }
 
     if (termsModalEl._termsModalShownHandler) {
@@ -1160,10 +1050,7 @@ function openTermsModal() {
                     </button>
                 </div>
                 <div class="modal-body" id="termsModalBody">
-                <div class="terms-pdf-scroll" id="termsPdfScroll" aria-label="Terms and conditions PDF scroll area">
-                    <div class="terms-pdf-viewer" id="termsPdfViewer" aria-label="Terms and Conditions PDF viewer"></div>
-                </div>
-                <div class="terms-mobile-content" id="termsMobileContent" aria-label="Terms and conditions mobile summary">
+                <div class="terms-mobile-content" id="termsMobileContent" aria-label="Terms and conditions content">
                     <div class="terms-mobile-section">
                         <h5>1. Booking &amp; Payment Policy</h5>
                         <ul class="subtitle">
@@ -2179,7 +2066,6 @@ function openTermsModal() {
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/swiper-bundle.min.js"></script>
     <script src="js/swiper.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     
     <script src="js/wow.min.js"></script>
     <script src="js/fancybox.umd.js"></script>
