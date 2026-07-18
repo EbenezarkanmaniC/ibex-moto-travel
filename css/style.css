@@ -176,6 +176,11 @@ em,
 .text-white {
   font-family: "Outfit", sans-serif !important;
 }
+
+/* Enforce Outfit across all textual page content globally. */
+body :not([class^="icon"]):not([class*=" icon"]) {
+  font-family: "Outfit", sans-serif !important;
+}
 body::-webkit-scrollbar {
   width: 0;
   height: 0px;
