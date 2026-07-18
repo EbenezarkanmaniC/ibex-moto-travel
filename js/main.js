@@ -342,6 +342,29 @@
     });
   };
 
+  var enableSamePageHashNavigation = function () {
+    document.addEventListener("click", function (event) {
+      var anchor = event.target.closest('a[href^="#"]');
+      if (!anchor) return;
+
+      var href = anchor.getAttribute("href") || "";
+      if (href.length <= 1 || href === "#") return;
+
+      // Keep Bootstrap-driven controls (collapse, modals, tabs) untouched.
+      if (anchor.hasAttribute("data-bs-toggle")) return;
+
+      var target = document.querySelector(href);
+      if (!target) return;
+
+      event.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", href);
+      }
+    });
+  };
+
   var ensureHeroVideoPlayback = function () {
     var heroVideo = document.querySelector(".hero .hero-video");
     if (!heroVideo) return;
@@ -3261,6 +3284,7 @@
   $(function () {
 
     applyLocalRouteFallback();
+    enableSamePageHashNavigation();
     optimizeMediaLoading();
     ensureHeroVideoPlayback();
     forcePageTopOnLoad();
