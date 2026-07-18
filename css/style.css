@@ -7876,6 +7876,10 @@ input[type=checkbox]:checked {
   gap: 72px;
   position: relative;
 }
+.tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-name,
+.tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-role {
+  font-weight: 900 !important;
+}
 .tf-vacation-hero .flat-img-with-text.style-04 {
   gap: 16px;
   position: relative;
