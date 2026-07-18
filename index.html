@@ -10,9 +10,7 @@
     <meta name="author" content="themesflat.com">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="x-dns-prefetch-control" content="on">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="dns-prefetch" href="//fonts.googleapis.com">
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <base href="/">
     <meta name="description" content="At IBEX Moto Travel, we guide riders beyond the ordinary, delivering unforgettable journeys through remote frontiers, unique cultures, and the world&rsquo;s most extraordinary roads.">
@@ -20,10 +18,11 @@
     <link rel="preload" as="style" href="fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="stylesheet" href="fonts/font-icons.css" media="print" onload="this.media='all'">
     <!-- CSS -->
-    <link rel="stylesheet" href="css/boostrap.css">
+    <link rel="preload" as="style" href="css/boostrap.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="css/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="stylesheet" href="css/animate.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="preload" as="image" href="images/locations/tour-05-1366.webp" fetchpriority="high">
     <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
     <noscript><link rel="stylesheet" href="fonts/font-icons.css"></noscript>
     <noscript><link rel="stylesheet" href="css/boostrap.css"></noscript>
@@ -31,6 +30,167 @@
     <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
     <noscript><link rel="stylesheet" href="css/style.css"></noscript>
     <style>
+        :root {
+            --primary-color: #C96A37;
+            --secondary-color: #2F5A49;
+            --three-color: #F0E7D2;
+            --white: #F0E7D2;
+            --text-color: #5F615E;
+            --heading-color: #24272C;
+            --border-header: #FFFFFF1A;
+            --background-dark: #FFFFFF0D;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Outfit", sans-serif !important;
+            color: var(--heading-color);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1310px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        #header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+        }
+
+        .header .header-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 98px;
+        }
+
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-wrapper img {
+            width: auto;
+            height: 70px;
+        }
+
+        .logo-text-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header .menu-nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            white-space: nowrap;
+        }
+
+        .header .nav-link {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--heading-color);
+        }
+
+        .toggle-mobile {
+            display: none;
+        }
+
+        .hero {
+            position: relative;
+            width: 100%;
+        }
+
+        .slider-default {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background-color: var(--white);
+        }
+
+        .slider-default.style-video .wrap-video {
+            position: absolute;
+            inset: 0 0 30px;
+        }
+
+        .slider-default.style-video .wrap-video::before {
+            position: absolute;
+            content: "";
+            inset: 0 0 30px;
+            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0.29%, rgba(255, 255, 255, 0.27) 100%);
+        }
+
+        .slider-default.style-video .wrap-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .slider-default .box-banner,
+        .slider-default .box-title {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .slider-default .home-1 .box-title {
+            padding: 246px 0 372px;
+        }
+
+        .slider-default.style-video .box-title .h1,
+        .slider-default.style-video .box-title p {
+            color: var(--white);
+        }
+
+        @media (max-width: 991px) {
+            .header .header-ct-center {
+                display: none;
+            }
+
+            .toggle-mobile {
+                display: block;
+            }
+
+            .slider-default .home-1 .box-title {
+                padding: 220px 0 280px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .slider-default .home-1 .box-title {
+                padding: 180px 0 220px;
+            }
+        }
+
         .tf-vacation-hero .content-right.w-style-01 > .flat-service {
             position: relative;
             overflow: hidden;
@@ -91,6 +251,7 @@
 
         .tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-name {
             font-size: 15px !important;
+            font-weight: 900;
             line-height: 1.15;
             margin: 0;
             position: absolute;
@@ -103,6 +264,7 @@
 
         .tf-vacation-hero .content-right.w-style-01 > .flat-service .founder-role {
             font-size: 13px !important;
+            font-weight: 900;
             line-height: 1.3;
             margin: 0;
             position: absolute;
@@ -145,6 +307,10 @@
 
         .tf-vacation-hero .content-right.w-style-01 > .flat-service .description:last-child {
             margin-bottom: 0;
+        }
+
+        .tf-vacation-hero .flat-img-with-text .content-left .rotating-badge {
+            bottom: 60%;
         }
 
         @media (min-width: 768px) {
@@ -301,10 +467,35 @@
                 min-height: 500px;
             }
         }
+
+        /* Home performance mode: avoid overlay gating first paint on slow mobile. */
+        .preload-container {
+            display: none !important;
+        }
+
+        /* Keep heading typography consistent with site-wide font family. */
+        .hero .slider-default.style-video .box-title .h1,
+        .hero .slider-default.style-video .box-title p {
+            font-family: "Outfit", sans-serif !important;
+        }
+
+        @media (max-width: 991px), (prefers-reduced-motion: reduce) {
+            .wow,
+            .animate__animated {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service::before,
+            .tf-vacation-hero .content-right.w-style-01 > .flat-service::after {
+                animation: none !important;
+            }
+        }
     </style>
     <!-- Favicon -->
-    <link rel="shortcut icon" href="images/logo/logo.png">
-    <link rel="apple-touch-icon-precomposed" href="images/logo/logo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/logo-app.png">
+    <link rel="shortcut icon" href="/images/logo/logo-app.png">
+    <link rel="apple-touch-icon" href="/images/logo/logo-app.png">
 </head>
 
 <body>
@@ -412,7 +603,7 @@
                         <div class="list-info d-flex flex-col">
                             <div class="phone d-flex">
                                 <div class="icon flex-center">
-                                    <img loading="lazy" decoding="async" src="images/icons/phone-call.svg" alt="icon">
+                                    <img loading="lazy" decoding="async" src="images/icons/phone-call.svg" alt="icon" width="24" height="24">
                                 </div>
                                 <div class="content">
                                     <p class="label">Call</p>
@@ -421,11 +612,11 @@
                             </div>
                             <div class="email d-flex">
                                 <div class="icon flex-center">
-                                    <img loading="lazy" decoding="async" src="images/icons/mail.svg" alt="Email">
+                                    <img loading="lazy" decoding="async" src="images/icons/mail.svg" alt="Email" width="24" height="24">
                                 </div>
                                 <div class="content">
                                     <p class="label">Email:</p>
-                                    <a href="mailto:Ride.ibexmoto@gmail.com">Ride.ibexmoto@gmail.com</a>
+                                    <a href="mailto:expedition@ibexmoto.com">expedition@ibexmoto.com</a>
                                 </div>
                             </div>
                         </div>
@@ -439,8 +630,8 @@
         <div class="slider-default style-video">
             <div class="wrap-slider home-1">
                 <div class="wrap-video">
-                    <video class="hero-video" preload="none" playsinline="" autoplay="" loop="" muted="" poster="images/banner/bg-slide-01.webp" aria-hidden="true">
-                        <source data-src="images/video-1.mp4" type="video/mp4">
+                    <video class="hero-video" preload="metadata" playsinline="" autoplay="" loop="" muted="" poster="images/locations/tour-05-1366.webp" aria-hidden="true">
+                        <source src="images/video-1.mp4" type="video/mp4">
                         <track kind="captions" srclang="en" label="English" src="images/video-1-captions.vtt" default>
                     </video>
                 </div>
@@ -480,7 +671,7 @@
                             <div class="archive-top">
                                 <div class="images-group img-style">
                                     <a href="/tours/himalayan-expedition" class="image-link">
-                                        <img loading="lazy" decoding="async" src="images/locations/tour-05.webp" alt="image">
+                                        <img loading="eager" fetchpriority="high" decoding="async" src="images/locations/tour-05-1366.webp" srcset="images/locations/tour-05-768.webp 768w, images/locations/tour-05-1366.webp 1366w, images/locations/tour-05.webp 4367w" sizes="(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 31vw" alt="image" width="4367" height="2913">
                                     </a>
                                     <div class="group-meta">
                                         <div class="tag-meta">
@@ -495,18 +686,18 @@
                                 </div>
                                 <div class="content-info-middle">
                                     <div class="info date">
-                                        <img loading="lazy" decoding="async" src="images/icons/calendar-white.svg" alt="icon" class="icon">
+                                        <img loading="lazy" decoding="async" src="images/icons/calendar-white.svg" alt="icon" class="icon" width="24" height="24">
                                         <span class="total-day">9 Nights - 10 Days</span>
                                     </div>
                                 </div>
-                                <h3 class="coming-soon">Sep 24th - Oct 4th 2026</h3>
+                                <h3 class="coming-soon">Sep 25th - Oct 4th 2026</h3>
                                 <div style="margin-top: 10px;">
                                    
-                                <button class="tf-btn register-account primary hover-1" ><a href="/tours/himalayan-expedition" class="d-inline-flex align-items-center gap-2">Book Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a></button>
+                                <button class="tf-btn register-account primary hover-1" ><a href="/tours/himalayan-expedition" class="d-inline-flex align-items-center gap-2">Book Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon" width="14" height="14"></a></button>
                                 </div>
                                 <div class="content-bottom">
                                     <div class="address">
-                                        <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                        <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon" width="24" height="24">
                                         <span class="location-text-color">Ladakh, India</span>
                                     </div>
                                 </div>
@@ -515,7 +706,7 @@
                         <div class="item hover-img">
                             <div class="archive-top">
                                 <div class="images-group img-style">
-                                    <img loading="lazy" decoding="async" src="images/locations/tour-01.webp" alt="image">
+                                    <img loading="lazy" decoding="async" src="images/locations/tour-01-1366.webp" srcset="images/locations/tour-01-768.webp 768w, images/locations/tour-01-1366.webp 1366w, images/locations/tour-01.webp 2779w" sizes="(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 31vw" alt="image" width="2779" height="3827">
                                     <div class="group-meta">
                                         <div class="tag-meta">
                                             <div class="flag-tag">Motorcycle Expedition</div>
@@ -566,7 +757,7 @@
                         <div class="item hover-img">
                             <div class="archive-top">
                                 <div class="images-group img-style">
-                                    <img loading="lazy" decoding="async" src="images/locations/tour-03.webp" alt="image">
+                                    <img loading="lazy" decoding="async" src="images/locations/tour-03-1366.webp" srcset="images/locations/tour-03-768.webp 768w, images/locations/tour-03-1366.webp 1366w, images/locations/tour-03.webp 3072w" sizes="(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 31vw" alt="image" width="3072" height="4080">
                                     <div class="group-meta">
                                         <div class="tag-meta">
                                             <div class="flag-tag">Motorcycle Expedition</div>
@@ -617,7 +808,7 @@
                         <div class="item hover-img">
                             <div class="archive-top">
                                 <div class="images-group img-style">
-                                    <img loading="lazy" decoding="async" src="images/locations/tour-00.webp" alt="image">
+                                    <img loading="lazy" decoding="async" src="images/locations/tour-00-1366.webp" srcset="images/locations/tour-00-768.webp 768w, images/locations/tour-00-1366.webp 1366w, images/locations/tour-00.webp 3039w" sizes="(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 31vw" alt="image" width="3039" height="1867">
                                     <div class="group-meta">
                                         <div class="tag-meta">
                                             <div class="flag-tag">Motorcycle Expedition</div>
@@ -1028,7 +1219,13 @@
             };
 
             window.addEventListener("load", function () {
-                loadScript("js/wow.min.js");
+                var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                var mobileViewport = window.matchMedia("(max-width: 991px)").matches;
+
+                if (!reducedMotion && !mobileViewport) {
+                    loadScript("js/wow.min.js");
+                }
+
                 loadScript("js/fancybox.umd.js", function () {
                     if (window.Fancybox && typeof window.Fancybox.bind === "function") {
                         window.Fancybox.bind("[data-fancybox]", {});

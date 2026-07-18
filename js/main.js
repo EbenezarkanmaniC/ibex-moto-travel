@@ -205,15 +205,13 @@
       });
     };
 
-    var viewportThreshold = window.innerHeight * 1.2;
-
     var isLikelyAboveFold = function (element, index) {
       if (isInEagerZone(element)) return true;
 
       if (index < 3) return true;
 
-      var rect = element.getBoundingClientRect();
-      return rect.top < viewportThreshold;
+      // Avoid layout-thrashing geometric reads during startup.
+      return element.getAttribute("fetchpriority") === "high";
     };
 
     var images = Array.from(document.querySelectorAll("img"));
@@ -312,44 +310,41 @@
     });
   };
 
-  var deferHeroVideoLoad = function () {
+  var ensureHeroVideoPlayback = function () {
     var heroVideo = document.querySelector(".hero .hero-video");
     if (!heroVideo) return;
 
-    var source = heroVideo.querySelector("source[data-src]");
-    if (!source) return;
+    heroVideo.setAttribute("muted", "");
+    heroVideo.muted = true;
+    heroVideo.setAttribute("playsinline", "");
+    heroVideo.playsInline = true;
+    heroVideo.setAttribute("autoplay", "");
 
-    var connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-    var saveData = !!(connection && connection.saveData);
-    var effectiveType = connection && connection.effectiveType ? connection.effectiveType : "";
-    var slowConnection = /(^|\b)(slow-2g|2g|3g)(\b|$)/i.test(effectiveType);
-    var smallViewport = window.matchMedia("(max-width: 767px)").matches;
-
-    // Keep poster-only hero for constrained conditions to reduce LCP cost on mobile throttling.
-    if (saveData || slowConnection || smallViewport) {
-      heroVideo.removeAttribute("autoplay");
-      return;
-    }
-
-    var hydrateVideo = function () {
-      if (source.getAttribute("src")) return;
-
-      source.setAttribute("src", source.getAttribute("data-src"));
-      heroVideo.load();
-
+    var tryPlay = function () {
       var playPromise = heroVideo.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(function () {
-          // Autoplay may be blocked in some environments; poster remains visible.
+          // Ignore autoplay rejection; next user interaction handler will retry.
         });
       }
     };
 
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(hydrateVideo, { timeout: 2200 });
+    if (heroVideo.readyState >= 2) {
+      tryPlay();
     } else {
-      window.setTimeout(hydrateVideo, 1600);
+      heroVideo.addEventListener("loadeddata", tryPlay, { once: true });
+      heroVideo.addEventListener("canplay", tryPlay, { once: true });
     }
+
+    // Some mobile browsers require a user gesture before playback can begin.
+    document.addEventListener("touchstart", tryPlay, { once: true, passive: true });
+    document.addEventListener("click", tryPlay, { once: true });
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible" && heroVideo.paused) {
+        tryPlay();
+      }
+    });
   };
 
   var preloadRemove = function () {
@@ -371,20 +366,34 @@
     var $gotop = $("#backtotop");
     var $border = $(".border-progress");
 
-    $(window).on("scroll", function () {
-        var scrollTop = $(window).scrollTop();
-        var docHeight = $(document).height() - $(window).height();
-        var scrollPercent = (scrollTop / docHeight) * 100;
-        var borderAngle = (scrollPercent / 100) * 360;
+    var ticking = false;
+    var onScrollFrame = function () {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      var borderAngle = (scrollPercent / 100) * 360;
 
+      if ($border.length) {
         $border.css("--progress-angle", borderAngle + "deg");
+      }
 
-        if (scrollTop > 100) {
-            $gotop.addClass("show");
-        } else {
-            $gotop.removeClass("show");
-        }
-    });
+      if (scrollTop > 100) {
+        $gotop.addClass("show");
+      } else {
+        $gotop.removeClass("show");
+      }
+
+      ticking = false;
+    };
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(onScrollFrame);
+      }
+    }, { passive: true });
+
+    onScrollFrame();
 
     $gotop.on("click", function () {
         $("html, body").animate({
@@ -430,15 +439,30 @@
   };
 
   var handleHeaderScroll = function () {
-    $(window).on("scroll", function () {
-        var $header = $("#header");
+    var $header = $("#header");
+    if (!$header.length) return;
 
-        if ($(window).scrollTop() > 50) {
-            $header.addClass("scrolled");
-        } else {
-            $header.removeClass("scrolled");
-        }
-    });
+    var ticking = false;
+    var onScrollFrame = function () {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+
+      if (scrollTop > 50) {
+        $header.addClass("scrolled");
+      } else {
+        $header.removeClass("scrolled");
+      }
+
+      ticking = false;
+    };
+
+    window.addEventListener("scroll", function () {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(onScrollFrame);
+      }
+    }, { passive: true });
+
+    onScrollFrame();
   };
 
   var autoPopupInit = function () {
@@ -3205,7 +3229,7 @@
 
     applyLocalRouteFallback();
     optimizeMediaLoading();
-    deferHeroVideoLoad();
+    ensureHeroVideoPlayback();
     forcePageTopOnLoad();
     refreshPageOnFormSubmit();
 

@@ -4386,6 +4386,12 @@ h5 {
   line-height: 22.68px;
   color: var(--primary-color);
 }
+.inner-info .list-info .email a {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22.68px;
+  color: var(--primary-color);
+}
 .inner-info .list-info .content .label {
   color: var(--text-color);
 }
@@ -4492,7 +4498,7 @@ h5 {
 }
 .footer .inner-footer .widget-info .widget-contact .content p {
   color: var(--white);
-  font-size: 16px;
+  font-size: 20px;
   font-weight: 400;
   line-height: 22.4px;
 }
@@ -6104,13 +6110,13 @@ input[type=checkbox]:checked {
   font-weight: 500;
 }
 .slider-default .home-1 .box-banner.box-banner-1 {
-  background-image: url("../images/banner/bg-slide-01.webp");
+  background-image: url("../images/locations/tour-05.webp");
 }
 .slider-default .home-1 .box-banner.box-banner-2 {
-  background-image: url("../images/banner/bg-slide-02.webp");
+  background-image: url("../images/locations/tour-05.webp");
 }
 .slider-default .home-1 .box-banner.box-banner-3 {
-  background-image: url("../images/banner/bg-slide-03.webp");
+  background-image: url("../images/locations/tour-05.webp");
 }
 .slider-default .home-1 .box-title {
   padding: 246px 0 372px;
@@ -8245,6 +8251,8 @@ input[type=checkbox]:checked {
   color: var(--primary-color);
 }
 .tf-vacation-hero-v2 .flat-img-with-contact .box-info .info-item.email a {
+  font-weight: 700;
+  font-size: 20px;
   color: var(--primary-color);
 }
 .tf-vacation-hero-v2 .flat-img-with-contact .box-info .info-item .content {
