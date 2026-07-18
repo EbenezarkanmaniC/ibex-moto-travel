@@ -492,6 +492,7 @@
         @media (max-width: 991px), (prefers-reduced-motion: reduce) {
             .wow,
             .animate__animated {
+                visibility: visible !important;
                 animation: none !important;
                 transition: none !important;
             }
@@ -1254,9 +1255,22 @@
             window.addEventListener("load", function () {
                 var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
                 var mobileViewport = window.matchMedia("(max-width: 991px)").matches;
+                var revealWowContent = function () {
+                    document.querySelectorAll(".wow").forEach(function (el) {
+                        el.style.visibility = "visible";
+                    });
+                };
 
                 if (!reducedMotion && !mobileViewport) {
-                    loadScript("js/wow.min.js");
+                    loadScript("js/wow.min.js", function () {
+                        if (window.WOW && typeof window.WOW === "function") {
+                            new window.WOW().init();
+                        } else {
+                            revealWowContent();
+                        }
+                    });
+                } else {
+                    revealWowContent();
                 }
 
                 loadScript("js/fancybox.umd.js", function () {
