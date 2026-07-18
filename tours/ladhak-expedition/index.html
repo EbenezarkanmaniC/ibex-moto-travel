@@ -1,0 +1,2195 @@
+<!doctype html>
+<html lang="en">
+
+
+<!-- Mirrored from tfglobetrek.vercel.app//tours/himalayan-expedition by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 03 Jul 2026 19:22:48 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=utf-8" /><!-- /Added by HTTrack -->
+<head>
+    <meta charset="utf-8">
+    <title>IBEXMOTO Global Exploration</title>
+    <meta name="author" content="themesflat.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <base href="/">
+    <meta name="description" content="At IBEX Moto Travel, we guide riders beyond the ordinary, delivering unforgettable journeys through remote frontiers, unique cultures, and the world&rsquo;s most extraordinary roads.">
+    <!-- Font -->
+    <link rel="preload" as="style" href="fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="fonts/font-icons.css" onload="this.onload=null;this.rel='stylesheet'">
+    <!-- CSS -->
+    <link rel="preload" as="style" href="css/boostrap.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="css/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="css/animate.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="css/style.css" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
+    <noscript><link rel="stylesheet" href="fonts/font-icons.css"></noscript>
+    <noscript><link rel="stylesheet" href="css/boostrap.css"></noscript>
+    <noscript><link rel="stylesheet" href="css/swiper-bundle.min.css"></noscript>
+    <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
+    <noscript><link rel="stylesheet" href="css/style.css"></noscript>
+    <style>
+        .property-calendar .wg-calendar.calendar-compact {
+            max-width: none;
+            width: 100%;
+            overflow: hidden;
+            border: 0;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .box-head-calendar {
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .box-head-calendar .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--stoke-color);
+            border-radius: 10px;
+            transition: opacity 0.2s ease;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .box-head-calendar .nav-btn[disabled] {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact #monthYearCustom {
+            font-size: 18px;
+            text-align: center;
+            flex: 1;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .weekdays,
+        .property-calendar .wg-calendar.calendar-compact .days-grid {
+            width: 100%;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            border: 1px solid var(--stoke-color);
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .calendar-date-cell,
+        .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+            min-height: 40px;
+            min-width: 0;
+            padding: 3px 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: var(--three-color);
+            border-right: 1px solid var(--stoke-color);
+            border-bottom: 1px solid var(--stoke-color);
+            box-sizing: border-box;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+            background: #ececec !important;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .day-number {
+            font-size: 14px;
+            line-height: 1;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .day-name {
+            display: none;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .selected-start,
+        .property-calendar .wg-calendar.calendar-compact .selected-range,
+        .property-calendar .wg-calendar.calendar-compact .selected-end {
+            background: var(--primary-color) !important;
+            color: #ffffff !important;
+        }
+
+        .property-calendar .wg-calendar.calendar-compact .selected-start,
+        .property-calendar .wg-calendar.calendar-compact .selected-end {
+            border-radius: 0;
+        }
+
+        @media (max-width: 991px) {
+            .property-calendar .wg-calendar.calendar-compact #monthYearCustom {
+                font-size: 17px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .calendar-date-cell,
+            .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+                min-height: 34px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .property-calendar,
+            .property-calendar .wg-calendar,
+            .property-calendar .days-grid,
+            .property-calendar .box-head-calendar {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: hidden !important;
+            }
+
+            .box-property-detail.property-calendar {
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+                overflow-x: hidden !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact {
+                max-width: 100%;
+                overflow-x: hidden;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .weekdays {
+                display: none !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .days-grid {
+                display: grid !important;
+                grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+                gap: 0 !important;
+                overflow-x: hidden;
+                border: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact #monthYearCustom {
+                font-size: 13px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .box-head-calendar .nav-btn {
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .calendar-date-cell,
+            .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+                min-height: 36px;
+                padding: 2px 0 !important;
+                border-right: 0 !important;
+                border-bottom: 0 !important;
+                min-width: 0 !important;
+                overflow: hidden !important;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .day-number {
+                font-size: 10px;
+                line-height: 1;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .day-name {
+                display: block;
+                font-size: 8px;
+                line-height: 1;
+                font-weight: 600;
+                margin-bottom: 2px;
+            }
+
+            .property-map .flat-map .map,
+            .property-map .flat-map .top-map {
+                height: 360px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+            .property-calendar .wg-calendar.calendar-compact {
+                border: 2px solid var(--secondary-color);
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .calendar-date-cell,
+            .property-calendar .wg-calendar.calendar-compact .calendar-empty-cell {
+                min-height: 32px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact #monthYearCustom {
+                font-size: 12px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .day-number {
+                font-size: 9px;
+            }
+
+            .property-calendar .wg-calendar.calendar-compact .day-name {
+                font-size: 7px;
+            }
+
+            .property-map .flat-map .map,
+            .property-map .flat-map .top-map {
+                height: 500px;
+            }
+        }
+
+        .terms-pdf-scroll {
+            max-height: min(62vh, 560px);
+            overflow: auto;
+            border: 1px solid var(--stoke-color);
+            border-radius: 12px;
+            background: #fff;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
+        }
+
+        .terms-modal .modal-dialog {
+            max-width: 900px;
+        }
+
+        .terms-modal .modal-content {
+            background: var(--three-color);
+            border: 0;
+            border-radius: 14px;
+        }
+
+        .terms-modal .modal-header {
+            border-bottom: 1px solid var(--stoke-color);
+            padding: 18px 20px;
+        }
+
+        .terms-modal .modal-body {
+            padding: 18px 20px 20px;
+            overflow: hidden;
+        }
+
+        .terms-fixed-head {
+            background: var(--three-color);
+            padding: 14px 20px 10px;
+            border-bottom: 1px solid var(--stoke-color);
+        }
+
+        .terms-pdf-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 0 0 12px;
+        }
+
+        .terms-pdf-actions .terms-pdf-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            background: #fff;
+            font-weight: 600;
+            line-height: 1.2;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .terms-pdf-actions .terms-pdf-action:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+
+        .terms-agree-wrap {
+            margin-top: 12px;
+        }
+
+        .terms-agree-wrap .check-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 0;
+        }
+
+        .terms-agree-wrap .checkmark {
+            margin: 0;
+        }
+
+        .terms-agree-wrap #agreeTermsBooking {
+            border-color: var(--primary-color) !important;
+        }
+
+        .terms-agree-wrap #agreeTermsBooking:checked {
+            border-color: var(--primary-color) !important;
+        }
+
+        .terms-modal .terms-pdf-scroll {
+            max-height: min(62vh, 560px);
+        }
+
+        .terms-mobile-content {
+            display: none;
+        }
+
+        .terms-mobile-content .terms-mobile-section + .terms-mobile-section {
+            margin-top: 16px;
+        }
+
+        .terms-mobile-content h5 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            line-height: 1.35;
+        }
+
+        .terms-mobile-content ul {
+            margin: 0;
+            padding-left: 18px;
+            list-style: disc;
+        }
+
+        .terms-mobile-content li + li {
+            margin-top: 8px;
+        }
+
+        @media (max-width: 767px) {
+            .terms-modal .modal-body {
+                overflow: auto;
+            }
+
+            .terms-modal .terms-pdf-scroll {
+                display: none;
+            }
+
+            .terms-mobile-content {
+                display: block;
+                max-height: 58vh;
+                overflow: auto;
+                padding: 14px;
+                border: 1px solid var(--stoke-color);
+                border-radius: 12px;
+                background: #fff;
+                -webkit-overflow-scrolling: touch;
+            }
+        }
+
+        .terms-pdf-preview {
+            margin-top: 16px;
+            border: 1px solid var(--stoke-color);
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .terms-pdf-preview iframe {
+            display: block;
+            width: 100%;
+            height: 260px;
+            border: 0;
+        }
+
+        .terms-pdf-preview .preview-note {
+            padding: 12px 14px;
+            border-top: 1px solid var(--stoke-color);
+            background: #fff;
+        }
+
+        .terms-pdf-viewer {
+            padding: 12px;
+        }
+
+        .terms-pdf-page {
+            width: 100%;
+            margin: 0 0 12px;
+            display: block;
+            background: #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .terms-pdf-page:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-pdf-page canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            background: #fff;
+        }
+
+        #bookingNowBtn[disabled] {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+
+        .read-terms-btn {
+            display: inline-block;
+            width: auto;
+            border: 0;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            color: var(--primary-color);
+            font-style: italic;
+            font-weight: 500;
+            line-height: 1.5;
+            text-decoration: underline !important;
+            text-decoration-color: var(--primary-color) !important;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+            text-decoration-skip-ink: auto;
+            cursor: pointer;
+            transition: color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .feature-list .feature-item .subtitle strong {
+            font-weight: 700 !important;
+        }
+
+        .read-terms-wrap {
+            margin-top: 40px;
+        }
+
+        .read-terms-btn:hover {
+            color: var(--secondary-color);
+            text-decoration-color: var(--secondary-color) !important;
+            opacity: 0.9;
+        }
+
+        .read-terms-btn:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        #tourInfoCard .info-list .info-item {
+            align-items: flex-start;
+        }
+
+        #tourInfoCard .info-list .info-item .label {
+            flex: 0 0 auto;
+        }
+
+        #tourInfoCard .info-list .info-item .value {
+            margin-left: auto;
+            text-align: right;
+            max-width: 58%;
+        }
+
+        .terms-complete-btn {
+            --terms-progress: 0%;
+            margin-top: 0;
+            margin-bottom: 14px;
+            width: 100%;
+            border: 0;
+            color: var(--primary-color);
+            background: transparent;
+            border-radius: 0;
+            padding: 0 0 4px;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            transition: color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .terms-complete-btn::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 2px;
+            width: var(--terms-progress);
+            background: var(--primary-color);
+            transition: width 0.2s ease;
+            z-index: 0;
+        }
+
+        .terms-complete-btn::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--primary-color);
+            opacity: 0.35;
+            z-index: 0;
+        }
+
+        .terms-complete-btn .terms-complete-btn-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .terms-complete-btn:not(.is-complete):hover {
+            color: var(--primary-color);
+        }
+
+        .terms-complete-btn.is-complete {
+            color: var(--primary-color);
+        }
+
+        #termsAndConditionsSection {
+            scroll-margin-top: 120px;
+        }
+
+        @media (max-width: 767px) {
+            body.modal-open .floating-social-icons,
+            body.modal-open .shared-floating-socials,
+            body.modal-open .whatsapp-float {
+                display: none !important;
+            }
+        }
+    </style>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/logo-app.png">
+    <link rel="shortcut icon" href="/images/logo/logo-app.png">
+    <link rel="apple-touch-icon" href="/images/logo/logo-app.png">
+</head>
+<script>
+    const calendarYear = 2026;
+const allowedMonths = [8, 9]; // September, October
+let activeMonthPointer = 0;
+
+function isMobileCalendarView() {
+    return window.matchMedia("(max-width: 767px)").matches;
+}
+
+function syncTourInfoPlacement() {
+    const overviewAnchor = document.getElementById("tourInfoOverviewAnchor");
+    const sidebarAnchor = document.getElementById("tourInfoSidebarAnchor");
+    const infoForm = document.getElementById("tourInfoCard");
+
+    if (!overviewAnchor || !sidebarAnchor || !infoForm) {
+        return;
+    }
+
+    if (window.innerWidth < 1200) {
+        overviewAnchor.insertAdjacentElement("afterend", infoForm);
+    } else {
+        sidebarAnchor.insertAdjacentElement("afterend", infoForm);
+    }
+}
+
+function syncTourSectionPlacement() {
+    const calendarSection = document.querySelector(".property-calendar");
+    const mapSection = document.getElementById("tour-map");
+    const faqSection = document.querySelector(".property-faqs");
+    const bookingSection = document.querySelector(".booking-form");
+    const infoForm = document.getElementById("tourInfoCard");
+
+    if (!calendarSection || !faqSection || !mapSection || !bookingSection || !infoForm) {
+        return;
+    }
+
+    if (window.innerWidth < 1200) {
+        calendarSection.insertAdjacentElement("afterend", bookingSection);
+        bookingSection.insertAdjacentElement("afterend", mapSection);
+        mapSection.insertAdjacentElement("afterend", faqSection);
+    } else {
+        mapSection.insertAdjacentElement("afterend", faqSection);
+        infoForm.insertAdjacentElement("afterend", bookingSection);
+    }
+}
+
+function isInSelectedRange(month, day) {
+    if (month === 8 && day >= 25) return true;
+    if (month === 9 && day <= 4) return true;
+    return false;
+}
+
+function updateNavButtons() {
+    const prevBtn = document.getElementById("prevMonthBtn");
+    const nextBtn = document.getElementById("nextMonthBtn");
+
+    if (prevBtn) {
+        prevBtn.disabled = activeMonthPointer === 0;
+    }
+
+    if (nextBtn) {
+        nextBtn.disabled = activeMonthPointer === allowedMonths.length - 1;
+    }
+}
+
+function renderLimitedCalendar() {
+    const daysGrid = document.getElementById("daysGridCustom");
+    const monthYear = document.getElementById("monthYearCustom");
+
+    if (!daysGrid || !monthYear) {
+        return;
+    }
+
+    const currentMonth = allowedMonths[activeMonthPointer];
+    const monthNames = [
+        "Jan", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ];
+
+    monthYear.textContent = `${monthNames[currentMonth]} ${calendarYear}`;
+    daysGrid.innerHTML = "";
+
+    const mobileView = isMobileCalendarView();
+    const firstDayOfMonth = new Date(calendarYear, currentMonth, 1).getDay();
+    const daysInMonth = new Date(calendarYear, currentMonth + 1, 0).getDate();
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    function applySelectionClasses(el, month, day) {
+        if (!isInSelectedRange(month, day)) return;
+
+        el.classList.add("selected-range");
+
+        if (month === 8 && day === 25) {
+            el.classList.add("selected-start");
+        }
+
+        if (month === 9 && day === 4) {
+            el.classList.add("selected-end");
+        }
+    }
+
+    daysGrid.style.display = "grid";
+    daysGrid.style.gridTemplateColumns = "repeat(7, minmax(0, 1fr))";
+    daysGrid.style.width = "100%";
+    daysGrid.style.maxWidth = "100%";
+    daysGrid.style.overflowX = "hidden";
+    daysGrid.style.padding = "0";
+    daysGrid.style.margin = "0";
+    daysGrid.style.border = "0";
+    daysGrid.style.gap = "0";
+
+    const prevMonthDays = new Date(calendarYear, currentMonth, 0).getDate();
+    const prevMonth = (currentMonth + 11) % 12;
+    for (let i = 0; i < firstDayOfMonth; i++) {
+        const dayValue = prevMonthDays - firstDayOfMonth + i + 1;
+        const leadingCell = document.createElement("div");
+        leadingCell.classList.add("calendar-empty-cell", "disabled");
+        applySelectionClasses(leadingCell, prevMonth, dayValue);
+        leadingCell.innerHTML = `
+            <div class="day-number">${dayValue}</div>
+            <div class="day-name">${dayNames[i]}</div>
+        `;
+        daysGrid.appendChild(leadingCell);
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+        const cell = document.createElement("div");
+        cell.classList.add("calendar-date-cell");
+        applySelectionClasses(cell, currentMonth, day);
+
+        const dayName = dayNames[new Date(calendarYear, currentMonth, day).getDay()];
+        const dayNameLabel = mobileView ? dayName : dayName;
+        cell.innerHTML = `
+            <div class="day-number">${day}</div>
+            <div class="day-name">${dayNameLabel}</div>
+        `;
+
+        daysGrid.appendChild(cell);
+    }
+
+    const totalCells = firstDayOfMonth + daysInMonth;
+    const trailingEmptyCells = (7 - (totalCells % 7)) % 7;
+    const nextMonth = (currentMonth + 1) % 12;
+    for (let i = 0; i < trailingEmptyCells; i++) {
+        const nextDay = i + 1;
+        const dayIndex = (firstDayOfMonth + daysInMonth + i) % 7;
+        const trailingCell = document.createElement("div");
+        trailingCell.classList.add("calendar-empty-cell", "disabled");
+        applySelectionClasses(trailingCell, nextMonth, nextDay);
+        trailingCell.innerHTML = `
+            <div class="day-number">${nextDay}</div>
+            <div class="day-name">${dayNames[dayIndex]}</div>
+        `;
+        daysGrid.appendChild(trailingCell);
+    }
+
+    updateNavButtons();
+}
+
+window.prevLimitedMonth = function () {
+    if (activeMonthPointer > 0) {
+        activeMonthPointer -= 1;
+        renderLimitedCalendar();
+    }
+};
+
+window.nextLimitedMonth = function () {
+    if (activeMonthPointer < allowedMonths.length - 1) {
+        activeMonthPointer += 1;
+        renderLimitedCalendar();
+    }
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+    renderLimitedCalendar();
+    syncTourInfoPlacement();
+    syncTourSectionPlacement();
+});
+
+window.addEventListener("load", function () {
+    activeMonthPointer = 0;
+    renderLimitedCalendar();
+    setTimeout(renderLimitedCalendar, 80);
+    syncTourInfoPlacement();
+    syncTourSectionPlacement();
+});
+
+let lastResponsiveWidth = window.innerWidth;
+
+function shouldSkipKeyboardResize() {
+    const activeEl = document.activeElement;
+    if (!activeEl) return false;
+
+    const isEditable =
+        activeEl.tagName === "INPUT" ||
+        activeEl.tagName === "TEXTAREA" ||
+        activeEl.tagName === "SELECT" ||
+        activeEl.isContentEditable;
+
+    if (!isEditable) return false;
+
+    const bookingScope = activeEl.closest(".tf-form-book.booking-form");
+    if (!bookingScope) return false;
+
+    // Mobile keyboard resize usually changes height only; skip reflow to preserve focus.
+    return window.innerWidth === lastResponsiveWidth;
+}
+
+window.addEventListener("resize", function () {
+    if (shouldSkipKeyboardResize()) {
+        return;
+    }
+
+    lastResponsiveWidth = window.innerWidth;
+    renderLimitedCalendar();
+    syncTourInfoPlacement();
+    syncTourSectionPlacement();
+});
+function getShareableUrl() {
+    const { protocol, origin, pathname } = window.location;
+
+    if (protocol === "file:") {
+        return window.location.href.split("#")[0];
+    }
+
+    return origin + pathname;
+}
+
+function openSharePopup(url) {
+    const popup = window.open(url, "_blank", "noopener,noreferrer");
+    if (!popup) {
+        window.location.href = url;
+    }
+}
+
+function shareWhatsApp() {
+    const pageUrl = getShareableUrl();
+    const text = "Check out this tour: " + pageUrl;
+
+    openSharePopup(
+        "https://wa.me/?text=" + encodeURIComponent(text)
+    );
+}
+
+function shareFacebook() {
+    const pageUrl = getShareableUrl();
+
+    openSharePopup(
+        "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(pageUrl)
+    );
+}
+
+function shareEmail() {
+    const pageUrl = getShareableUrl();
+    const subject = "Check out this tour";
+    const body = "I found this tour and thought you might like it:\n\n" + pageUrl;
+
+    window.location.href =
+        "mailto:?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const shareInput = document.getElementById("shareLink");
+    const whatsappBtn = document.getElementById("shareWhatsapp");
+    const facebookBtn = document.getElementById("shareFacebook");
+    const emailBtn = document.getElementById("shareEmail");
+
+    if (shareInput) {
+        shareInput.value = getShareableUrl();
+    }
+
+    if (whatsappBtn) {
+        whatsappBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            shareWhatsApp();
+        });
+    }
+
+    if (facebookBtn) {
+        facebookBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            shareFacebook();
+        });
+    }
+
+    if (emailBtn) {
+        emailBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            shareEmail();
+        });
+    }
+
+    const readTermsBtn = document.getElementById("readTermsBtn");
+    if (readTermsBtn) {
+        readTermsBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            openTermsModal();
+        });
+    }
+
+    initTermsAgreementGate();
+});
+
+function copyShareLink() {
+
+    const input = document.getElementById("shareLink");
+    const button = document.querySelector(".btn-copy");
+
+    if (!input) return;
+
+    const shareText = input.value || getShareableUrl();
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText);
+    } else {
+        input.select();
+        document.execCommand("copy");
+    }
+
+    input.style.background = "#e8f8ee";
+    input.style.border = "2px solid #25D366";
+
+    button.innerHTML = "Copied ✓";
+    button.style.background = "#25D366";
+
+    setTimeout(() => {
+        input.style.background = "";
+        input.style.border = "";
+
+        button.innerHTML = "Copy";
+        button.style.background = "#000";
+    }, 2000);
+}
+
+const TERMS_PDF_FILE = "Terms_Conditions.pdf";
+let termsPdfRenderPromise = null;
+
+function getTermsPdfCandidates() {
+    const pathname = window.location.pathname || "";
+    const isDirectoryPath = pathname.endsWith("/");
+    const pathSegments = pathname.split("/").filter(Boolean);
+    const depthToRoot = Math.max(0, pathSegments.length - (isDirectoryPath ? 0 : 1));
+    const candidates = [TERMS_PDF_FILE];
+
+    for (let depth = 1; depth <= depthToRoot + 1; depth += 1) {
+        candidates.push(`${"../".repeat(depth)}${TERMS_PDF_FILE}`);
+    }
+
+    candidates.push(`/${TERMS_PDF_FILE}`);
+    return [...new Set(candidates)];
+}
+
+async function renderTermsPdf() {
+    const viewer = document.getElementById("termsPdfViewer");
+    const scrollContainer = document.getElementById("termsPdfScroll");
+    const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
+
+    if (isSmallScreen || !viewer || !scrollContainer || typeof pdfjsLib === "undefined") {
+        return;
+    }
+
+    if (viewer.dataset.rendered === "true") {
+        return;
+    }
+
+    if (!pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    if (!termsPdfRenderPromise) {
+        termsPdfRenderPromise = (async () => {
+            try {
+                viewer.innerHTML = "";
+                let pdf = null;
+                let lastError = null;
+
+                for (const candidateUrl of getTermsPdfCandidates()) {
+                    try {
+                        pdf = await pdfjsLib.getDocument(candidateUrl).promise;
+                        break;
+                    } catch (error) {
+                        lastError = error;
+                    }
+                }
+
+                if (!pdf) {
+                    throw lastError || new Error("Unable to load Terms PDF");
+                }
+
+                const availableWidth = Math.max(300, scrollContainer.clientWidth - 24);
+                const scaleBoost = 1;
+
+                for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
+                    const page = await pdf.getPage(pageNumber);
+                    const baseViewport = page.getViewport({ scale: 1 });
+                    const scale = (availableWidth / baseViewport.width) * scaleBoost;
+                    const viewport = page.getViewport({ scale });
+
+                    const pageWrap = document.createElement("div");
+                    pageWrap.className = "terms-pdf-page";
+
+                    const canvas = document.createElement("canvas");
+                    const context = canvas.getContext("2d");
+
+                    canvas.width = Math.floor(viewport.width);
+                    canvas.height = Math.floor(viewport.height);
+
+                    pageWrap.appendChild(canvas);
+                    viewer.appendChild(pageWrap);
+
+                    await page.render({ canvasContext: context, viewport }).promise;
+                }
+
+                viewer.dataset.rendered = "true";
+            } catch (error) {
+                viewer.dataset.rendered = "false";
+                viewer.innerHTML = '<div class="subtitle" style="padding:16px;">Unable to load the PDF preview. Please check the file path or network access.</div>';
+                throw error;
+            }
+        })().finally(() => {
+            termsPdfRenderPromise = null;
+        });
+    }
+
+    return termsPdfRenderPromise;
+}
+
+function initTermsAgreementGate() {
+    const isMobileTermsView = window.matchMedia("(max-width: 767px)").matches;
+    const termsScroll = (isMobileTermsView ? document.getElementById("termsMobileContent") : null) || document.getElementById("termsPdfScroll") || document.getElementById("termsModalBody");
+    const termsModalEl = document.getElementById("termsModal");
+    const agreeCheckbox = document.getElementById("agreeTermsBooking");
+    const bookNowBtn = document.getElementById("bookingNowBtn");
+    const termsCompleteBtn = document.getElementById("termsCompleteBtn");
+
+    if (!termsScroll || !termsModalEl || !agreeCheckbox || !bookNowBtn) {
+        return;
+    }
+
+    agreeCheckbox.checked = false;
+    agreeCheckbox.disabled = !isMobileTermsView;
+    bookNowBtn.disabled = true;
+    let isUnlocked = isMobileTermsView;
+    let hasCompletedReading = isMobileTermsView;
+
+    const updateUnlockState = () => {
+        if (hasCompletedReading) {
+            unlockAgreement();
+        }
+    };
+
+    const updateProgressUI = (progressPercent) => {
+        if (!termsCompleteBtn) {
+            return;
+        }
+
+        const safeProgress = Math.max(0, Math.min(100, Math.round(progressPercent)));
+        const progressText = termsCompleteBtn.querySelector(".terms-complete-btn-text");
+
+        termsCompleteBtn.style.setProperty("--terms-progress", `${safeProgress}%`);
+
+        if (safeProgress >= 100) {
+            termsCompleteBtn.classList.add("is-complete");
+            hasCompletedReading = true;
+            if (progressText) {
+                progressText.textContent = "Reading complete.";
+            }
+            return;
+        }
+
+        termsCompleteBtn.classList.remove("is-complete");
+        if (progressText) {
+            progressText.textContent = `Reading progress: ${safeProgress}%`;
+        }
+    };
+
+    const resetProgressState = () => {
+        hasCompletedReading = isMobileTermsView;
+        if (termsCompleteBtn) {
+            termsCompleteBtn.classList.remove("is-complete");
+        }
+        updateProgressUI(isMobileTermsView ? 100 : 0);
+    };
+
+    const unlockAgreement = () => {
+        if (isUnlocked) {
+            return;
+        }
+        isUnlocked = true;
+        updateProgressUI(100);
+        agreeCheckbox.disabled = false;
+        agreeCheckbox.scrollIntoView({ behavior: "smooth", block: "center" });
+        agreeCheckbox.focus({ preventScroll: true });
+        termsScroll.removeEventListener("scroll", onTermsScroll);
+    };
+
+    const onTermsScroll = () => {
+        const readProgress = termsScroll.scrollHeight <= termsScroll.clientHeight
+            ? 100
+            : ((termsScroll.scrollTop + termsScroll.clientHeight) / termsScroll.scrollHeight) * 100;
+
+        updateProgressUI(readProgress);
+
+        const isAtBottom = Math.ceil(termsScroll.scrollTop + termsScroll.clientHeight) >= termsScroll.scrollHeight - 4;
+        if (isAtBottom) {
+            hasCompletedReading = true;
+            updateUnlockState();
+        }
+    };
+
+    const onTermsModalShown = () => {
+        resetProgressState();
+        renderTermsPdf().then(() => {
+            termsScroll.scrollTop = 0;
+            requestAnimationFrame(() => {
+                updateProgressUI(isMobileTermsView ? 100 : 0);
+            });
+        });
+    };
+
+    if (termsScroll._termsScrollHandler) {
+        termsScroll.removeEventListener("scroll", termsScroll._termsScrollHandler);
+    }
+    termsScroll._termsScrollHandler = onTermsScroll;
+    if (!isMobileTermsView) {
+        termsScroll.addEventListener("scroll", onTermsScroll);
+    }
+
+    if (termsCompleteBtn) {
+        if (termsCompleteBtn._termsClickHandler) {
+            termsCompleteBtn.removeEventListener("click", termsCompleteBtn._termsClickHandler);
+        }
+        termsCompleteBtn._termsClickHandler = function () {
+            hasCompletedReading = true;
+            updateProgressUI(100);
+            updateUnlockState();
+        };
+        if (!isMobileTermsView) {
+            termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
+        }
+    }
+
+    if (termsModalEl._termsModalShownHandler) {
+        termsModalEl.removeEventListener("shown.bs.modal", termsModalEl._termsModalShownHandler);
+    }
+    termsModalEl._termsModalShownHandler = onTermsModalShown;
+    termsModalEl.addEventListener("shown.bs.modal", termsModalEl._termsModalShownHandler);
+
+    if (agreeCheckbox._termsCheckboxHandler) {
+        agreeCheckbox.removeEventListener("change", agreeCheckbox._termsCheckboxHandler);
+    }
+    agreeCheckbox._termsCheckboxHandler = function () {
+        bookNowBtn.disabled = !agreeCheckbox.checked;
+
+        if (!agreeCheckbox.checked) {
+            return;
+        }
+
+        if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+            const termsModal = bootstrap.Modal.getOrCreateInstance(termsModalEl);
+            termsModal.hide();
+            return;
+        }
+
+        termsModalEl.classList.remove("show");
+        termsModalEl.style.display = "none";
+        termsModalEl.setAttribute("aria-hidden", "true");
+    };
+    agreeCheckbox.addEventListener("change", agreeCheckbox._termsCheckboxHandler);
+
+    resetProgressState();
+    updateUnlockState();
+}
+
+function openTermsModal() {
+    const termsModalEl = document.getElementById("termsModal");
+    if (!termsModalEl) {
+        return;
+    }
+
+    if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
+        const termsModal = bootstrap.Modal.getOrCreateInstance(termsModalEl);
+        termsModal.show();
+        return;
+    }
+
+    termsModalEl.style.display = "block";
+    termsModalEl.classList.add("show");
+    termsModalEl.removeAttribute("aria-hidden");
+}
+</script>
+<!-- Terms Modal -->
+<div class="modal fade terms-modal" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="termsModalLabel">Terms &amp; Conditions</h4>
+                <button
+                    type="button"
+                    class="btn-close"
+                    id="termsModalCloseBtn"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                    title="Close">
+                    <span class="visually-hidden">Close</span>
+                </button>
+            </div>
+                <div class="terms-fixed-head">
+                    <p class="subtitle mb-3">Read till the end, then tick the agreement checkbox below.</p>
+                    <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
+                        <span class="terms-complete-btn-text">Reading progress: 0%</span>
+                    </button>
+                </div>
+                <div class="modal-body" id="termsModalBody">
+                <div class="terms-pdf-scroll" id="termsPdfScroll" aria-label="Terms and conditions PDF scroll area">
+                    <div class="terms-pdf-viewer" id="termsPdfViewer" aria-label="Terms and Conditions PDF viewer"></div>
+                </div>
+                <div class="terms-mobile-content" id="termsMobileContent" aria-label="Terms and conditions mobile summary">
+                    <div class="terms-mobile-section">
+                        <h5>1. Booking &amp; Payment Policy</h5>
+                        <ul class="subtitle">
+                            <li><strong>Registration Advance:</strong> Updated to a 30% advance of total trip cost, explicitly stated as non-refundable.</li>
+                            <li><strong>Balance Payment:</strong> Cleared fully at least 15 days before arrival in Leh.</li>
+                            <li><strong>Tax Declaration:</strong> No GST is assessed for MSMEs registered with exempt turnover.</li>
+                        </ul>
+                    </div>
+                    <div class="terms-mobile-section">
+                        <h5>2. Refund and Cancellation Policy</h5>
+                        <ul class="subtitle">
+                            <li><strong>Cancellation Timeline:</strong> Refunds and deductions apply in tiers based on the cancellation timeline.</li>
+                        </ul>
+                    </div>
+                    <div class="terms-mobile-section">
+                        <h5>3. Route Changes, High-Altitude Risks &amp; Force Majeure</h5>
+                        <ul class="subtitle">
+                            <li><strong>Terrain Flexibility:</strong> Route alterations may be made for safety due to military restrictions, weather, cloudburst, and landslides in sensitive border zones such as Chumur and Demchok.</li>
+                            <li><strong>AMS Risk:</strong> Human limits and medical evacuations are the clients' financial responsibility.</li>
+                        </ul>
+                    </div>
+                    <div class="terms-mobile-section">
+                        <h5>4. Media, Cinematography &amp; Storytelling Rights</h5>
+                        <ul class="subtitle">
+                            <li><strong>Consent:</strong> Riders consent to being photographed or filmed on the road and at campsites.</li>
+                            <li><strong>Promotional Use:</strong> Resulting footage is Ibex Moto IP. Inform the ride captain before Day 1 if you prefer not to be on camera.</li>
+                        </ul>
+                    </div>
+                    <div class="terms-mobile-section">
+                        <h5>5. Rider Responsibility &amp; Liability</h5>
+                        <ul class="subtitle">
+                            <li><strong>License:</strong> A valid Indian Driving License for geared motorcycles is mandatory.</li>
+                            <li><strong>Vehicle Damage:</strong> Actual spare part cost is borne by the rider, or couple, for physical damage caused by falls, accidents, or reckless riding.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="form-wg save-in terms-agree-wrap">
+                    <label class="check-box">
+                        <input type="checkbox" id="agreeTermsBooking" name="agree_terms_booking" class="tf-checkbox" disabled>
+                        <span class="checkmark subtitle">I agree to the Terms and Conditions.</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Share Modal -->
+<!-- Share Modal -->
+<div class="modal fade" id="shareModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content share-modal">
+
+            <div class="modal-header border-0">
+                <h4 class="modal-title">Share this Adventure</h4>
+
+                <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                    title="Close">
+                    <span class="visually-hidden">Close</span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <div class="share-icons">
+                    <button type="button" class="share-circle whatsapp-bg floating-social-icon" id="shareWhatsapp" aria-label="Share on WhatsApp">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+                            <path d="M16 3C8.82 3 3 8.82 3 16c0 2.5.73 4.93 2.1 7L3 29l6.22-2.04A12.9 12.9 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.03 0-4.01-.55-5.73-1.6l-.41-.24-3.69 1.21 1.2-3.59-.27-.43A10.5 10.5 0 1 1 16 26.6zm5.76-7.88c-.31-.15-1.82-.9-2.11-1-.28-.1-.48-.15-.68.16s-.78 1-.96 1.21c-.17.2-.35.23-.66.08-.31-.15-1.29-.47-2.46-1.5-.91-.81-1.53-1.8-1.71-2.11-.18-.31-.02-.48.13-.63.13-.13.31-.35.46-.53.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.25-.6-.5-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.31-1.06 1.03-1.06 2.5s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.13 4.54.72.31 1.29.49 1.73.63.73.23 1.39.2 1.92.12.58-.09 1.82-.74 2.08-1.46.26-.72.26-1.33.18-1.46-.08-.13-.28-.21-.59-.36z"/>
+                        </svg>
+                    </button>
+
+                    <button type="button" class="share-circle facebook-bg floating-social-icon" id="shareFacebook" aria-label="Share on Facebook">f</button>
+
+                    <button type="button" class="share-circle email-bg floating-social-icon" id="shareEmail" aria-label="Share via email">✉️</button>
+
+                </div>
+
+                <div class="copy-box">
+
+                    <input
+                        type="text"
+                        id="shareLink"
+                        class="form-control"
+                        readonly>
+
+                    <button
+                        type="button"
+                        class="btn-copy"
+                        onclick="copyShareLink()">
+
+                        Copy
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+<body>
+    <!-- Loading -->
+    <div class="preload preload-container">
+        <div class="preload-logo">
+            <div class="spinner"></div>
+            <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo-146.webp" srcset="images/logo/logo-146.webp 146w, images/logo/logo-292.webp 292w" sizes="146px" width="146" height="122" alt="Logo">
+        </div>
+    </div>
+    <!-- Header -->
+    <header id="header" class="header style-1 position-fixed color-1">
+            <div class="container">
+                <div class="header-wrap relative w-full">
+                    <div class="header-ct-left flex-left z-5">
+                        <div class="logo flex-center" id="logo">
+                            <div class="logo-wrapper">
+    <a href="/">
+        <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo-146.webp" srcset="images/logo/logo-146.webp 146w, images/logo/logo-292.webp 292w" sizes="146px" width="146" height="122" alt="Logo">
+    </a>
+
+    <div class="logo-text-wrapper">
+        <span class="logo-ibex-text"> IBEXMOTO</span>
+        <span class="logo-text">GLOBAL EXPLORATIONS</span>
+    </div>
+</div>
+                        </div>
+                    </div>
+                    <div class="header-ct-center flex-center z-5">
+                        <div class="inner-center">
+                            <div class="nav-wrap">
+                                <nav class="list-nav">
+                                    <ul class="menu-nav" id="menu-nav">
+                                         <li class="menu-item flex-center gap-1 h-full">
+                                        <a href="/" class="nav-link">Home </a>
+                                        </li>
+                                        <li class="menu-item flex-center gap-1 h-full">
+                                            <a href="/tours" class="nav-link active">
+                                            Our Tours
+                                            </a>
+                                        </li>
+                                        <li class="menu-item flex-center gap-1 h-full">
+                                            <a href="/about" class="nav-link"
+                                                >About Us </a>
+                                        </li>
+                                         <li class="menu-item flex-center gap-1 h-full">
+                                        <a href="/journal" class="nav-link">Blog</a>
+                                         </li>
+                                        <li class="menu-item flex-center gap-1 h-full">
+                                            <a href="/contact" class="nav-link">Contact Us</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-ct-right flex-end gap-4 z-5">
+                        <div class="toggle-mobile">
+                            <span class="icon icon-list"></span>
+                        </div>
+                    </div>
+                    <div class="whatsapp-float">
+                                <a href="https://wa.me/917904005588?text=Hello%20IBEXMOTO" target="_blank" aria-label="Chat with us on WhatsApp">
+                                   <span class="whatsapp-icon">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+            <path d="M16 3C8.82 3 3 8.82 3 16c0 2.5.73 4.93 2.1 7L3 29l6.22-2.04A12.9 12.9 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.6c-2.03 0-4.01-.55-5.73-1.6l-.41-.24-3.69 1.21 1.2-3.59-.27-.43A10.5 10.5 0 1 1 16 26.6zm5.76-7.88c-.31-.15-1.82-.9-2.11-1-.28-.1-.48-.15-.68.16s-.78 1-.96 1.21c-.17.2-.35.23-.66.08-.31-.15-1.29-.47-2.46-1.5-.91-.81-1.53-1.8-1.71-2.11-.18-.31-.02-.48.13-.63.13-.13.31-.35.46-.53.15-.18.2-.31.31-.51.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.25-.6-.5-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.31-1.06 1.03-1.06 2.5s1.08 2.89 1.23 3.09c.15.2 2.12 3.24 5.13 4.54.72.31 1.29.49 1.73.63.73.23 1.39.2 1.92.12.58-.09 1.82-.74 2.08-1.46.26-.72.26-1.33.18-1.46-.08-.13-.28-.21-.59-.36z"/>
+        </svg>
+</span>
+                                </a>
+                            </div>
+                       
+                </div>
+                <div class="overlay"></div>
+                <div class="close-btn flex-center">
+                    <span class="icon-X"></span>
+                </div>
+                <div class="mobile-menu">
+                    <div class="menu-box">
+                        <div class="logo">
+                            <a href="/">
+                            <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo-146.webp" srcset="images/logo/logo-146.webp 146w, images/logo/logo-292.webp 292w" sizes="146px" width="146" height="122" alt="Logo">
+                            </a>
+                        </div>
+                        <div class="inner-menu">
+                            <div class="nav-item">
+                                <a href="/" class="mobile-dropdown">
+                                    <span class="nav-text"> Home </span>
+                                </a>
+                            </div>
+                            <div class="nav-item">
+                                <a href="/tours" class="mobile-dropdown">
+                                    <span class="nav-text"> Our Tours </span>
+                                </a>
+                            </div>
+                            <div class="nav-item">
+                                <a href="/about" class="mobile-dropdown">
+                                    <span class="nav-text"> About us </span>
+                                </a>
+                            </div>
+                            <div class="nav-item">
+                                <a href="/journal" class="mobile-dropdown">
+                                    <span class="nav-text"> Blog </span>
+                                </a>
+                            </div>
+                            <div class="nav-item">
+                                <a href="/contact" class="mobile-dropdown">
+                                    <span class="nav-text"> Contact Us </span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="inner-info">
+                            <h4 class="title-info">Need help ?</h4>
+                            <div class="list-info d-flex flex-col">
+                                <div class="phone d-flex">
+                                    <div class="icon flex-center">
+                                        <img loading="lazy" decoding="async" src="images/icons/phone-call.svg" alt="icon" >
+                                    </div>
+                                    <div class="content">
+                                        <p class="label">Call</p>
+                                        <a href="tel:">(+91) 79 04 00 55 88</a>
+                                    </div>
+                                </div>
+                                <div class="email d-flex">
+                                    <div class="icon flex-center">
+                                        <img loading="lazy" decoding="async" src="images/icons/mail.svg" alt="Email" >
+                                    </div>
+                                    <div class="content">
+                                        <p class="label">Email:</p>
+                                        <a href="mailto:expedition@ibexmoto.com">expedition@ibexmoto.com</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+    
+    <div class="mt-4 mb-14">
+        <div class="container" style="padding-top: 10px;">
+            
+        </div>
+    </div>    <!-- Hero -->
+    <div class="py-16 tf-single ">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="box-info mb-16 wow animate__animated animate__fadeInUp" data-wow-duration="1s"
+                        data-wow-delay="0.2s">
+                        <h1 class="font-semibold tour-title-value">No Value</h1>
+                        <div class="meta mt-6">
+                            <div class="inner-left">
+                                <div class="rate">
+                                    
+                                </div>
+                                
+                            </div>
+                            <div class="inner-right">
+                                
+                                <a href="#tour-map" class="action-btn">
+                                    <img loading="lazy" decoding="async" src="images/icons/icon-viewmap.svg" alt="icon">
+                                    View Map
+                                </a>
+                                
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#shareModal" class="action-btn">
+                                    <img loading="lazy" decoding="async" src="images/icons/icon-share.svg" alt="icon"> Share
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tf-sw-mobile swiper wow animate__animated animate__fadeInUp" data-wow-duration="1s"
+                        data-wow-delay="0.4s" data-screen="575" data-preview="1" data-space="15">
+                        <div class="swiper-wrapper tf-destination grid-1 box-single">
+                            <div class="swiper-slide">
+                                <div class="item hover-img">
+                                    <div class="destination-post">
+                                        <a href="#" class="img-style">
+                                            <img loading="lazy" decoding="async" src="images/locations/tour-53.webp" alt="img-tour">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="item hover-img">
+                                    <div class="destination-post">
+                                        <a href="#" class="img-style">
+                                            <img loading="lazy" decoding="async" src="images/locations/tour-50.webp" alt="img-tour">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="item hover-img">
+                                    <div class="destination-post">
+                                        <a href="#" class="img-style">
+                                            <img loading="lazy" decoding="async" src="images/locations/tour-51.webp" alt="img-tour">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="item hover-img">
+                                    <div class="destination-post">
+                                        <a href="#" class="img-style">
+                                            <img loading="lazy" decoding="async" src="images/locations/tour-60.webp" alt="img-tour">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-slide">
+                                <div class="item hover-img">
+                                    <div class="destination-post">
+                                        <a href="#" class="img-style">
+                                            <img loading="lazy" decoding="async" src="images/locations/tour-63.webp" alt="img-tour">
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="slider-control">
+                            <div class="sw-pagination sw-pagination-topchose text-center"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End-Hero -->
+    <!-- Property -->
+    <div class="flat-property">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-8">
+                    
+                    <div class="box-property-detail property-description wow animate__animated animate__fadeInUp" style="opacity: 1; visibility: visible;"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="property-topic mb-6 h3">Tour Overview</div>
+                        <p class="subtitle mb-6">
+                            Embark on an extraordinary 10-day motorcycle expedition through the 
+                            most remote and breathtaking regions of Ladakh. This carefully crafted 
+                            adventure takes you beyond the popular tourist routes and into 
+                            high-altitude borderlands, hidden valleys, pristine lakes, and some of 
+                            the world's highest motorable roads.
+                        </p>
+                        <p class="subtitle mb-6">
+                            Whether you're seeking adventure, a reset from the daily grind, or 
+                            memories that will last a lifetime, this expedition delivers an 
+                            unforgettable experience for riders who believe life is best lived beyond the 
+                            ordinary.
+                        </p>
+                        <p class="subtitle">
+                            With professional support, carefully planned logistics, 
+                            and unforgettable routes, this is more than a motorcycle tour—it's 
+                            a journey into the heart of Ladakh's wild frontier.
+                        </p>
+                    </div>
+                    <div id="tourInfoOverviewAnchor"></div>
+                    <div class="box-property-detail property-schedule wow animate__animated animate__fadeInUp"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="property-topic mb-6 h3">Tour Plan</div>
+                        <div class="wg-tour-plan">
+                            <ul class="tour-plan-list" id="tour-plan">
+                                <li class="tour-plan-item">
+                                    <a href="#day-1" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-1" aria-expanded="false" aria-controls="day-1">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 1: Arrival in Leh</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-1" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                                                                     Arrive in Leh and check in to your hotel. Spend the afternoon relaxing and acclimatizing to the high altitude. Enjoy an overnight stay in Leh.
+                                            <!-- <strong>Meals:</strong> Dinner<br>
+                                            <strong>Stay:</strong> Hotel, Leh<br>
+                                            <strong>Fuel:</strong> Leh -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-2" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-2" aria-expanded="false" aria-controls="day-2">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 2: Explore Leh & Acclimatization Ride (60 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-2" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                          Explore Leh and nearby attractions including Shanti Stupa, Leh Palace, Leh Market, Gurudwara Pathar Sahib, Magnetic Hill, and Sangam, while continuing acclimatization. Attend the rider briefing and complete final preparations for the expedition.
+<br>                                            <!-- <strong>Meals:</strong> Breakfast, Lunch & Dinner<br>
+                                            <strong>Stay:</strong> Hotel, Leh<br>
+                                            <strong>Fuel:</strong> Leh -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-3" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-3" aria-expanded="false" aria-controls="day-3">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 3: Leh - Tso Moriri (230 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-3" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Ride through Tanglang La, Tso Kar, Kyagar La, Pologongka La and Kyagar Tso before reaching Tso Moriri in Karzok.<br>
+                                            <!-- <strong>Meals:</strong> Breakfast at Leh, Lunch at Pang, Dinner at Karzok<br>
+                                            <strong>Stay:</strong> Homestay, Tso Moriri (Karzok)<br>
+                                            <strong>Fuel:</strong> Leh -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-4" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-4" aria-expanded="false" aria-controls="day-4">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 4: Tso Moriri - Hanle (170 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-4" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Ride through Charchagan La, Chumur, Salsal La, Ryul Tso and Chilling Tso before arriving at Hanle. Evening stargazing under one of the clearest skies in the world.<br>
+                                            <!-- <strong>Meals:</strong> Breakfast at Karzok, Lunch on the way, Dinner at Hanle<br>
+                                            <strong>Stay:</strong> Homestay, Hanle<br>
+                                            <strong>Fuel:</strong> Nyoma Pump / Extra Fuel -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-5" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-5" aria-expanded="false" aria-controls="day-5">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 5: Hanle - Koyul via Umling La (180 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-5" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Cross Gongma La, Ukdungle, Nerbole La and the legendary Umling La before riding through Demchok, Kardong and Koyul. A mix of road and challenging off-road terrain.<br>
+                                            <!-- <strong>Meals:</strong> Breakfast at Hanle, Lunch at Demchok, Dinner at Koyul<br>
+                                            <strong>Stay:</strong> Homestay, Koyul<br>
+                                            <strong>Fuel:</strong> Nyoma Pump / Extra Fuel -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-6" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-6" aria-expanded="false" aria-controls="day-6">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 6: Koyul - Pangong Tso (190 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-6" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                           Bypass the tourist routes and push your machine through the classified, high-altitude dirt tracks of Yaya Tso, Mirpal Tso, Kaksang La, and Thato La.<br>
+                                            <!-- <strong>Meals:</strong> Breakfast at Koyul, Lunch at Tsaga, Dinner at Pangong<br>
+                                            <strong>Stay:</strong> Homestay, Pangong Lake (Merak)<br>
+                                            <strong>Fuel:</strong> Nyoma Pump -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-7" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-7" aria-expanded="false" aria-controls="day-7">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 7: Pangong Tso - Nubra Valley (200 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-7" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Follow the scenic Shyok route towards Nubra Valley and arrive at Hunder after a spectacular day through rugged Himalayan terrain.<br>
+                                            <!-- <strong>Meals:</strong> Breakfast at Pangong, Lunch at Agham, Dinner at Hunder<br>
+                                            <strong>Stay:</strong> Homestay, Nubra Valley (Hunder)<br>
+                                            <strong>Fuel:</strong> Tangtse Pump, Diskit Pump -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-8" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-8" aria-expanded="false" aria-controls="day-8">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 8: Nubra Valley - Thang (POK) - Nubra Valley (190 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-8" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Visit Thang, one of India's westernmost villages overlooking the Line of Control, before returning to Nubra Valley.<br>
+                                            <!-- <strong>Meals:</strong> Breakfast at Hunder, Lunch at Thang, Dinner at Hunder<br>
+                                            <strong>Stay:</strong> Homestay, Nubra Valley (Hunder)<br>
+                                            <strong>Fuel:</strong> Diskit Pump -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-9" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-9" aria-expanded="false" aria-controls="day-9">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 9: Nubra Valley - Leh via Khardung La (130 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-9" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            Cross the iconic Khardung La, one of the world's highest motorable passes, on your journey back to Leh. En route, visit the historic Diskit Monastery and experience the breathtaking Hunder Sand Dunes in Nubra Valley. Arrive in Leh and celebrate the successful completion of an unforgettable Himalayan expedition<br>
+                                            <!-- <strong>Meals:</strong> Breakfast at Hunder, Lunch on the way, Dinner at Leh<br>
+                                            <strong>Stay:</strong> Hotel, Leh<br>
+                                            <strong>Fuel:</strong> Diskit Pump -->
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="tour-plan-item">
+                                    <a href="#day-10" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-10" aria-expanded="false" aria-controls="day-10">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 10: Departure from Leh</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="day-10" data-bs-parent="#tour-plan">
+                                        <p class="plan-answer subtitle">
+                                            After breakfast, transfer to Leh Airport and bid farewell to the Himalayas with memories of an epic adventure.<br>
+                                            <!-- <strong>Meals:</strong> Breakfast<br>
+                                            <strong>Stay:</strong> Checkout<br>
+                                            <strong>Departure:</strong> Leh Airport -->
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="property-topic mb-6 h3">What is included: The Arsenal</div>
+                        <div class="wrap-feature tf-grid-layout gap-30 tf-col-3 md-col-2 sm-col-1">
+                            <div class="box-feature">
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>The Machine:</strong> A fully serviced RE Himalayan 411cc.</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Mission Fuel:</strong> All petrol required for the expedition circuit.</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Tactical Gear:</strong> Riding jackets and helmets.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="box-feature">
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Classified Permits:</strong> All restricted inner line permits secured.</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Base camps:</strong> hotels &amp; homestays (triple sharing, double sharing).</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Daily Rations:</strong> Hot breakfast and dinner throughout the expedition.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="box-feature">
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Operational Backup:</strong> backup vehicle for heavy luggage and mobile support.</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Tactical Support:</strong> Expert tour marshal, first aid, and emergency oxygen.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="property-topic mb-6 h3">What is Excluded: Rider Responsibility</div>
+                        <div class="wrap-feature tf-grid-layout gap-30 tf-col-3 md-col-2 sm-col-1">
+                            <div class="box-feature">
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <i class="icon icon-X"></i>
+                                        <span class="subtitle"><strong>Transit to Basecamp:</strong> Flights, trains, or any transportation to reach Leh.</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="icon icon-X"></i>
+                                        <span class="subtitle"><strong>Medical Insurance:</strong> Personal health, travel, and medical evacuation insurance.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="box-feature">
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <i class="icon icon-X"></i>
+                                        <span class="subtitle"><strong>Machine Damage:</strong> Spare part costs for any physical damage to the motorcycle.</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="icon icon-X"></i>
+                                        <span class="subtitle"><strong>Personal Expenses:</strong> Entry fees for local monuments or monasteries.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="box-feature">
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <i class="icon icon-X"></i>
+                                        <span class="subtitle"><strong>Off-Manifest Costs:</strong> Any personal expenses not explicitly listed above.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-property-detail property-calendar wow animate__animated animate__fadeInUp"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="property-topic mb-6 h3">Calendar</div>
+                        <div class="wg-calendar calendar-compact">
+                            <div class="box-head-calendar">
+                                <button type="button" class="nav-btn" id="prevMonthBtn" onclick="prevLimitedMonth()" aria-label="Previous month">
+                                    <i class="icon icon-CaretLeft"></i>
+                                </button>
+                                <div id="monthYearCustom" class="h4">No Value</div>
+                                <button type="button" class="nav-btn" id="nextMonthBtn" onclick="nextLimitedMonth()" aria-label="Next month">
+                                    <i class="icon icon-CaretRight"></i>
+                                </button>
+                            </div>
+                            <div class="weekdays">
+                                <div class="weekday">S</div>
+                                <div class="weekday">M</div>
+                                <div class="weekday">T</div>
+                                <div class="weekday">W</div>
+                                <div class="weekday">T</div>
+                                <div class="weekday">F</div>
+                                <div class="weekday">S</div>
+                            </div>
+                            <div class="days-grid" id="daysGridCustom"></div>
+                        </div>
+                    </div>
+                    <div class="box-property-detail property-map wow animate__animated animate__fadeInUp" id="tour-map"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="property-topic mb-6 h3">Tour Map</div>
+                        <div class="location-top mb-6">
+                            <div class="location-title h5">
+                                Explore Majestic Rivers and Waterways
+                            </div>
+                            <div class="location-meta">
+                                <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                <span class="location-value subtitle"> </span>
+                            </div>
+                        </div>
+                        <div class="flat-map">
+                            <div class="map " >
+                                <iframe loading="lazy"
+                                    src="https://www.google.com/maps/d/u/1/embed?mid=1OtThdtReFudk_uyiGU7S8hae9njCYWw&ehbc=2E312F"
+                                    title="Ladakh tour map"
+                                    aria-label="Ladakh tour map">
+                                </iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-4">
+                    <div class="sticky-sidebar sidebar-tour wow animate__animated animate__fadeInDown"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="tf-booking-sidebar">
+                            <div id="tourInfoSidebarAnchor"></div>
+                            <div class="tf-form-book info-form" id="tourInfoCard">
+                                <div class="form-topic h3">Tour Information</div>
+                                <ul class="info-list">
+                                    <li class="info-item">
+                                        <span class="subtitle label">Max Guest:</span>
+                                        <div class="value h5 max-guest-value">N/A</div>
+                                    </li>
+                                    <li class="info-item">
+                                        <span class="subtitle label">Age:</span>
+                                        <div class="value h5 min-age-value">N/A</div>
+                                    </li>
+                                    <li class="info-item">
+                                        <span class="subtitle label">Location:</span>
+                                        <div class="value h5 location-value">N/A</div>
+                                    </li>
+                                     <li class="info-item">
+                                        <span class="subtitle label">Duration:</span>
+                                        <div class="value h5">10 Days / 9 Nights</div>
+                                    </li>
+                                    <li class="info-item">
+                                        <span class="subtitle label">Contact:</span>
+                                        <div class="value h5 contact-value">N/A</div>
+                                    </li>
+                                    <li class="info-item">
+                                        <span class="subtitle label">Language:</span>
+                                        <div class="value h5 languages-value">N/A</div>
+                                    </li>
+                                    <li class="info-item">
+                                        <span class="subtitle label">Terrain:</span>
+                                        <div class="value h5">Road | Off-Road (varies&nbsp;by&nbsp;stage)</div>
+                                    </li>
+                                   
+                                </ul>
+                            </div>
+                            <div class="tf-form-book booking-form" id="bookNowCard">
+                                <form action="" method="get" data-webhook-url="https://script.google.com/macros/s/AKfycbwIIMkIU9rAaEUcIceNwxV-9wOepTqbNryUMvu-AsKCqLwdoalu0EUigrphB0vXneJk/exec" data-success-redirect="">
+                                    <div class="form-topic h3">Book Your Tour</div>
+                                    <div class="booking-form">
+                                        
+                                        
+                                        <div class="form-group rider-type-group">
+                                            <div class="label h5 current">Is it a couple or individual?</div>
+                                            <div class="d-flex gap-4 mt-3">
+                                                <label class="check-box">
+                                                    <input type="radio" name="rider_type" value="single" checked>
+                                                    <span class="checkmark subtitle">Single</span>
+                                                </label>
+                                                <label class="check-box">
+                                                    <input type="radio" name="rider_type" value="couple">
+                                                    <span class="checkmark subtitle">Couple</span>
+                                                </label>
+                                            </div>
+                                            <p class="subtitle mt-3 mb-0">
+                                                Couple means one motorbike for 2 people. Single means one motorbike for 1 person.
+                                            </p>
+                                        </div>
+
+                                        <div class="form-group rider-fields" id="singleRiderFields">
+                                            <div class="label h5 current">Single Rider Details</div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="single_name">Name</label>
+                                                    <input type="text" class="form-control" id="single_name" name="single_name" placeholder="Your name">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="single_age">Age</label>
+                                                    <input type="number" class="form-control" id="single_age" name="single_age" min="18" placeholder="18+">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="single_location">Location</label>
+                                                    <input type="text" class="form-control" id="single_location" name="single_location" placeholder="Your location">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="single_email">Email ID</label>
+                                                    <input type="email" class="form-control" id="single_email" name="single_email" placeholder="you@example.com">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="single_phone">Phone Number</label>
+                                                    <input type="tel" class="form-control" id="single_phone" name="single_phone" placeholder="Your phone number">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group rider-fields" id="coupleRiderFields" style="display: none;">
+                                            <div class="label h5 current">Couple Rider Details</div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="person1_name">Name</label>
+                                                    <input type="text" class="form-control" id="person1_name" name="person1_name" placeholder="Person 1">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="person1_age">Age</label>
+                                                    <input type="number" class="form-control" id="person1_age" name="person1_age" min="18" placeholder="18+">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="person2_name">Name</label>
+                                                    <input type="text" class="form-control" id="person2_name" name="person2_name" placeholder="Person 2">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="person2_age">Age</label>
+                                                    <input type="number" class="form-control" id="person2_age" name="person2_age" min="18" placeholder="18+">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="person1_location">Location</label>
+                                                    <input type="text" class="form-control" id="person1_location" name="person1_location" placeholder="Person 1">
+                                                </div>
+                                                <div>
+                                                    <label class="sub-ip" for="person1_email">Email ID</label>
+                                                    <input type="email" class="form-control" id="person1_email" name="person1_email" placeholder="person1@example.com">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg group-ip mt-3">
+                                                <div>
+                                                    <label class="sub-ip" for="person1_phone">Phone Number</label>
+                                                    <input type="tel" class="form-control" id="person1_phone" name="person1_phone" placeholder="Person 1">
+                                                </div>
+                                            </div>
+                                            <div class="form-wg save-in mt-3">
+                                                <label class="check-box">
+                                                    <input type="checkbox" id="same_as_person1" name="same_as_person1" class="tf-checkbox" checked>
+                                                    <span class="checkmark subtitle">Same as Person 1</span>
+                                                </label>
+                                            </div>
+                                            <div id="person2ContactFields" style="display: none;">
+                                                <div class="form-wg group-ip mt-3">
+                                                    <div>
+                                                        <label class="sub-ip" for="person2_location">Location</label>
+                                                        <input type="text" class="form-control" id="person2_location" name="person2_location" placeholder="Person 2">
+                                                    </div>
+                                                    <div>
+                                                        <label class="sub-ip" for="person2_email">Email ID</label>
+                                                        <input type="email" class="form-control" id="person2_email" name="person2_email" placeholder="person2@example.com">
+                                                    </div>
+                                                </div>
+                                                <div class="form-wg group-ip mt-3">
+                                                    <div>
+                                                        <label class="sub-ip" for="person2_phone">Phone Number</label>
+                                                        <input type="tel" class="form-control" id="person2_phone" name="person2_phone" placeholder="Person 2">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Total -->
+                                    <div class="tf-booking-totals form-group">
+                                        <div class="tf-total-label h5">Total:</div>
+                                        <div class="tf-total-value h5">₹50000.00</div>
+                                        <input type="hidden" name="total_amount" value="260.00">
+                                    </div>
+                                    <div class="read-terms-wrap">
+                                        <a id="readTermsBtn" class="read-terms-btn" href="#">
+                                            Read the Terms &amp; Conditions
+                                        </a>
+                                    </div>
+                                    <!-- Submit Button -->
+                                    <button id="bookingNowBtn" class="form-group tf-btn primary hover-1 w-full" type="submit" disabled>
+                                        <span class="d-inline-flex align-items-center gap-2">Booking Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></span>
+                                    </button>
+                                </form>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--End Property -->
+    <!-- Tour -->
+    <div class="flat-recommended flat-section">
+        <div class="container">
+            <div class="box-listing-top">
+                <div class="box-title wow animate__animated animate__fadeInUp" data-wow-duration="1s"
+                    data-wow-delay="0.2s">
+                    <h1 class="title">You may also like</h1>
+                </div>
+                <div class="slider-control style-01">
+                    <a href="#" class="flex-prev nav-prev-tour nav-style-2">
+                        <img loading="lazy" decoding="async" src="images/icons/arrow-left-1.svg" alt="prev">
+                    </a>
+                    <a href="#" class="flex-next nav-next-tour nav-style-2">
+                        <img loading="lazy" decoding="async" src="images/icons/arrow-right-2.svg" alt="next">
+                    </a>
+                </div>
+            </div>
+            <div class="flat-tab-recommend">
+                <!-- Swiper -->
+                <div class="swiper tf-swiper-tour wow animate__animated animate__fadeIn" data-wow-duration="1s"
+                    data-wow-delay="0.2s" data-preview="4" data-tablet="2" data-mobile="1" data-mobile-sm="1"
+                    data-space-lg="40" data-space-md="40" data-space="40">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-01-768.webp" srcset="images/locations/tour-01-768.webp 768w, images/locations/tour-01-1366.webp 1366w, images/locations/tour-01.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 680px" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">South-India Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jan 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-02-768.webp" srcset="images/locations/tour-02-768.webp 768w, images/locations/tour-02-1366.webp 1366w, images/locations/tour-02.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 680px" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Spiti Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jun 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Himachal Pradesh, India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-03-768.webp" srcset="images/locations/tour-03-768.webp 768w, images/locations/tour-03-1366.webp 1366w, images/locations/tour-03.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 1350px" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Java Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Aug 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Indonesia</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-04-768.webp" srcset="images/locations/tour-04-768.webp 768w, images/locations/tour-04-1366.webp 1366w, images/locations/tour-04.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 1360px" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Vietnam Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Oct 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Vietnam</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-00-768.webp" srcset="images/locations/tour-00-768.webp 768w, images/locations/tour-00-1366.webp 1366w, images/locations/tour-00.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 1360px" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Combodia Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Jan 2028</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Combodia</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="slider-control">
+                        <div class="sw-pagination-2 sw-pagination-tour text-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End-Tour --><!--  Search -->
+
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/swiper.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    
+    <script src="js/wow.min.js"></script>
+    <script src="js/fancybox.umd.js"></script>
+    <script>
+        Fancybox.bind("[data-fancybox]", {});
+    </script>
+    <script src="js/main.js?v=20260718-3"></script>
+    <script src="js/shared-footer.js?v=20260718"></script>
+</body>
+
+
+<!-- Mirrored from tfglobetrek.vercel.app//tours/himalayan-expedition by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 03 Jul 2026 19:22:57 GMT -->
+</html>

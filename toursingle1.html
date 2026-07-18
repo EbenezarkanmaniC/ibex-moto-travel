@@ -231,11 +231,14 @@
         }
 
         .terms-pdf-scroll {
-            height: auto;
-            overflow: visible;
+            max-height: min(62vh, 560px);
+            overflow: auto;
             border: 1px solid var(--stoke-color);
             border-radius: 12px;
             background: #fff;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            touch-action: pan-y;
         }
 
         .terms-modal .modal-dialog {
@@ -255,6 +258,7 @@
 
         .terms-modal .modal-body {
             padding: 18px 20px 20px;
+            overflow: hidden;
         }
 
         .terms-fixed-head {
@@ -315,7 +319,52 @@
         }
 
         .terms-modal .terms-pdf-scroll {
-            max-height: none;
+            max-height: min(62vh, 560px);
+        }
+
+        .terms-mobile-content {
+            display: none;
+        }
+
+        .terms-mobile-content .terms-mobile-section + .terms-mobile-section {
+            margin-top: 16px;
+        }
+
+        .terms-mobile-content h5 {
+            margin: 0 0 8px;
+            font-size: 16px;
+            line-height: 1.35;
+        }
+
+        .terms-mobile-content ul {
+            margin: 0;
+            padding-left: 18px;
+            list-style: disc;
+        }
+
+        .terms-mobile-content li + li {
+            margin-top: 8px;
+        }
+
+        @media (max-width: 767px) {
+            .terms-modal .modal-body {
+                overflow: auto;
+            }
+
+            .terms-modal .terms-pdf-scroll {
+                display: none;
+            }
+
+            .terms-mobile-content {
+                display: block;
+                max-height: 58vh;
+                overflow: auto;
+                padding: 14px;
+                border: 1px solid var(--stoke-color);
+                border-radius: 12px;
+                background: #fff;
+                -webkit-overflow-scrolling: touch;
+            }
         }
 
         .terms-pdf-preview {
@@ -385,6 +434,10 @@
             text-decoration-skip-ink: auto;
             cursor: pointer;
             transition: color 0.2s ease, opacity 0.2s ease;
+        }
+
+        .feature-list .feature-item .subtitle strong {
+            font-weight: 700 !important;
         }
 
         .read-terms-wrap {
@@ -848,8 +901,9 @@ function getTermsPdfCandidates() {
 async function renderTermsPdf() {
     const viewer = document.getElementById("termsPdfViewer");
     const scrollContainer = document.getElementById("termsPdfScroll");
+    const isSmallScreen = window.matchMedia("(max-width: 767px)").matches;
 
-    if (!viewer || !scrollContainer || typeof pdfjsLib === "undefined") {
+    if (isSmallScreen || !viewer || !scrollContainer || typeof pdfjsLib === "undefined") {
         return;
     }
 
@@ -882,11 +936,12 @@ async function renderTermsPdf() {
                 }
 
                 const availableWidth = Math.max(300, scrollContainer.clientWidth - 24);
+                const scaleBoost = 1;
 
                 for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
                     const page = await pdf.getPage(pageNumber);
                     const baseViewport = page.getViewport({ scale: 1 });
-                    const scale = availableWidth / baseViewport.width;
+                    const scale = (availableWidth / baseViewport.width) * scaleBoost;
                     const viewport = page.getViewport({ scale });
 
                     const pageWrap = document.createElement("div");
@@ -919,7 +974,8 @@ async function renderTermsPdf() {
 }
 
 function initTermsAgreementGate() {
-    const termsScroll = document.getElementById("termsModalBody");
+    const isMobileTermsView = window.matchMedia("(max-width: 767px)").matches;
+    const termsScroll = (isMobileTermsView ? document.getElementById("termsMobileContent") : null) || document.getElementById("termsPdfScroll") || document.getElementById("termsModalBody");
     const termsModalEl = document.getElementById("termsModal");
     const agreeCheckbox = document.getElementById("agreeTermsBooking");
     const bookNowBtn = document.getElementById("bookingNowBtn");
@@ -930,10 +986,10 @@ function initTermsAgreementGate() {
     }
 
     agreeCheckbox.checked = false;
-    agreeCheckbox.disabled = true;
+    agreeCheckbox.disabled = !isMobileTermsView;
     bookNowBtn.disabled = true;
-    let isUnlocked = false;
-    let hasCompletedReading = false;
+    let isUnlocked = isMobileTermsView;
+    let hasCompletedReading = isMobileTermsView;
 
     const updateUnlockState = () => {
         if (hasCompletedReading) {
@@ -967,11 +1023,11 @@ function initTermsAgreementGate() {
     };
 
     const resetProgressState = () => {
-        hasCompletedReading = false;
+        hasCompletedReading = isMobileTermsView;
         if (termsCompleteBtn) {
             termsCompleteBtn.classList.remove("is-complete");
         }
-        updateProgressUI(0);
+        updateProgressUI(isMobileTermsView ? 100 : 0);
     };
 
     const unlockAgreement = () => {
@@ -1005,7 +1061,7 @@ function initTermsAgreementGate() {
         renderTermsPdf().then(() => {
             termsScroll.scrollTop = 0;
             requestAnimationFrame(() => {
-                updateProgressUI(0);
+                updateProgressUI(isMobileTermsView ? 100 : 0);
             });
         });
     };
@@ -1014,7 +1070,9 @@ function initTermsAgreementGate() {
         termsScroll.removeEventListener("scroll", termsScroll._termsScrollHandler);
     }
     termsScroll._termsScrollHandler = onTermsScroll;
-    termsScroll.addEventListener("scroll", onTermsScroll);
+    if (!isMobileTermsView) {
+        termsScroll.addEventListener("scroll", onTermsScroll);
+    }
 
     if (termsCompleteBtn) {
         if (termsCompleteBtn._termsClickHandler) {
@@ -1025,7 +1083,9 @@ function initTermsAgreementGate() {
             updateProgressUI(100);
             updateUnlockState();
         };
-        termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
+        if (!isMobileTermsView) {
+            termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
+        }
     }
 
     if (termsModalEl._termsModalShownHandler) {
@@ -1057,6 +1117,7 @@ function initTermsAgreementGate() {
     agreeCheckbox.addEventListener("change", agreeCheckbox._termsCheckboxHandler);
 
     resetProgressState();
+    updateUnlockState();
 }
 
 function openTermsModal() {
@@ -1101,6 +1162,43 @@ function openTermsModal() {
                 <div class="modal-body" id="termsModalBody">
                 <div class="terms-pdf-scroll" id="termsPdfScroll" aria-label="Terms and conditions PDF scroll area">
                     <div class="terms-pdf-viewer" id="termsPdfViewer" aria-label="Terms and Conditions PDF viewer"></div>
+                </div>
+                <div class="terms-mobile-content" id="termsMobileContent" aria-label="Terms and conditions mobile summary">
+                    <div class="terms-mobile-section">
+                        <h5>1. Booking &amp; Payment Policy</h5>
+                        <ul class="subtitle">
+                            <li><strong>Registration Advance:</strong> Updated to a 30% advance of total trip cost, explicitly stated as non-refundable.</li>
+                            <li><strong>Balance Payment:</strong> Cleared fully at least 15 days before arrival in Leh.</li>
+                            <li><strong>Tax Declaration:</strong> No GST is assessed for MSMEs registered with exempt turnover.</li>
+                        </ul>
+                    </div>
+                    <div class="terms-mobile-section">
+                        <h5>2. Refund and Cancellation Policy</h5>
+                        <ul class="subtitle">
+                            <li><strong>Cancellation Timeline:</strong> Refunds and deductions apply in tiers based on the cancellation timeline.</li>
+                        </ul>
+                    </div>
+                    <div class="terms-mobile-section">
+                        <h5>3. Route Changes, High-Altitude Risks &amp; Force Majeure</h5>
+                        <ul class="subtitle">
+                            <li><strong>Terrain Flexibility:</strong> Route alterations may be made for safety due to military restrictions, weather, cloudburst, and landslides in sensitive border zones such as Chumur and Demchok.</li>
+                            <li><strong>AMS Risk:</strong> Human limits and medical evacuations are the clients' financial responsibility.</li>
+                        </ul>
+                    </div>
+                    <div class="terms-mobile-section">
+                        <h5>4. Media, Cinematography &amp; Storytelling Rights</h5>
+                        <ul class="subtitle">
+                            <li><strong>Consent:</strong> Riders consent to being photographed or filmed on the road and at campsites.</li>
+                            <li><strong>Promotional Use:</strong> Resulting footage is Ibex Moto IP. Inform the ride captain before Day 1 if you prefer not to be on camera.</li>
+                        </ul>
+                    </div>
+                    <div class="terms-mobile-section">
+                        <h5>5. Rider Responsibility &amp; Liability</h5>
+                        <ul class="subtitle">
+                            <li><strong>License:</strong> A valid Indian Driving License for geared motorcycles is mandatory.</li>
+                            <li><strong>Vehicle Damage:</strong> Actual spare part cost is borne by the rider, or couple, for physical damage caused by falls, accidents, or reckless riding.</li>
+                        </ul>
+                    </div>
                 </div>
                 <div class="form-wg save-in terms-agree-wrap">
                     <label class="check-box">
@@ -1517,7 +1615,7 @@ function openTermsModal() {
                                     </a>
                                     <div class="plan-content collapse" id="day-6" data-bs-parent="#tour-plan">
                                         <p class="plan-answer subtitle">
-                                            Ride via Photi La, Tsaga La, Chhagayung Tso and the historic Rezang La War Memorial before reaching Pangong Tso at Merak.<br>
+                                           Bypass the tourist routes and push your machine through the classified, high-altitude dirt tracks of Yaya Tso, Mirpal Tso, Kaksang La, and Thato La.<br>
                                             <!-- <strong>Meals:</strong> Breakfast at Koyul, Lunch at Tsaga, Dinner at Pangong<br>
                                             <strong>Stay:</strong> Homestay, Pangong Lake (Merak)<br>
                                             <strong>Fuel:</strong> Nyoma Pump -->
@@ -1593,37 +1691,21 @@ function openTermsModal() {
                     </div>
                     <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic mb-6 h3">What Included</div>
+                        <div class="property-topic mb-6 h3">What is included: The Arsenal</div>
                         <div class="wrap-feature tf-grid-layout gap-30 tf-col-3 md-col-2 sm-col-1">
                             <div class="box-feature">
                                 <ul class="feature-list">
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle">Professional Guides</span>
+                                        <span class="subtitle"><strong>The Machine:</strong> A fully serviced RE Himalayan 411cc.</span>
                                     </li>
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle">Paddling Equipment</span>
+                                        <span class="subtitle"><strong>Mission Fuel:</strong> All petrol required for the expedition circuit.</span>
                                     </li>
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle">Meals and Snacks</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="box-feature">
-                                <ul class="feature-list">
-                                    <li class="feature-item">
-                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle">Guided Wildlife Watching</span>
-                                    </li>
-                                    <li class="feature-item">
-                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle">Eco-friendly Practices</span>
-                                    </li>
-                                    <li class="feature-item">
-                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle">Cultural Experiences</span>
+                                        <span class="subtitle"><strong>Tactical Gear:</strong> Riding jackets and helmets.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -1631,11 +1713,27 @@ function openTermsModal() {
                                 <ul class="feature-list">
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle">Optional Activities</span>
+                                        <span class="subtitle"><strong>Classified Permits:</strong> All restricted inner line permits secured.</span>
                                     </li>
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle">First Aid Support</span>
+                                        <span class="subtitle"><strong>Base camps:</strong> hotels &amp; homestays (triple sharing, double sharing).</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Daily Rations:</strong> Hot breakfast and dinner throughout the expedition.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="box-feature">
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Operational Backup:</strong> backup vehicle for heavy luggage and mobile support.</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
+                                        <span class="subtitle"><strong>Tactical Support:</strong> Expert tour marshal, first aid, and emergency oxygen.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -1643,29 +1741,17 @@ function openTermsModal() {
                     </div>
                     <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic mb-6 h3">Exclude</div>
+                        <div class="property-topic mb-6 h3">What is Excluded: Rider Responsibility</div>
                         <div class="wrap-feature tf-grid-layout gap-30 tf-col-3 md-col-2 sm-col-1">
                             <div class="box-feature">
                                 <ul class="feature-list">
                                     <li class="feature-item">
                                         <i class="icon icon-X"></i>
-                                        <span class="subtitle">Additional Services</span>
+                                        <span class="subtitle"><strong>Transit to Basecamp:</strong> Flights, trains, or any transportation to reach Leh.</span>
                                     </li>
                                     <li class="feature-item">
                                         <i class="icon icon-X"></i>
-                                        <span class="subtitle">Tickets</span>
-                                    </li>
-                                </ul>
-                            </div>
-                            <div class="box-feature">
-                                <ul class="feature-list">
-                                    <li class="feature-item">
-                                        <i class="icon icon-X"></i>
-                                        <span class="subtitle">Drink</span>
-                                    </li>
-                                    <li class="feature-item">
-                                        <i class="icon icon-X"></i>
-                                        <span class="subtitle">Insurance</span>
+                                        <span class="subtitle"><strong>Medical Insurance:</strong> Personal health, travel, and medical evacuation insurance.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -1673,7 +1759,19 @@ function openTermsModal() {
                                 <ul class="feature-list">
                                     <li class="feature-item">
                                         <i class="icon icon-X"></i>
-                                        <span class="subtitle">Tips</span>
+                                        <span class="subtitle"><strong>Machine Damage:</strong> Spare part costs for any physical damage to the motorcycle.</span>
+                                    </li>
+                                    <li class="feature-item">
+                                        <i class="icon icon-X"></i>
+                                        <span class="subtitle"><strong>Personal Expenses:</strong> Entry fees for local monuments or monasteries.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="box-feature">
+                                <ul class="feature-list">
+                                    <li class="feature-item">
+                                        <i class="icon icon-X"></i>
+                                        <span class="subtitle"><strong>Off-Manifest Costs:</strong> Any personal expenses not explicitly listed above.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -1719,7 +1817,7 @@ function openTermsModal() {
                         <div class="flat-map">
                             <div class="map " >
                                 <iframe loading="lazy"
-                                    src="https://www.google.com/maps/d/u/5/embed?mid=1lX95zAZaLdFzDZ0W6zoA2W3NMbLIS4k"
+                                    src="https://www.google.com/maps/d/u/1/embed?mid=1OtThdtReFudk_uyiGU7S8hae9njCYWw&ehbc=2E312F"
                                     title="Ladakh tour map"
                                     aria-label="Ladakh tour map">
                                 </iframe>
