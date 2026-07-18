@@ -820,8 +820,23 @@ function copyShareLink() {
     }, 2000);
 }
 
-const TERMS_PDF_URL = "Terms_Conditions.pdf";
+const TERMS_PDF_FILE = "Terms_Conditions.pdf";
 let termsPdfRenderPromise = null;
+
+function getTermsPdfCandidates() {
+    const pathname = window.location.pathname || "";
+    const isDirectoryPath = pathname.endsWith("/");
+    const pathSegments = pathname.split("/").filter(Boolean);
+    const depthToRoot = Math.max(0, pathSegments.length - (isDirectoryPath ? 0 : 1));
+    const candidates = [TERMS_PDF_FILE];
+
+    for (let depth = 1; depth <= depthToRoot + 1; depth += 1) {
+        candidates.push(`${"../".repeat(depth)}${TERMS_PDF_FILE}`);
+    }
+
+    candidates.push(`/${TERMS_PDF_FILE}`);
+    return [...new Set(candidates)];
+}
 
 async function renderTermsPdf() {
     const viewer = document.getElementById("termsPdfViewer");
@@ -843,7 +858,22 @@ async function renderTermsPdf() {
         termsPdfRenderPromise = (async () => {
             try {
                 viewer.innerHTML = "";
-                const pdf = await pdfjsLib.getDocument(TERMS_PDF_URL).promise;
+                let pdf = null;
+                let lastError = null;
+
+                for (const candidateUrl of getTermsPdfCandidates()) {
+                    try {
+                        pdf = await pdfjsLib.getDocument(candidateUrl).promise;
+                        break;
+                    } catch (error) {
+                        lastError = error;
+                    }
+                }
+
+                if (!pdf) {
+                    throw lastError || new Error("Unable to load Terms PDF");
+                }
+
                 const availableWidth = Math.max(300, scrollContainer.clientWidth - 24);
 
                 for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
