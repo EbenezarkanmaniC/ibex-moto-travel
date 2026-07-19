@@ -69,7 +69,7 @@
     var marker = "/ibex-moto-travel/";
     var pathname = window.location.pathname || "/";
     var assetBase = pathname.indexOf(marker) === 0 ? marker.slice(0, -1) : "";
-    var faviconHref = assetBase + "/images/logo/logo-app.png";
+    var faviconHref = assetBase + "/images/logo/logo-146.png?v=20260719-1";
 
     var ensureLink = function (rel, extraAttrs) {
       var selector = 'link[rel="' + rel + '"]';
@@ -89,7 +89,7 @@
       }
     };
 
-    ensureLink("icon", { type: "image/png", sizes: "32x32" });
+    ensureLink("icon", { type: "image/png", sizes: "146x122" });
     ensureLink("shortcut icon");
     ensureLink("apple-touch-icon");
   };
@@ -362,6 +362,19 @@
       if (window.history && typeof window.history.replaceState === "function") {
         window.history.replaceState(null, "", href);
       }
+    });
+  };
+
+  var normalizeActionHashLinks = function () {
+    var pathWithQuery = window.location.pathname + (window.location.search || "");
+
+    document.querySelectorAll('a.action-btn[href^="#"]').forEach(function (anchor) {
+      if (anchor.hasAttribute("data-bs-toggle")) return;
+
+      var href = anchor.getAttribute("href") || "";
+      if (href.length <= 1 || href === "#") return;
+
+      anchor.setAttribute("href", pathWithQuery + href);
     });
   };
 
@@ -3284,6 +3297,7 @@
   $(function () {
 
     applyLocalRouteFallback();
+    normalizeActionHashLinks();
     enableSamePageHashNavigation();
     optimizeMediaLoading();
     ensureHeroVideoPlayback();
