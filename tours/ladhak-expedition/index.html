@@ -1807,6 +1807,9 @@ function openTermsModal() {
                                     <div class="booking-form">
                                         
                                         
+                                        <p class="subtitle mt-3 mb-0">
+                                                Couple means one motorbike for 2 people. Single means one motorbike for 1 person.
+                                            </p>
                                         <div class="form-group rider-type-group">
                                             <div class="label h5 current">Is it a couple or individual?</div>
                                             <div class="d-flex gap-4 mt-3">
@@ -1819,10 +1822,19 @@ function openTermsModal() {
                                                     <span class="checkmark subtitle">Couple</span>
                                                 </label>
                                             </div>
-                                            <p class="subtitle mt-3 mb-0">
-                                                Couple means one motorbike for 2 people. Single means one motorbike for 1 person.
-                                            </p>
+                                            
                                         </div>
+                                        <div class="label h5 current">Are you bringing your own bike?</div>
+                                            <div class="d-flex gap-4 mt-3">
+                                                <label class="check-box">
+                                                    <input type="radio" name="own_bike" value="yes">
+                                                    <span class="checkmark subtitle">Yes</span>
+                                                </label>
+                                                <label class="check-box">
+                                                    <input type="radio" name="own_bike" value="no" checked>
+                                                    <span class="checkmark subtitle">No</span>
+                                                </label>
+                                            </div>
 
                                         <div class="form-group rider-fields" id="singleRiderFields">
                                             <div class="label h5 current">Single Rider Details</div>
