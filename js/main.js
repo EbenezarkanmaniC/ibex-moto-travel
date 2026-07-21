@@ -1598,6 +1598,7 @@
       const payload = {
         tour_page: getCanonicalPageName(),
         rider_type: formData.get("rider_type") || (bookingInfo?.riderType || "single"),
+        own_bike: formData.get("own_bike") || "no",
         single_name: formData.get("single_name") || "",
         single_age: formData.get("single_age") || "",
         single_location: formData.get("single_location") || "",
@@ -1700,14 +1701,28 @@
       }
 
       function updateTotalByRiderType() {
-        const total = getRiderType() === "couple" ? 78900 : 47900;
-        if (totalValueElement) {
-          totalValueElement.textContent = formatINRCurrency(total);
-        }
-        if (totalHiddenInput) {
-          totalHiddenInput.value = total.toFixed(2);
-        }
-      }
+  const riderType =
+    bookingForm.querySelector('input[name="rider_type"]:checked')?.value || "single";
+
+  const ownBike =
+    bookingForm.querySelector('input[name="own_bike"]:checked')?.value || "no";
+
+  let total = 0;
+
+  if (riderType === "single") {
+    total = ownBike === "yes" ? 34900 : 47900;
+  } else {
+    total = ownBike === "yes" ? 56900 : 78900;
+  }
+
+  if (totalValueElement) {
+    totalValueElement.textContent = formatINRCurrency(total);
+  }
+
+  if (totalHiddenInput) {
+    totalHiddenInput.value = total.toFixed(2);
+  }
+}
 
       function syncContactRequirement() {
         const showPerson2Contact = !sameAsPerson1?.checked;
@@ -1743,13 +1758,19 @@
       }
 
       bookingForm
-        .querySelectorAll('input[name="rider_type"]')
-        .forEach((radio) => {
-          radio.addEventListener("change", function () {
-            toggleRiderTypeSections();
-            refreshReactiveValidationState();
-          });
-        });
+  .querySelectorAll('input[name="rider_type"], input[name="own_bike"]')
+  .forEach((radio) => {
+    radio.addEventListener("change", function () {
+
+      // Only needed for rider type changes
+      if (this.name === "rider_type") {
+        toggleRiderTypeSections();
+        refreshReactiveValidationState();
+      }
+
+      updateTotalByRiderType();
+    });
+  });
 
       sameAsPerson1?.addEventListener("change", function () {
         syncContactRequirement();
@@ -1766,6 +1787,7 @@
 
         return {
           tourTitle: tour_data_detail.title || "",
+          ownBike: formData.get("own_bike") || "no",
           tourPlace: tour_data_detail.place || "",
           tourContact: tour_data_detail.contact || "",
           tourLanguages: (tour_data_detail.languages || []).join(", "),
@@ -2660,7 +2682,7 @@
               '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
             '</div>' +
             '<div class="modal-body">' +
-              '<form id="registerInterestForm" data-webhook-url="https://script.google.com/macros/s/AKfycbwIIMkIU9rAaEUcIceNwxV-9wOepTqbNryUMvu-AsKCqLwdoalu0EUigrphB0vXneJk/exec" novalidate>' +
+              '<form id="registerInterestForm" data-webhook-url="https://script.google.com/macros/s/AKfycbzAzNXDt7svrwak84ylg70gPh5G1LL63yM8G6eA2bj2RKT2OwadCbvgcmbuoXMBkdVc/exec" novalidate>' +
                 '<div class="mb-3">' +
                   '<label class="field-label" for="ri_name">Name</label>' +
                   '<input type="text" class="form-control" id="ri_name" name="name" required>' +

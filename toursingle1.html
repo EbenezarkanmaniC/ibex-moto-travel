@@ -1802,11 +1802,13 @@ function openTermsModal() {
                                 </ul>
                             </div>
                             <div class="tf-form-book booking-form" id="bookNowCard">
-                                <form action="" method="get" data-webhook-url="https://script.google.com/macros/s/AKfycbwIIMkIU9rAaEUcIceNwxV-9wOepTqbNryUMvu-AsKCqLwdoalu0EUigrphB0vXneJk/exec" data-success-redirect="">
+                                <form action="" method="get" data-webhook-url="https://script.google.com/macros/s/AKfycbzAzNXDt7svrwak84ylg70gPh5G1LL63yM8G6eA2bj2RKT2OwadCbvgcmbuoXMBkdVc/exec" data-success-redirect="">
                                     <div class="form-topic h3">Book Your Tour</div>
                                     <div class="booking-form">
                                         
-                                        
+                                        <p class="subtitle mt-3 mb-0">
+                                                Couple means one motorbike for 2 people. Single means one motorbike for 1 person.
+                                            </p>
                                         <div class="form-group rider-type-group">
                                             <div class="label h5 current">Is it a couple or individual?</div>
                                             <div class="d-flex gap-4 mt-3">
@@ -1819,9 +1821,18 @@ function openTermsModal() {
                                                     <span class="checkmark subtitle">Couple</span>
                                                 </label>
                                             </div>
-                                            <p class="subtitle mt-3 mb-0">
-                                                Couple means one motorbike for 2 people. Single means one motorbike for 1 person.
-                                            </p>
+                                            <div class="label h5 current">Are you bringing your own bike?</div>
+                                            <div class="d-flex gap-4 mt-3">
+                                                <label class="check-box">
+                                                    <input type="radio" name="own_bike" value="yes">
+                                                    <span class="checkmark subtitle">Yes</span>
+                                                </label>
+                                                <label class="check-box">
+                                                    <input type="radio" name="own_bike" value="no" checked>
+                                                    <span class="checkmark subtitle">No</span>
+                                                </label>
+                                            </div>
+                                            
                                         </div>
 
                                         <div class="form-group rider-fields" id="singleRiderFields">
