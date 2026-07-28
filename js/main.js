@@ -24,7 +24,7 @@
     "/": "index.html",
     "/about": "aboutus.html",
     "/contact": "contactus.html",
-    "/tours": "liststylefullwidth.html",
+    "/tours": "tours/index.html",
     "/tours/ladhak-expedition": "toursingle1.html",
     "/tours/himalayan-expedition": "toursingle1.html",
     "/journal": "bloggrid.html",
@@ -685,7 +685,7 @@
 
     // Treat tour detail pages as part of "Our Tours" for header highlighting.
     if (/^toursingle\d+\.html$/i.test(currentPath)) {
-      currentPath = 'liststylefullwidth.html';
+      currentPath = 'tours/index.html';
     }
 
     $navLinks.each(function () {

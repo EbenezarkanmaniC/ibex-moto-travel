@@ -35,7 +35,7 @@
     { "source": "/", "destination": "/index.html" },
     { "source": "/about", "destination": "/aboutus.html" },
     { "source": "/contact", "destination": "/contactus.html" },
-    { "source": "/tours", "destination": "/liststylefullwidth.html" },
+    { "source": "/tours", "destination": "/tours/index.html" },
     { "source": "/tours/ladhak-expedition", "destination": "/toursingle1.html" },
     { "source": "/tours/himalayan-expedition", "destination": "/toursingle1.html" },
     { "source": "/journal", "destination": "/bloggrid.html" },
