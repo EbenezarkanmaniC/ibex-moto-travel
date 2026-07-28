@@ -1,8 +1,8 @@
 RewriteEngine On
 
 # Force canonical tour pages before file/dir checks (prevents stale folder index pages from being served)
-RewriteRule ^tours/ladhak-expedition/?$ toursingle1.html [L]
-RewriteRule ^tours/himalayan-expedition/?$ toursingle1.html [L]
+RewriteRule ^tours/ladhak-expedition/?$ tours/ladhak-expedition/index.html [L]
+RewriteRule ^tours/himalayan-expedition/?$ tours/himalayan-expedition/index.html [L]
 
 # Existing routes
 RewriteCond %{REQUEST_FILENAME} -f [OR]
@@ -11,10 +11,10 @@ RewriteRule ^ - [L]
 
 RewriteRule ^$ index.html [L]
 RewriteRule ^about/?$ aboutus.html [L]
-RewriteRule ^contact/?$ contactus.html [L]
+RewriteRule ^contact/?$ contact/index.html [L]
 RewriteRule ^tours/?$ tours/index.html [L]
-RewriteRule ^tours/ladhak-expedition/?$ toursingle1.html [L]
-RewriteRule ^tours/himalayan-expedition/?$ toursingle1.html [L]
+RewriteRule ^tours/ladhak-expedition/?$ tours/ladhak-expedition/index.html [L]
+RewriteRule ^tours/himalayan-expedition/?$ tours/himalayan-expedition/index.html [L]
 RewriteRule ^journal/?$ bloggrid.html [L]
 RewriteRule ^journal/timing-the-mountains/?$ blogdetail1.html [L]
 RewriteRule ^journal/riding-two-up-guide/?$ blogdetail2.html [L]

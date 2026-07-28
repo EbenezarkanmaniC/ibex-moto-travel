@@ -4239,6 +4239,13 @@ h5 {
 .mobile-menu .inner-menu .nav-item .mobile-dropdown:hover {
   color: var(--primary-color);
 }
+.mobile-menu .inner-menu .nav-item.active > .mobile-dropdown {
+  color: var(--primary-color);
+  background: transparent;
+}
+.mobile-menu .inner-menu .nav-item.active > .mobile-dropdown:hover {
+  color: var(--primary-color);
+}
 .mobile-menu .inner-menu .nav-item .mb-sub-menu {
   display: none;
   flex-direction: column;
@@ -5411,12 +5418,21 @@ input[type=checkbox]:checked {
 }
 
 /* On blog detail pages, keep Journey Journal cards compact with visible controls */
+.flat-section.journey-journal-section {
+  padding-bottom: 48px !important;
+}
 .blog-detail-main ~ .flat-section .tf-swiper-latest {
   margin-bottom: 0;
   padding-bottom: 0;
 }
 .blog-detail-main ~ .flat-section .tf-swiper-latest .slider-control {
-  margin-top: 22px;
+  margin-top: 14px;
+}
+
+@media (max-width: 991px) {
+  .flat-section.journey-journal-section {
+    padding-bottom: 24px !important;
+  }
 }
 
 .list-review-item {
@@ -11253,6 +11269,10 @@ input[type=checkbox]:checked {
     display: grid !important;
     grid-template-columns: 1fr !important;
     gap: 16px !important;
+  }
+
+  .flat-blog-detail .box-image .overflow-hidden.round-xl.o-cover + .overflow-hidden.round-xl.o-cover {
+    margin-top: 16px;
   }
   
   .feature-list{

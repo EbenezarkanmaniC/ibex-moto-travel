@@ -1,4 +1,41 @@
 function initSharedFooter() {
+    const normalizePathname = function (pathname) {
+        const path = pathname || "/";
+        return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+    };
+
+    const getActiveRouteKey = function (pathname) {
+        const normalizedPath = normalizePathname(pathname || "/");
+        const pathKey = normalizedPath.replace(/^\/+/, "");
+        const baseName = pathKey.split("/").filter(Boolean).pop() || "";
+
+        if (normalizedPath === "/" || pathKey === "index.html") return "/";
+        if (normalizedPath === "/about" || pathKey === "aboutus.html" || pathKey === "about/index.html" || baseName === "aboutus.html") return "/about";
+        if (normalizedPath === "/contact" || pathKey === "contactus.html" || pathKey === "contact/index.html" || baseName === "contactus.html") return "/contact";
+        if (normalizedPath === "/tours" || pathKey === "liststylefullwidth.html" || pathKey === "toursingle1.html" || pathKey === "tours/index.html" || pathKey === "tours/ladhak-expedition/index.html" || pathKey.indexOf("tours/") === 0 || baseName === "liststylefullwidth.html" || baseName === "toursingle1.html" || baseName === "index.html" && pathKey.indexOf("tours/") === 0) return "/tours";
+        if (normalizedPath === "/journal" || pathKey === "bloggrid.html" || baseName === "bloggrid.html" || baseName.indexOf("blogdetail") === 0 || pathKey.indexOf("journal/") === 0) return "/journal";
+
+        return normalizedPath;
+    };
+
+    const applyDesktopActiveMenu = function () {
+        const currentRoute = getActiveRouteKey(window.location.pathname);
+        const links = document.querySelectorAll('.menu-nav .nav-link, .mobile-menu .mobile-dropdown');
+
+        links.forEach(function (link) {
+            const href = link.getAttribute('href') || '';
+            const linkRoute = getActiveRouteKey(href);
+            const isActive = linkRoute === currentRoute;
+
+            link.classList.toggle('active', isActive);
+
+            const parentMenu = link.closest('.menu-item, .nav-item');
+            if (parentMenu) {
+                parentMenu.classList.toggle('active', isActive);
+            }
+        });
+    };
+
     document.querySelectorAll('.floating-social-icons, .whatsapp-float').forEach(function (node) {
         node.remove();
     });
@@ -28,7 +65,7 @@ function initSharedFooter() {
         let footerHtml = '';
 
         try {
-            const response = await fetch('/footer.html', { credentials: 'same-origin' });
+            const response = await fetch('/footer.html?v=20260728-4', { credentials: 'same-origin' });
             if (response.ok) {
                 footerHtml = await response.text();
             }
@@ -38,7 +75,7 @@ function initSharedFooter() {
 
         if (!footerHtml) {
             try {
-                const fallbackResponse = await fetch('footer.html', { credentials: 'same-origin' });
+                const fallbackResponse = await fetch('footer.html?v=20260728-4', { credentials: 'same-origin' });
                 if (fallbackResponse.ok) {
                     footerHtml = await fallbackResponse.text();
                 }
@@ -68,6 +105,9 @@ function initSharedFooter() {
     };
 
     injectSharedFooter();
+    applyDesktopActiveMenu();
+    window.setTimeout(applyDesktopActiveMenu, 0);
+    window.setTimeout(applyDesktopActiveMenu, 500);
 }
 
 if (document.readyState === 'loading') {

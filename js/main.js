@@ -23,10 +23,10 @@
   var ROUTE_PAGE_MAP = {
     "/": "index.html",
     "/about": "aboutus.html",
-    "/contact": "contactus.html",
+    "/contact": "contact/index.html",
     "/tours": "tours/index.html",
-    "/tours/ladhak-expedition": "toursingle1.html",
-    "/tours/himalayan-expedition": "toursingle1.html",
+    "/tours/ladhak-expedition": "tours/ladhak-expedition/index.html",
+    "/tours/himalayan-expedition": "tours/ladhak-expedition/index.html",
     "/journal": "bloggrid.html",
     "/journal/timing-the-mountains": "blogdetail1.html",
     "/journal/riding-two-up-guide": "blogdetail2.html",
@@ -46,6 +46,12 @@
     var mappedPage = ROUTE_PAGE_MAP[normalizedPath];
 
     if (mappedPage) {
+      if (
+        mappedPage === "tours/ladhak-expedition/index.html"
+      ) {
+        return "toursingle1.html";
+      }
+
       return mappedPage;
     }
 
@@ -53,16 +59,80 @@
     return parts.length ? parts[parts.length - 1] : "index.html";
   };
 
+  var getActiveRouteKey = function (pathname) {
+    var normalizedPath = normalizePathname(pathname || "/");
+    var pathKey = normalizedPath.replace(/^\/+/, "");
+    var mappedPage = ROUTE_PAGE_MAP[normalizedPath];
+
+    var baseName = pathKey.split("/").filter(Boolean).pop() || "";
+
+    if (normalizedPath === "/" || pathKey === "index.html") {
+      return "/";
+    }
+
+    if (
+      normalizedPath === "/about" ||
+      pathKey === "aboutus.html" ||
+      pathKey === "about/index.html" ||
+      baseName === "aboutus.html"
+    ) {
+      return "/about";
+    }
+
+    if (
+      normalizedPath === "/contact" ||
+      pathKey === "contactus.html" ||
+      pathKey === "contact/index.html" ||
+      baseName === "contactus.html"
+    ) {
+      return "/contact";
+    }
+
+    if (
+      normalizedPath === "/tours" ||
+      pathKey === "liststylefullwidth.html" ||
+      pathKey === "toursingle1.html" ||
+      pathKey === "tours/index.html" ||
+      pathKey === "tours/ladhak-expedition/index.html" ||
+      pathKey.indexOf("tours/") === 0 ||
+      baseName === "liststylefullwidth.html" ||
+      baseName === "toursingle1.html" ||
+      baseName === "index.html" && pathKey.indexOf("tours/") === 0 ||
+      mappedPage === "contactus.html" ||
+      mappedPage === "contact/index.html" ||
+      mappedPage === "liststylefullwidth.html" ||
+      mappedPage === "tours/index.html" ||
+      mappedPage === "tours/ladhak-expedition/index.html" ||
+      mappedPage === "toursingle1.html"
+    ) {
+      return "/tours";
+    }
+
+    if (
+      normalizedPath === "/journal" ||
+      pathKey === "bloggrid.html" ||
+      baseName === "bloggrid.html" ||
+      baseName.indexOf("blogdetail") === 0 ||
+      pathKey.indexOf("journal/") === 0 ||
+      mappedPage === "bloggrid.html" ||
+      mappedPage === "bloggrid/index.html"
+    ) {
+      return "/journal";
+    }
+
+    if (normalizedPath === "/" || mappedPage === "index.html") {
+      return "/";
+    }
+
+    return normalizedPath;
+  };
+
   var getLinkPageName = function (href) {
     if (!href || href.indexOf("#") === 0 || href.indexOf("javascript:") === 0) {
       return "";
     }
 
-    if (href.indexOf("/") === 0) {
-      return getCanonicalPageName(href);
-    }
-
-    return href.split("/").pop() || "index.html";
+    return getActiveRouteKey(href);
   };
 
   var setFaviconForCurrentHost = function () {
@@ -676,17 +746,12 @@
   };
 
   var setActiveMenu = function () {
-    var $navLinks = $('.menu-nav .nav-link, .sub-menu a, .mega-menu a');
+    var $navLinks = $('.menu-nav .nav-link, .sub-menu a, .mega-menu a, .mobile-menu .mobile-dropdown');
 
     $navLinks.removeClass('active');
-    $('.menu-item').removeClass('active');
+    $('.menu-item, .nav-item').removeClass('active');
 
-    var currentPath = getCanonicalPageName();
-
-    // Treat tour detail pages as part of "Our Tours" for header highlighting.
-    if (/^toursingle\d+\.html$/i.test(currentPath)) {
-      currentPath = 'tours/index.html';
-    }
+    var currentPath = getActiveRouteKey();
 
     $navLinks.each(function () {
         var $link = $(this);
@@ -695,7 +760,7 @@
         if (href === currentPath) {
             $link.addClass('active');
 
-            var $parentMenu = $link.closest('.menu-item');
+        var $parentMenu = $link.closest('.menu-item, .nav-item');
             if ($parentMenu.length) {
                 $parentMenu.addClass('active');
             }
@@ -703,14 +768,60 @@
     });
   };
 
+  var normalizeNavigationLinks = function () {
+    var linkMap = {
+      "index.html": "/",
+      "/index.html": "/",
+      "aboutus.html": "/about/",
+      "/aboutus.html": "/about/",
+      "tours/index.html": "/tours/",
+      "/tours/index.html": "/tours/",
+      "bloggrid.html": "/journal/",
+      "/bloggrid.html": "/journal/",
+      "contact/index.html": "/contact/",
+      "/contact/index.html": "/contact/"
+    };
+
+    $("a[href]").each(function () {
+      var $link = $(this);
+      var href = $link.attr("href") || "";
+
+      if (!href) return;
+
+      if (linkMap[href]) {
+        $link.attr("href", linkMap[href]);
+        return;
+      }
+
+      if (href.indexOf("aboutus.html#") === 0 || href.indexOf("/aboutus.html#") === 0) {
+        $link.attr("href", "/about/" + href.split("#")[1]);
+        return;
+      }
+
+      if (href.indexOf("contact/index.html#") === 0 || href.indexOf("/contact/index.html#") === 0) {
+        $link.attr("href", "/contact/" + href.split("#")[1]);
+        return;
+      }
+
+      if (href.indexOf("tours/index.html#") === 0 || href.indexOf("/tours/index.html#") === 0) {
+        $link.attr("href", "/tours/" + href.split("#")[1]);
+        return;
+      }
+
+      if (href.indexOf("bloggrid.html#") === 0 || href.indexOf("/bloggrid.html#") === 0) {
+        $link.attr("href", "/journal/" + href.split("#")[1]);
+      }
+    });
+  };
+
   const tour_data_detail = {
     title:
       "Ladakh: Where Rugged Mountains, Endless Roads, and Extraordinary Adventures Meet",
-    place: "2972 Westheimer Rd. Santa Ana, Illinois 85486",
-    maxGuest: 40,
-    minAge: 10,
-    contact: "+123 456 7890",
-    languages: ["English", "Vietnamese"],
+    place: "Ladhak",
+    maxGuest: 10,
+    minAge: "18+",
+    contact: "+91 7904005588",
+    languages: ["Tamil", "English", "Hindi", "Urdu"],
     calendarData: {},
     reviewData: [
       {
@@ -739,18 +850,6 @@
       },
     ],
   };
-
-  // Keep develop-branch values for the Himalayan expedition detail page.
-  if (
-    /toursingle1\.html$/i.test(window.location.pathname) ||
-    getCanonicalPageName() === "toursingle1.html"
-  ) {
-    tour_data_detail.place = "Ladhak";
-    tour_data_detail.maxGuest = 10;
-    tour_data_detail.minAge = "18+";
-    tour_data_detail.contact = "+91 7904005588";
-    tour_data_detail.languages = ["Tamil", "English", "Hindi", "Urdu"];
-  }
 
   document.addEventListener("DOMContentLoaded", function () {
     const lockTourWindow2026 = getCanonicalPageName() === "toursingle1.html";
@@ -3341,6 +3440,9 @@
     formSearchSubmit();
     initRangeSlider();
     peopleTourWidget();
+    normalizeNavigationLinks();
+    window.setTimeout(normalizeNavigationLinks, 0);
+    window.setTimeout(normalizeNavigationLinks, 500);
     normalizeButtonArrowIcons();
     registerInterestModalInit();
     contactFormInit();

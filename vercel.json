@@ -34,10 +34,10 @@
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
     { "source": "/about", "destination": "/aboutus.html" },
-    { "source": "/contact", "destination": "/contactus.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/tours", "destination": "/tours/index.html" },
-    { "source": "/tours/ladhak-expedition", "destination": "/toursingle1.html" },
-    { "source": "/tours/himalayan-expedition", "destination": "/toursingle1.html" },
+    { "source": "/tours/ladhak-expedition", "destination": "/tours/ladhak-expedition/index.html" },
+    { "source": "/tours/himalayan-expedition", "destination": "/tours/himalayan-expedition/index.html" },
     { "source": "/journal", "destination": "/bloggrid.html" },
     { "source": "/journal/timing-the-mountains", "destination": "/blogdetail1.html" },
     { "source": "/journal/riding-two-up-guide", "destination": "/blogdetail2.html" },
