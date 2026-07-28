@@ -40,26 +40,38 @@
                 line-height: 1.15;
             }
 
+            .tf-vacation-hero-v2.flat-section.pt-0 {
+                padding-top: 128px !important;
+            }
+
             @media (max-width: 991.98px) {
                 .tf-vacation-hero-v2 .flat-img-with-contact {
+                    display: grid !important;
+                    grid-template-columns: 1fr !important;
                     gap: 20px !important;
                 }
 
                 .tf-vacation-hero-v2 .flat-img-with-contact .wg-content {
+                    display: contents;
                     padding-top: 0 !important;
+                }
+
+                .tf-vacation-hero-v2 .flat-img-with-contact .box-title {
+                    order: 1;
+                }
+
+                .tf-vacation-hero-v2 .flat-img-with-contact .box-images {
+                    order: 2;
+                }
+
+                .tf-vacation-hero-v2 .flat-img-with-contact .box-info {
+                    order: 3;
                 }
 
                 .tf-vacation-hero-v2 .flat-img-with-contact .box-title {
                     margin-bottom: 20px;
                 }
 
-                .tf-vacation-hero-v2 {
-                    padding-top: 104px !important;
-                }
-            }
-        </style>
-        <style>
-            @media (max-width: 991.98px) {
                 .tf-vacation-hero-v2 {
                     padding-top: 104px !important;
                 }
