@@ -526,8 +526,8 @@
         <div class="slider-default style-video">
             <div class="wrap-slider home-1">
                 <div class="wrap-video">
-                    <video class="hero-video" preload="metadata" playsinline="" autoplay="" loop="" muted="" aria-hidden="true">
-                        <source src="images/video-1.mp4" type="video/mp4">
+                    <video class="hero-video" preload="metadata" playsinline="" autoplay="" loop="" muted="" aria-hidden="true" data-desktop-src="images/WebsiteLandscape.mp4" data-mobile-src="images/WebsiteVertical.mp4">
+                        <source src="images/WebsiteLandscape.mp4" type="video/mp4">
                         <track kind="captions" srclang="en" label="English" src="images/video-1-captions.vtt" default>
                     </video>
                 </div>
@@ -1113,11 +1113,49 @@
                 videoWrap.classList.add("video-unavailable");
             };
 
+            var desktopSrc = heroVideo.getAttribute("data-desktop-src");
+            var mobileSrc = heroVideo.getAttribute("data-mobile-src");
             var source = heroVideo.querySelector("source");
+
+            var getPreferredSrc = function () {
+                var isMobileOrTablet = window.matchMedia("(max-width: 991px)").matches;
+                return isMobileOrTablet ? mobileSrc : desktopSrc;
+            };
+
+            var applyPreferredVideo = function () {
+                if (!source) {
+                    setVideoUnavailable();
+                    return;
+                }
+
+                var preferredSrc = getPreferredSrc();
+                if (!preferredSrc) {
+                    setVideoUnavailable();
+                    return;
+                }
+
+                if (source.getAttribute("src") === preferredSrc) {
+                    return;
+                }
+
+                source.setAttribute("src", preferredSrc);
+                heroVideo.load();
+
+                var playPromise = heroVideo.play();
+                if (playPromise && typeof playPromise.catch === "function") {
+                    playPromise.catch(function () {
+                        // Autoplay can be blocked by the browser; keep fallback styling.
+                    });
+                }
+            };
+
             if (!source || !source.getAttribute("src")) {
                 setVideoUnavailable();
                 return;
             }
+
+            applyPreferredVideo();
+            window.addEventListener("resize", applyPreferredVideo);
 
             heroVideo.addEventListener("error", setVideoUnavailable, { once: true });
             source.addEventListener("error", setVideoUnavailable, { once: true });
