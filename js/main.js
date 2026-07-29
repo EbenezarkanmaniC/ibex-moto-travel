@@ -1760,7 +1760,7 @@
 
     function formatINRCurrency(value) {
       const amount = Number(value) || 0;
-      return `₹${amount.toFixed(2)}`;
+      return `${Math.round(amount).toLocaleString("en-IN")}/-`;
     }
 
     const hasRiderTypePricingForm = !!bookingForm.querySelector('input[name="rider_type"]');
@@ -1811,7 +1811,7 @@
   if (riderType === "single") {
     total = ownBike === "yes" ? 34900 : 47900;
   } else {
-    total = ownBike === "yes" ? 56900 : 78900;
+    total = ownBike === "yes" ? 62900 : 78900;
   }
 
   if (totalValueElement) {
@@ -2444,6 +2444,9 @@
 
     if (!infoForms.length) return;
 
+    const formatBookingAmount = (value) =>
+      `${Math.round(Number(value) || 0).toLocaleString("en-IN")}/-`;
+
     infoForms.forEach((infoForm) => {
       // Tour Date
       const tourDateEl = infoForm.querySelector(".tour-date-value");
@@ -2468,34 +2471,34 @@
       // Adult Price
       const adultPriceEl = infoForm.querySelector(".adult-price-value");
       if (adultPriceEl) {
-        adultPriceEl.textContent = `₹${(data.adultTotal || 0).toFixed(2)}`;
+        adultPriceEl.textContent = formatBookingAmount(data.adultTotal);
       }
 
       // Children Price
       const childrenPriceEl = infoForm.querySelector(".children-price-value");
       if (childrenPriceEl) {
-        childrenPriceEl.textContent = `₹${(data.childrenTotal || 0).toFixed(2)}`;
+        childrenPriceEl.textContent = formatBookingAmount(data.childrenTotal);
       }
 
       // Service Per Booking
       const serviceBookingEl = infoForm.querySelector(".service-booking-value");
       if (serviceBookingEl) {
-        serviceBookingEl.textContent = `₹${(
-          data.servicePerBookingTotal || 0
-        ).toFixed(2)}`;
+        serviceBookingEl.textContent = formatBookingAmount(
+          data.servicePerBookingTotal,
+        );
       }
 
       // Service Per Person
       const servicePersonEl = infoForm.querySelector(".service-person-value");
       if (servicePersonEl) {
-        servicePersonEl.textContent = `₹${(
-          data.servicePerPersonTotal || 0
-        ).toFixed(2)}`;
+        servicePersonEl.textContent = formatBookingAmount(
+          data.servicePerPersonTotal,
+        );
       }
 
       const totalAmountEls = infoForm.querySelectorAll(".total-amount-value");
       totalAmountEls.forEach((el) => {
-        el.textContent = `₹${(data.totalAmount || 0).toFixed(2)}`;
+        el.textContent = formatBookingAmount(data.totalAmount);
       });
     });
   }
