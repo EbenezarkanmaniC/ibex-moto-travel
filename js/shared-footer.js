@@ -52,7 +52,7 @@ function initSharedFooter() {
             <a href="https://www.instagram.com/ibexmoto?igsh=MTRmY3N2NzZ4MnVhdA==" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram page" class="floating-social-icon instagram-icon">
                 <span class="icon-instgram" aria-hidden="true"></span>
             </a>
-            <a href="https://www.facebook.com/ibexmoto" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page" class="floating-social-icon facebook-icon">
+            <a href="https://www.facebook.com/share/1G8mAwzE63/" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page" class="floating-social-icon facebook-icon">
                 <span class="icon-facebook" aria-hidden="true"></span>
             </a>
         `;
