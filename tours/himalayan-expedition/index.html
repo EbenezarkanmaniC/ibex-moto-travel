@@ -535,6 +535,12 @@
             scroll-margin-top: 120px;
         }
 
+        @media (min-width: 768px) {
+            .terms-fixed-head {
+                display: none !important;
+            }
+        }
+
         @media (max-width: 767px) {
             body.modal-open .floating-social-icons,
             body.modal-open .shared-floating-socials,
@@ -990,6 +996,12 @@ function initTermsAgreementGate() {
     };
 
     const onTermsModalShown = () => {
+        if (window.innerWidth >= 768) {
+            agreeCheckbox.disabled = false;
+            isUnlocked = true;
+            hasCompletedReading = true;
+            return;
+        }
         resetProgressState();
         if (primaryTermsScrollTarget) {
             primaryTermsScrollTarget.scrollTop = 0;
@@ -1242,7 +1254,7 @@ function openTermsModal() {
                             </div>
                             <div class="inner-right">
                                 
-                                <a href="#tour-map" class="action-btn">
+                                <a href="/tours/himalayan-expedition/#tour-map" class="action-btn">
                                     <img loading="lazy" decoding="async" src="images/icons/icon-viewmap.svg" alt="icon">
                                     View Map
                                 </a>

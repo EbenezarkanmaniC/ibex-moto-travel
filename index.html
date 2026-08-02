@@ -115,6 +115,43 @@
         .header .nav-link {
             font-size: 16px;
             font-weight: 500;
+            color: var(--three-color);
+        }
+
+        .header:not(.scrolled) .logo-ibex-text {
+            color: var(--three-color);
+            font-weight: 800;
+        }
+
+        .header:not(.scrolled) .logo-text {
+            color: var(--three-color);
+            font-weight: 700;
+        }
+
+        .header .logo-ibex-text {
+            color: var(--three-color);
+            font-weight: 800;
+        }
+
+        .header .logo-text {
+            color: var(--three-color);
+            font-weight: 700;
+        }
+
+        .header .toggle-mobile {
+            color: var(--three-color) !important;
+        }
+
+        .header .toggle-mobile .icon {
+            color: var(--three-color) !important;
+        }
+
+        .header.scrolled .toggle-mobile,
+        .header.scrolled .toggle-mobile .icon {
+            color: var(--secondary-color) !important;
+        }
+
+        .header.scrolled .nav-link {
             color: var(--heading-color);
         }
 
@@ -154,8 +191,8 @@
         .slider-default.style-video .wrap-video::before {
             position: absolute;
             content: "";
-            inset: 0 0 30px;
-            background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0.29%, rgba(255, 255, 255, 0.27) 100%);
+            inset: 0;
+            background: rgba(80, 80, 80, 0.45);
         }
 
         .slider-default.style-video .wrap-video video {

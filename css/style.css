@@ -2688,6 +2688,11 @@ h5 {
   -o-transition: all 0.3s linear;
   transition: all 0.3s linear;
 }
+@media (min-width: 768px) {
+  .backtotop .border-progress {
+    display: none;
+  }
+}
 .backtotop.show {
   opacity: 1;
   visibility: visible;
