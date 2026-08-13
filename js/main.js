@@ -20,6 +20,11 @@
 (function ($) {
   "use strict";
 
+  // Single source of truth for all lead webhook submissions.
+  var DEFAULT_LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby3iUft69gBqmdWoNtSYhE8ax0PUuVmvxti3yD7CiXdcWmGGF0XtV8EwcxIS6GRL8fx/exec";
+  window.BOOKING_WEBHOOK_URL = (window.BOOKING_WEBHOOK_URL || DEFAULT_LEAD_WEBHOOK_URL).trim();
+  window.REGISTER_INTEREST_WEBHOOK_URL = (window.REGISTER_INTEREST_WEBHOOK_URL || window.BOOKING_WEBHOOK_URL).trim();
+
   var ROUTE_PAGE_MAP = {
     "/": "index.html",
     "/about": "aboutus.html",
@@ -2784,7 +2789,7 @@
               '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' +
             '</div>' +
             '<div class="modal-body">' +
-              '<form id="registerInterestForm" data-webhook-url="https://script.google.com/macros/s/AKfycbzAzNXDt7svrwak84ylg70gPh5G1LL63yM8G6eA2bj2RKT2OwadCbvgcmbuoXMBkdVc/exec" novalidate>' +
+              '<form id="registerInterestForm" data-webhook-url="" novalidate>' +
                 '<div class="mb-3">' +
                   '<label class="field-label" for="ri_name">Name</label>' +
                   '<input type="text" class="form-control" id="ri_name" name="name" required>' +
