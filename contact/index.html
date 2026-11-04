@@ -17,6 +17,14 @@
         <meta name="author" content="Ebenezarkanmani">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <base href="/">
+    <script>
+        if (window.location.hostname.endsWith(".github.io")) {
+            var projectPath = window.location.pathname.match(/^\/ibex-moto-travel(?:-prod)?(?:\/|$)/);
+            if (projectPath) {
+                document.querySelector("base").href = projectPath[0].replace(/\/?$/, "/");
+            }
+        }
+    </script>
         <meta name="description" content="At IBEX Moto Travel, we guide riders beyond the ordinary, delivering unforgettable journeys through remote frontiers, unique cultures, and the world&rsquo;s most extraordinary roads.">
         <!-- Font -->
         <link rel="preload" as="style" href="fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -87,9 +95,9 @@
             }
         </style>
         <!-- Favicon -->
-        <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/logo-app.png">
-    <link rel="shortcut icon" href="/images/logo/logo-app.png">
-    <link rel="apple-touch-icon" href="/images/logo/logo-app.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="images/logo/logo-app.png">
+    <link rel="shortcut icon" href="images/logo/logo-app.png">
+    <link rel="apple-touch-icon" href="images/logo/logo-app.png">
     </head>
     <body>
         <div class="preload preload-container">
@@ -100,7 +108,7 @@
         </div>
         <!-- Header -->
         <div id="shared-header"></div>
-        <script src="js/shared-header.js?v=20260728-2"></script>
+        <script src="js/shared-header.js?v=20261105-5"></script>
 
         <!-- Contact Intro -->
         <div class="tf-vacation-hero-v2 flat-section pt-0">
@@ -239,8 +247,8 @@
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js"></script>
-        <script src="js/shared-footer.js?v=20260728-2"></script>
+    <script src="js/main.js?v=20261105-5"></script>
+        <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 
 </html>

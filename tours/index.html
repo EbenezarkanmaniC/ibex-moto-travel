@@ -19,6 +19,14 @@
 <meta name="robots" content="index,follow">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <base href="/">
+    <script>
+        if (window.location.hostname.endsWith(".github.io")) {
+            var projectPath = window.location.pathname.match(/^\/ibex-moto-travel(?:-prod)?(?:\/|$)/);
+            if (projectPath) {
+                document.querySelector("base").href = projectPath[0].replace(/\/?$/, "/");
+            }
+        }
+    </script>
         <meta name="description" content="At IBEX Moto Travel, we guide riders beyond the ordinary, delivering unforgettable journeys through remote frontiers, unique cultures, and the world&rsquo;s most extraordinary roads.">
         <!-- Font -->
         <link rel="preload" as="style" href="fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -110,9 +118,9 @@
 
         </style>
         <!-- Favicon -->
-        <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/logo-app.png">
-    <link rel="shortcut icon" href="/images/logo/logo-app.png">
-    <link rel="apple-touch-icon" href="/images/logo/logo-app.png">
+        <link rel="icon" type="image/png" sizes="32x32" href="images/logo/logo-app.png">
+    <link rel="shortcut icon" href="images/logo/logo-app.png">
+    <link rel="apple-touch-icon" href="images/logo/logo-app.png">
     </head>
     <body>
         <!-- Loading -->
@@ -124,7 +132,7 @@
         </div>
         <!-- Header -->
         <div id="shared-header"></div>
-        <script src="js/shared-header.js?v=20260728-2"></script>
+        <script src="js/shared-header.js?v=20261105-5"></script>
         <!-- Tour -->
          
         <div class="flat-section flat-recommended listing-main-section">
@@ -141,7 +149,7 @@
                             <div class="item hover-img tour-card-south-india">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
-                                        <a href="/tours/south-india/index.html" class="image-link">
+                                        <a href="tours/south-india/index.html" class="image-link">
                                             <img loading="lazy" decoding="async" src="images/locations/tour-01-768.webp" srcset="images/locations/tour-01-768.webp 768w, images/locations/tour-01-1366.webp 1366w, images/locations/tour-01.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 680px" alt="image">
                                         </a>
                                         <div class="group-meta">
@@ -152,10 +160,10 @@
                                     </div>
                                 </div>
                                 <div class="archive-bottom">
-                                    <div class="tour-title h5"><a href="/tours/south-india/index.html" class="link multi-ellipsis">South-India Expedition</a></div>
+                                    <div class="tour-title h5"><a href="tours/south-india/index.html" class="link multi-ellipsis">South-India Expedition</a></div>
                                     <div class="content-info-middle">
                                         <h3 class="coming-soon">Feb 25 - Mar 11, 2027</h3>
-                                        <a href="/tours/south-india/index.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Book Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a>
+                                        <a href="tours/south-india/index.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Book Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a>
                                     </div>
                                     <div class="content-bottom">
                                         <div class="address">
@@ -311,8 +319,8 @@
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js"></script>
-        <script src="js/shared-footer.js?v=20260728-2"></script>
+    <script src="js/main.js?v=20261105-5"></script>
+        <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 
 </html>

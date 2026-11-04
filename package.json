@@ -4,6 +4,7 @@
   "description": "IbexMoto Global Explorations — static website for Ladakh motorcycle tour operator, deployed on Vercel.",
   "private": true,
   "scripts": {
+    "test:hosting": "node --test tests/hosting.test.cjs",
     "start": "npx serve . --listen 3000",
     "dev": "npx serve . --listen 3000 --no-clipboard",
     "lint:html": "npx html-validate \"**/*.html\" --ignore \"node_modules\"",

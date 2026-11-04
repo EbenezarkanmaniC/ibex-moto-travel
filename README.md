@@ -151,7 +151,7 @@ Tour detail pages (`ladhak-expedition`, `himalayan-expedition`) include a bookin
 A circular progress ring (`.border-progress`) around the back-to-top button tracks page scroll position using a CSS custom property (`--progress-angle`). On desktop (≥768px) the ring is hidden; it is visible only on mobile.
 
 ### View Map Anchors
-"View Map" buttons on tour pages use absolute URL anchors (`/tours/ladhak-expedition/#tour-map`) to prevent incorrect resolution to `/#tour-map` on production.
+"View Map" buttons on tour pages use site-base-relative URL anchors (`tours/ladhak-expedition/#tour-map`) to keep the correct tour path on production and GitHub Pages.
 
 ---
 
@@ -180,6 +180,22 @@ Install the [Live Server](https://marketplace.visualstudio.com/items?itemName=ri
 ---
 
 ## Deployment
+
+### Hosting paths
+
+The HTML base URL defaults to `/` for localhost and the production domain. On
+GitHub Pages it is set before styles and images load to `/ibex-moto-travel/`
+(or `/ibex-moto-travel-prod/` for that repository name). Keep local asset and
+navigation URLs relative to this base, including links inside the shared header
+and footer. Root-relative paths such as `/css/style.css` bypass the project folder
+and return 404 on GitHub Pages.
+
+Shared component requests use the same base. Route matching removes the project
+prefix so navigation highlighting and South India booking details work on all
+three hosts. Local previews and GitHub Pages map clean navigation links to the
+physical HTML pages; Vercel continues to use its rewrite configuration.
+
+Run `npm run test:hosting` to verify these hosting paths without a local server.
 
 The site is deployed automatically on **Vercel** via Git push to the main branch.
 

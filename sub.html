@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
+    <base href="/">
+    <script>
+        if (window.location.hostname.endsWith(".github.io")) {
+            var projectPath = window.location.pathname.match(/^\/ibex-moto-travel(?:-prod)?(?:\/|$)/);
+            if (projectPath) {
+                document.querySelector("base").href = projectPath[0].replace(/\/?$/, "/");
+            }
+        }
+    </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8DXQZ4XKJK"></script>
 <script>
@@ -16,9 +25,9 @@
   <link rel="canonical" href="https://ibexmoto.com/">
 <meta name="robots" content="index,follow">
   <meta name="description" content="At IBEX Moto Travel, we guide riders beyond the ordinary, delivering unforgettable journeys through remote frontiers, unique cultures, and the world&rsquo;s most extraordinary roads.">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/logo-app.png">
-  <link rel="shortcut icon" href="/images/logo/logo-app.png">
-  <link rel="apple-touch-icon" href="/images/logo/logo-app.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/logo/logo-app.png">
+  <link rel="shortcut icon" href="images/logo/logo-app.png">
+  <link rel="apple-touch-icon" href="images/logo/logo-app.png">
   <meta http-equiv="refresh" content="3; url=index.html">
   <style>
     body {

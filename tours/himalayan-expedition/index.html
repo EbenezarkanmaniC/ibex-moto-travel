@@ -21,6 +21,14 @@
 <meta name="robots" content="index,follow">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <base href="/">
+    <script>
+        if (window.location.hostname.endsWith(".github.io")) {
+            var projectPath = window.location.pathname.match(/^\/ibex-moto-travel(?:-prod)?(?:\/|$)/);
+            if (projectPath) {
+                document.querySelector("base").href = projectPath[0].replace(/\/?$/, "/");
+            }
+        }
+    </script>
     <meta name="description" content="At IBEX Moto Travel, we guide riders beyond the ordinary, delivering unforgettable journeys through remote frontiers, unique cultures, and the world&rsquo;s most extraordinary roads.">
     <!-- Font -->
     <link rel="preload" as="style" href="fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -559,9 +567,9 @@
         }
     </style>
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="146x122" href="/images/logo/logo-146.png?v=20260719-1">
-    <link rel="shortcut icon" href="/images/logo/logo-146.png?v=20260719-1">
-    <link rel="apple-touch-icon" href="/images/logo/logo-146.png?v=20260719-1">
+    <link rel="icon" type="image/png" sizes="146x122" href="images/logo/logo-146.png?v=20260719-1">
+    <link rel="shortcut icon" href="images/logo/logo-146.png?v=20260719-1">
+    <link rel="apple-touch-icon" href="images/logo/logo-146.png?v=20260719-1">
 </head>
 <script>
     const calendarYear = 2026;
@@ -1240,7 +1248,7 @@ function openTermsModal() {
     </div>
     <!-- Header -->
     <div id="shared-header"></div>
-        <script src="js/shared-header.js?v=20260728-2"></script>
+        <script src="js/shared-header.js?v=20261105-5"></script>
     
     <div class="mt-4 mb-14">
         <div class="container" style="padding-top: 10px;">
@@ -1263,7 +1271,7 @@ function openTermsModal() {
                             </div>
                             <div class="inner-right">
                                 
-                                <a href="/tours/himalayan-expedition/#tour-map" class="action-btn">
+                                <a href="tours/himalayan-expedition/#tour-map" class="action-btn">
                                     <img loading="lazy" decoding="async" src="images/icons/icon-viewmap.svg" alt="icon">
                                     View Map
                                 </a>
@@ -2034,8 +2042,8 @@ function openTermsModal() {
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js"></script>
-    <script src="js/shared-footer.js?v=20260728-2"></script>
+    <script src="js/main.js?v=20261105-5"></script>
+    <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 
 

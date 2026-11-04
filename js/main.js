@@ -46,7 +46,11 @@
   };
 
   var normalizePathname = function (pathname) {
-    var path = pathname || "/";
+    var path = new URL(pathname || "/", document.baseURI).pathname;
+    var basePath = new URL(document.baseURI).pathname;
+    if (basePath !== "/" && path.indexOf(basePath) === 0) {
+      path = "/" + path.slice(basePath.length);
+    }
     return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
   };
 
@@ -70,7 +74,7 @@
   };
 
   var getActiveRouteKey = function (pathname) {
-    var normalizedPath = normalizePathname(pathname || "/");
+    var normalizedPath = normalizePathname(pathname || window.location.pathname);
     var pathKey = normalizedPath.replace(/^\/+/, "");
     var mappedPage = ROUTE_PAGE_MAP[normalizedPath];
 
@@ -146,10 +150,7 @@
   };
 
   var setFaviconForCurrentHost = function () {
-    var marker = "/ibex-moto-travel/";
-    var pathname = window.location.pathname || "/";
-    var assetBase = pathname.indexOf(marker) === 0 ? marker.slice(0, -1) : "";
-    var faviconHref = assetBase + "/images/logo/logo-146.png?v=20260719-1";
+    var faviconHref = new URL("images/logo/logo-146.png?v=20260719-1", document.baseURI).href;
 
     var ensureLink = function (rel, extraAttrs) {
       var selector = 'link[rel="' + rel + '"]';
@@ -246,9 +247,11 @@
     if (!isLocalPreview && !isGithubPages) return;
 
     var toLocalHref = function (href) {
-      if (!href || href.indexOf("/") !== 0 || href.indexOf("//") === 0) {
+      if (!href || href.indexOf("#") === 0 || href.indexOf("//") === 0) {
         return href;
       }
+      var url = new URL(href, document.baseURI);
+      if (url.origin !== window.location.origin) return href;
 
       var hash = "";
       var query = "";
@@ -271,7 +274,7 @@
     };
 
     var remapAnchors = function () {
-      document.querySelectorAll('a[href^="/"]').forEach(function (anchor) {
+      document.querySelectorAll('a[href]').forEach(function (anchor) {
         var mappedHref = toLocalHref(anchor.getAttribute("href"));
         if (mappedHref && mappedHref !== anchor.getAttribute("href")) {
           anchor.setAttribute("href", mappedHref);
@@ -287,7 +290,7 @@
 
     // Safety net for any links injected later.
     document.addEventListener("click", function (event) {
-      var anchor = event.target.closest('a[href^="/"]');
+      var anchor = event.target.closest('a[href]');
       if (!anchor) return;
 
       var href = anchor.getAttribute("href") || "";
@@ -554,7 +557,7 @@
     var $breadcrumbContainers = $(".breadcrumb-dynamic");
     if (!$breadcrumbContainers.length) return;
 
-    var path = window.location.pathname;
+    var path = normalizePathname(window.location.pathname);
     var parts = path.split("/").filter(Boolean);
 
     var capitalizeWords = function (str) {
@@ -799,27 +802,27 @@
       if (!href) return;
 
       if (linkMap[href]) {
-        $link.attr("href", linkMap[href]);
+        $link.attr("href", linkMap[href].slice(1) || "./");
         return;
       }
 
       if (href.indexOf("aboutus.html#") === 0 || href.indexOf("/aboutus.html#") === 0) {
-        $link.attr("href", "/about/" + href.split("#")[1]);
+        $link.attr("href", "about/#" + href.split("#")[1]);
         return;
       }
 
       if (href.indexOf("contact/index.html#") === 0 || href.indexOf("/contact/index.html#") === 0) {
-        $link.attr("href", "/contact/" + href.split("#")[1]);
+        $link.attr("href", "contact/#" + href.split("#")[1]);
         return;
       }
 
       if (href.indexOf("tours/index.html#") === 0 || href.indexOf("/tours/index.html#") === 0) {
-        $link.attr("href", "/tours/" + href.split("#")[1]);
+        $link.attr("href", "tours/#" + href.split("#")[1]);
         return;
       }
 
       if (href.indexOf("bloggrid.html#") === 0 || href.indexOf("/bloggrid.html#") === 0) {
-        $link.attr("href", "/journal/" + href.split("#")[1]);
+        $link.attr("href", "journal/#" + href.split("#")[1]);
       }
     });
   };
@@ -2592,7 +2595,7 @@
           amenities: amenities,
         }).toString();
   
-        window.location.href = "/search.html?" + queryString;
+        window.location.href = new URL("search.html?" + queryString, document.baseURI).href;
       });
     });
   };
@@ -3475,5 +3478,3 @@
 
   });
 })(jQuery);
-
-

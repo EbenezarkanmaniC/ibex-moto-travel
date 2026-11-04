@@ -1,6 +1,10 @@
 function initSharedFooter() {
     const normalizePathname = function (pathname) {
-        const path = pathname || "/";
+        let path = new URL(pathname || "/", document.baseURI).pathname;
+        const basePath = new URL(document.baseURI).pathname;
+        if (basePath !== "/" && path.indexOf(basePath) === 0) {
+            path = "/" + path.slice(basePath.length);
+        }
         return path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
     };
 
@@ -65,7 +69,7 @@ function initSharedFooter() {
         let footerHtml = '';
 
         try {
-            const response = await fetch('/footer.html?v=20260728-4', { credentials: 'same-origin' });
+            const response = await fetch(new URL('footer.html?v=20261105-5', document.baseURI), { credentials: 'same-origin' });
             if (response.ok) {
                 footerHtml = await response.text();
             }
@@ -75,7 +79,7 @@ function initSharedFooter() {
 
         if (!footerHtml) {
             try {
-                const fallbackResponse = await fetch('footer.html?v=20260728-4', { credentials: 'same-origin' });
+                const fallbackResponse = await fetch('footer.html?v=20261105-5', { credentials: 'same-origin' });
                 if (fallbackResponse.ok) {
                     footerHtml = await fallbackResponse.text();
                 }

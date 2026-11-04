@@ -2,12 +2,12 @@
   "use strict";
 
   function getSharedHeaderHtml() {
-    var urls = ["/header.html?v=20260728-4", "/header.html", "header.html?v=20260728-4", "header.html"];
+    var urls = ["header.html?v=20261105-5", "header.html"];
 
     for (var i = 0; i < urls.length; i += 1) {
       try {
         var request = new XMLHttpRequest();
-        request.open("GET", urls[i], false);
+        request.open("GET", new URL(urls[i], document.baseURI).href, false);
         request.send(null);
 
         if (request.status >= 200 && request.status < 300 && request.responseText) {

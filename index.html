@@ -23,6 +23,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <base href="/">
+    <script>
+        if (window.location.hostname.endsWith(".github.io")) {
+            var projectPath = window.location.pathname.match(/^\/ibex-moto-travel(?:-prod)?(?:\/|$)/);
+            if (projectPath) {
+                document.querySelector("base").href = projectPath[0].replace(/\/?$/, "/");
+            }
+        }
+    </script>
     <meta name="description" content="At IBEX Moto Travel, we guide riders beyond the ordinary, delivering unforgettable journeys through remote frontiers, unique cultures, and the world&rsquo;s most extraordinary roads.">
     <!-- Font -->
     <link rel="preload" as="style" href="fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -555,9 +563,9 @@
         }
     </style>
     <!-- Favicon -->
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/logo/logo-app.png">
-    <link rel="shortcut icon" href="/images/logo/logo-app.png">
-    <link rel="apple-touch-icon" href="/images/logo/logo-app.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/logo/logo-app.png">
+    <link rel="shortcut icon" href="images/logo/logo-app.png">
+    <link rel="apple-touch-icon" href="images/logo/logo-app.png">
 </head>
 
 <body>
@@ -570,7 +578,7 @@
     </div>
     <!-- Header -->
     <div id="shared-header"></div>
-        <script src="js/shared-header.js?v=20260728-2"></script>
+        <script src="js/shared-header.js?v=20261105-5"></script>
     <!-- Hero -->
     <div class="hero">
         <div class="slider-default style-video">
@@ -591,7 +599,7 @@
                                 The map ends, and your expedition begins.
                             </p>
                             <div class="button-group">
-                                <a href="/tours" class="tf-btn primary hover-1 fs-18">Start Exploring</a>
+                                <a href="tours" class="tf-btn primary hover-1 fs-18">Start Exploring</a>
                             </div>
                         </div>
                     </div>
@@ -616,7 +624,7 @@
                         <div class="item hover-img tour-card-south-india">
                             <div class="archive-top">
                                 <div class="images-group img-style">
-                                    <a href="/tours/south-india/index.html" class="image-link">
+                                    <a href="tours/south-india/index.html" class="image-link">
                                         <img loading="lazy" decoding="async" src="images/locations/tour-01-1366.webp" srcset="images/locations/tour-01-768.webp 768w, images/locations/tour-01-1366.webp 1366w, images/locations/tour-01.webp 2779w" sizes="(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 31vw" alt="image" width="2779" height="3827">
                                     </a>
                                     <div class="group-meta">
@@ -627,10 +635,10 @@
                                 </div>
                             </div>
                             <div class="archive-bottom">
-                                <div class="tour-title h5"><a href="/tours/south-india/index.html" class="link multi-ellipsis">South-India Expedition</a></div>
+                                <div class="tour-title h5"><a href="tours/south-india/index.html" class="link multi-ellipsis">South-India Expedition</a></div>
                                 <div class="content-info-middle">
                                     <h3 class="coming-soon">Feb 25 - Mar 11, 2027</h3>
-                                    <a href="/tours/south-india/index.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Book Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a>
+                                    <a href="tours/south-india/index.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Book Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a>
                                 </div>
                                 <div class="content-bottom">
                                     <div class="address">
@@ -772,7 +780,7 @@
                             <h3 class="tour-title h5">Our experience in Ladakh</h3>
                             <div class="content-info-middle">
                                 <p class="coming-soon">25th Sep - 4th Oct</p>
-                                <a href="/journal/our-experience-in-ladakh/index.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">We Survived <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a>
+                                <a href="journal/our-experience-in-ladakh/index.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">We Survived <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a>
                             </div>
                         </div>
                     </div>
@@ -873,7 +881,7 @@
                                 <div class="phone h4"><a href="tel:">(+91) 79 04 00 55 88</a></div>
                             </div>
                         </div>
-                        <a href="/tours" class="tf-btn primary hover-1">
+                        <a href="tours" class="tf-btn primary hover-1">
                             Booking Now
                         </a>
                     </div>
@@ -1025,16 +1033,16 @@
                 <div class="swiper-wrapper">
                     <div class="swiper-slide">
                         <div class="flat-blog-item style-1 hover-img">
-                            <a href="/journal/timing-the-mountains" class="img-style">
+                            <a href="journal/timing-the-mountains" class="img-style">
                                 <img loading="lazy" decoding="async" src="images/locations/tour-93.webp" alt="Blog" class="aspect-4-5">
                                 <div class="detail">Discovery</div>
                             </a>
                             <div class="content-box">
                                 
                                 <div class="name h3">
-                                    <a href="/journal/timing-the-mountains" class="link multi-ellipsis">Timing the Mountains: When is the Best Month to Ride to Ladakh?</a>
+                                    <a href="journal/timing-the-mountains" class="link multi-ellipsis">Timing the Mountains: When is the Best Month to Ride to Ladakh?</a>
                                 </div>
-                                <a href="/journal/timing-the-mountains" class="read-more">
+                                <a href="journal/timing-the-mountains" class="read-more">
                                     Read More
                                     <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
                                 </a>
@@ -1043,16 +1051,16 @@
                     </div>
                     <div class="swiper-slide">
                         <div class="flat-blog-item style-1 hover-img">
-                            <a href="/journal/riding-two-up-guide" class="img-style">
+                            <a href="journal/riding-two-up-guide" class="img-style">
                                 <img loading="lazy" decoding="async" src="images/locations/tour-972.webp" alt="Blog" class="aspect-4-5">
                                 <div class="detail">Discovery</div>
                             </a>
                             <div class="content-box">
                                 
                                 <div class="name h3">
-                                    <a href="/journal/riding-two-up-guide" class="link multi-ellipsis">Riding Two-Up: A Guide to Pillion Comfort and Safety in Ladakh</a>
+                                    <a href="journal/riding-two-up-guide" class="link multi-ellipsis">Riding Two-Up: A Guide to Pillion Comfort and Safety in Ladakh</a>
                                 </div>
-                                <a href="/journal/riding-two-up-guide" class="read-more">
+                                <a href="journal/riding-two-up-guide" class="read-more">
                                     Read More
                                     <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
                                 </a>
@@ -1061,16 +1069,16 @@
                     </div>
                     <div class="swiper-slide">
                         <div class="flat-blog-item style-1 hover-img">
-                            <a href="/journal/best-motorcycles-ladakh-expedition" class="img-style">
+                            <a href="journal/best-motorcycles-ladakh-expedition" class="img-style">
                                 <img loading="lazy" decoding="async" src="images/locations/tour-883.webp" alt="Blog" class="aspect-4-5">
                                 <div class="detail">Discovery</div>
                             </a>
                             <div class="content-box">
                                 
                                 <div class="name h3">
-                                    <a href="/journal/best-motorcycles-ladakh-expedition" class="link multi-ellipsis">Choosing Your Steed: The Best Motorcycles for a Ladakh Expedition</a>
+                                    <a href="journal/best-motorcycles-ladakh-expedition" class="link multi-ellipsis">Choosing Your Steed: The Best Motorcycles for a Ladakh Expedition</a>
                                 </div>
-                                <a href="/journal/best-motorcycles-ladakh-expedition" class="read-more">
+                                <a href="journal/best-motorcycles-ladakh-expedition" class="read-more">
                                     Read More
                                     <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
                                 </a>
@@ -1079,15 +1087,15 @@
                     </div>
                     <div class="swiper-slide">
                         <div class="flat-blog-item style-1 hover-img">
-                            <a href="/journal/acclimatization-at-high-altitude" class="img-style">
+                            <a href="journal/acclimatization-at-high-altitude" class="img-style">
                                 <img loading="lazy" decoding="async" src="images/locations/tour-96.webp" alt="Blog" class="aspect-4-5">
                                 <div class="detail">Discovery</div>
                             </a>
                             <div class="content-box">
                                 <div class="name h3">
-                                    <a href="/journal/acclimatization-at-high-altitude" class="link multi-ellipsis">The Science of Survival: Why Acclimatization is Crucial at High Altitudes</a>
+                                    <a href="journal/acclimatization-at-high-altitude" class="link multi-ellipsis">The Science of Survival: Why Acclimatization is Crucial at High Altitudes</a>
                                 </div>
-                                <a href="/journal/acclimatization-at-high-altitude" class="read-more">
+                                <a href="journal/acclimatization-at-high-altitude" class="read-more">
                                     Read More
                                     <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
                                 </a>
@@ -1096,15 +1104,15 @@
                     </div>
                     <div class="swiper-slide">
                         <div class="flat-blog-item style-1 hover-img">
-                            <a href="/journal/essential-gear-ladakh-motorcycle-trip" class="img-style">
+                            <a href="journal/essential-gear-ladakh-motorcycle-trip" class="img-style">
                                 <img loading="lazy" decoding="async" src="images/locations/tour-977.webp" alt="Blog" class="aspect-4-5">
                                 <div class="detail">Discovery</div>
                             </a>
                             <div class="content-box">
                                 <div class="name h3">
-                                    <a href="/journal/essential-gear-ladakh-motorcycle-trip" class="link multi-ellipsis">Packing for the Peaks: Essential Gear for a Ladakh Motorcycle Trip</a>
+                                    <a href="journal/essential-gear-ladakh-motorcycle-trip" class="link multi-ellipsis">Packing for the Peaks: Essential Gear for a Ladakh Motorcycle Trip</a>
                                 </div>
-                                <a href="/journal/essential-gear-ladakh-motorcycle-trip" class="read-more">
+                                <a href="journal/essential-gear-ladakh-motorcycle-trip" class="read-more">
                                     Read More
                                     <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
                                 </a>
@@ -1113,15 +1121,15 @@
                     </div>
                     <div class="swiper-slide">
                         <div class="flat-blog-item style-1 hover-img">
-                            <a href="/journal/manali-leh-vs-srinagar-leh" class="img-style">
+                            <a href="journal/manali-leh-vs-srinagar-leh" class="img-style">
                                 <img loading="lazy" decoding="async" src="images/locations/tour-316.webp" alt="Blog" class="aspect-4-5">
                                 <div class="detail">Discovery</div>
                             </a>
                             <div class="content-box">
                                 <div class="name h3">
-                                    <a href="/journal/manali-leh-vs-srinagar-leh" class="link multi-ellipsis">The Great Highway Debate: Manali-Leh vs. Srinagar-Leh</a>
+                                    <a href="journal/manali-leh-vs-srinagar-leh" class="link multi-ellipsis">The Great Highway Debate: Manali-Leh vs. Srinagar-Leh</a>
                                 </div>
-                                <a href="/journal/manali-leh-vs-srinagar-leh" class="read-more">
+                                <a href="journal/manali-leh-vs-srinagar-leh" class="read-more">
                                     Read More
                                     <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
                                 </a>
@@ -1146,7 +1154,7 @@
     <script defer src="js/bootstrap.bundle.min.js"></script>
     <script defer src="js/swiper-bundle.min.js"></script>
     <script defer src="js/swiper.js"></script>
-    <script defer src="js/main.js"></script>
+    <script defer src="js/main.js?v=20261105-5"></script>
     <script>
         (function () {
             var heroVideo = document.querySelector(".hero .hero-video");
@@ -1248,7 +1256,7 @@
                         window.Fancybox.bind("[data-fancybox]", {});
                     }
                 });
-                loadScript("js/shared-footer.js?v=20260728-2");
+                loadScript("js/shared-footer.js?v=20261105-5");
             });
         })();
     </script>
