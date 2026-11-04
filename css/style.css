@@ -2578,6 +2578,22 @@ h5 {
   flex-basis: 100%;
   margin-top: 0.25rem;
 }
+.tour-completed {
+  letter-spacing: 1px;
+  font-size: 14px;
+  color: var(--secondary-color);
+  font-weight: 600;
+  flex-basis: 100%;
+  margin-top: 0.25rem;
+}
+.best-selling-section .tour-card-south-india,
+.listing-main-section .tour-card-south-india {
+  order: -1;
+}
+.best-selling-section .tour-card-ladakh,
+.listing-main-section .tour-card-ladakh {
+  order: 1;
+}
 /* Keep homepage best-selling cards in a permanent hover state */
 .best-selling-section .item {
   box-shadow: 0 30px 60px 0 rgba(0, 0, 0, 0.2);

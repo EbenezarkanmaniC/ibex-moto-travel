@@ -45,6 +45,8 @@
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/tours", "destination": "/tours/index.html" },
     { "source": "/tours/ladhak-expedition", "destination": "/tours/ladhak-expedition/index.html" },
+    { "source": "/tours/south-india", "destination": "/tours/south-india/index.html" },
+    { "source": "/tours/south-india-expedition", "destination": "/tours/south-india/index.html" },
     { "source": "/tours/himalayan-expedition", "destination": "/tours/himalayan-expedition/index.html" },
     { "source": "/journal", "destination": "/bloggrid.html" },
     { "source": "/journal/timing-the-mountains", "destination": "/journal/timing-the-mountains/index.html" },

@@ -31,6 +31,9 @@
     "/contact": "contact/index.html",
     "/tours": "tours/index.html",
     "/tours/ladhak-expedition": "tours/ladhak-expedition/index.html",
+    "/tours/south-india": "tours/south-india/index.html",
+    "/tours/south-india/index.html": "tours/south-india/index.html",
+    "/tours/south-india-expedition": "tours/south-india/index.html",
     "/tours/himalayan-expedition": "tours/ladhak-expedition/index.html",
     "/journal": "bloggrid.html",
     "/journal/timing-the-mountains": "journal/timing-the-mountains/index.html",
@@ -52,7 +55,8 @@
 
     if (mappedPage) {
       if (
-        mappedPage === "tours/ladhak-expedition/index.html"
+        mappedPage === "tours/ladhak-expedition/index.html" ||
+        mappedPage === "tours/south-india/index.html"
       ) {
         return "toursingle1.html";
       }
@@ -819,10 +823,25 @@
     });
   };
 
+  const isSouthIndiaExpedition =
+    [
+      "/tours/south-india",
+      "/tours/south-india/index.html",
+      "/tours/south-india-expedition",
+    ].includes(
+      normalizePathname(window.location.pathname),
+    );
+  const getFixedTourDateRange = function () {
+    return isSouthIndiaExpedition
+      ? { start: new Date(2027, 1, 25), end: new Date(2027, 2, 11) }
+      : { start: new Date(2026, 8, 25), end: new Date(2026, 9, 4) };
+  };
+
   const tour_data_detail = {
-    title:
-      "Ladakh: Where Rugged Mountains, Endless Roads, and Extraordinary Adventures Meet",
-    place: "Ladhak",
+    title: isSouthIndiaExpedition
+      ? "South India: A Grand Expedition Across Temples, Tea Gardens, and Tropical Shores"
+      : "Ladakh: Where Rugged Mountains, Endless Roads, and Extraordinary Adventures Meet",
+    place: isSouthIndiaExpedition ? "Tamil Nadu, Karnataka, Kerala" : "Ladhak",
     maxGuest: 10,
     minAge: "18+",
     contact: "+91 7904005588",
@@ -857,9 +876,8 @@
   };
 
   document.addEventListener("DOMContentLoaded", function () {
-    const lockTourWindow2026 = getCanonicalPageName() === "toursingle1.html";
-    const fixedStartDate = new Date(2026, 8, 25);
-    const fixedEndDate = new Date(2026, 9, 4);
+    const lockTourWindow = getCanonicalPageName() === "toursingle1.html";
+    const { start: fixedStartDate, end: fixedEndDate } = getFixedTourDateRange();
     fixedStartDate.setHours(0, 0, 0, 0);
     fixedEndDate.setHours(0, 0, 0, 0);
 
@@ -877,10 +895,10 @@
       return current >= fixedStartDate && current <= fixedEndDate;
     }
 
-    let currentDate = lockTourWindow2026
+    let currentDate = lockTourWindow
       ? new Date(fixedStartDate.getFullYear(), fixedStartDate.getMonth(), 1)
       : new Date();
-    let activeDate = lockTourWindow2026
+    let activeDate = lockTourWindow
       ? formatDate(
           fixedStartDate.getFullYear(),
           fixedStartDate.getMonth(),
@@ -958,19 +976,19 @@
         const dateStr = formatDate(year, month, day);
         const dayData = getDayData(dateStr);
         const isPast = date < today;
-        const isForcedSelected = lockTourWindow2026
+        const isForcedSelected = lockTourWindow
           ? isFixedSelectedDate(year, month, day)
           : false;
 
         const dayCell = document.createElement("div");
         dayCell.className = "day-cell";
 
-        if (!lockTourWindow2026 && isPast) dayCell.classList.add("disabled");
-        if (!lockTourWindow2026 && !isPast && dateStr === todayStr)
+        if (!lockTourWindow && isPast) dayCell.classList.add("disabled");
+        if (!lockTourWindow && !isPast && dateStr === todayStr)
           dayCell.classList.add("today");
         if (!isPast && activeDate === dateStr) dayCell.classList.add("active");
 
-        if (lockTourWindow2026) {
+        if (lockTourWindow) {
           if (isForcedSelected) {
             dayCell.classList.add("active");
             dayCell.style.backgroundColor = "var(--primary-color)";
@@ -994,7 +1012,7 @@
           `;
         }
 
-        if ((!lockTourWindow2026 && !isPast && dayData) || (lockTourWindow2026 && isForcedSelected)) {
+        if ((!lockTourWindow && !isPast && dayData) || (lockTourWindow && isForcedSelected)) {
           dayCell.onclick = () => {
             document
               .querySelectorAll(".day-cell.active")
@@ -1006,7 +1024,7 @@
             activeDate = dateStr;
             dayCell.classList.add("active");
 
-            if (lockTourWindow2026) {
+            if (lockTourWindow) {
               dayCell.style.backgroundColor = "var(--primary-color)";
               dayCell.style.borderColor = "var(--primary-color)";
               dayCell.style.color = "#ffffff";
@@ -1037,13 +1055,13 @@
 
     window.prevMonth = function () {
       const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
-      if (lockTourWindow2026 && getMonthIndex(nextDate) < startMonthIndex) return;
+      if (lockTourWindow && getMonthIndex(nextDate) < startMonthIndex) return;
       currentDate = nextDate;
       renderCalendar();
     };
     window.nextMonth = function () {
       const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
-      if (lockTourWindow2026 && getMonthIndex(nextDate) > endMonthIndex) return;
+      if (lockTourWindow && getMonthIndex(nextDate) > endMonthIndex) return;
       currentDate = nextDate;
       renderCalendar();
     };
@@ -1266,10 +1284,9 @@
       const nextBtn = dropdown.querySelector(".next-month");
 
       const isDatepickerForTour = dropdown.classList.contains("datepicker");
-      const lockTourWindow2026 =
+      const lockTourWindow =
         isDatepickerForTour && getCanonicalPageName() === "toursingle1.html";
-      const fixedStartDate = new Date(2026, 8, 25);
-      const fixedEndDate = new Date(2026, 9, 4);
+      const { start: fixedStartDate, end: fixedEndDate } = getFixedTourDateRange();
       fixedStartDate.setHours(0, 0, 0, 0);
       fixedEndDate.setHours(0, 0, 0, 0);
 
@@ -1289,7 +1306,7 @@
       }
 
       if (dateInput && datepickerDays) {
-        let currentDate = lockTourWindow2026
+        let currentDate = lockTourWindow
           ? new Date(fixedStartDate.getFullYear(), fixedStartDate.getMonth(), 1)
           : new Date();
         let selectedDate = null;
@@ -1347,13 +1364,13 @@
             dayDate.setHours(0, 0, 0, 0);
             const isPast = dayDate < today;
             const isToday = dayDate.getTime() === today.getTime();
-            const isForcedSelected = lockTourWindow2026
+            const isForcedSelected = lockTourWindow
               ? isFixedSelectedDate(year, month, i)
               : false;
 
             day.textContent = i;
 
-            if (lockTourWindow2026) {
+            if (lockTourWindow) {
               if (isForcedSelected) {
                 day.classList.add("selected");
                 day.style.backgroundColor = "var(--primary-color)";
@@ -1398,7 +1415,7 @@
             }
 
             if (
-              !lockTourWindow2026 &&
+              !lockTourWindow &&
               i === today.getDate() &&
               month === today.getMonth() &&
               year === today.getFullYear()
@@ -1474,7 +1491,7 @@
         prevBtn?.addEventListener("click", (e) => {
           e.stopPropagation();
           const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1);
-          if (lockTourWindow2026 && getMonthIndex(nextDate) < startMonthIndex) return;
+          if (lockTourWindow && getMonthIndex(nextDate) < startMonthIndex) return;
           currentDate = nextDate;
           renderCalendar(currentDate.getFullYear(), currentDate.getMonth());
         });
@@ -1482,12 +1499,12 @@
         nextBtn?.addEventListener("click", (e) => {
           e.stopPropagation();
           const nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
-          if (lockTourWindow2026 && getMonthIndex(nextDate) > endMonthIndex) return;
+          if (lockTourWindow && getMonthIndex(nextDate) > endMonthIndex) return;
           currentDate = nextDate;
           renderCalendar(currentDate.getFullYear(), currentDate.getMonth());
         });
 
-        if (lockTourWindow2026) {
+        if (lockTourWindow) {
           dateInput.value = `${String(fixedStartDate.getDate()).padStart(2, "0")}/${String(
             fixedStartDate.getMonth() + 1,
           ).padStart(2, "0")}/${fixedStartDate.getFullYear()}`;
@@ -3457,10 +3474,6 @@
 
   });
 })(jQuery);
-
-
-
-
 
 
 

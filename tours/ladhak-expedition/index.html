@@ -563,8 +563,10 @@
     <link rel="apple-touch-icon" href="/images/logo/logo-146.png?v=20260719-1">
 </head>
 <script>
-    const calendarYear = 2026;
-const allowedMonths = [8, 9]; // September, October
+const selectedTourStart = new Date(2026, 8, 25);
+const selectedTourEnd = new Date(2026, 9, 4);
+const calendarYear = selectedTourStart.getFullYear();
+const allowedMonths = [selectedTourStart.getMonth(), selectedTourEnd.getMonth()];
 let activeMonthPointer = 0;
 
 function isMobileCalendarView() {
@@ -609,9 +611,8 @@ function syncTourSectionPlacement() {
 }
 
 function isInSelectedRange(month, day) {
-    if (month === 8 && day >= 25) return true;
-    if (month === 9 && day <= 4) return true;
-    return false;
+    const date = new Date(calendarYear, month, day);
+    return date >= selectedTourStart && date <= selectedTourEnd;
 }
 
 function updateNavButtons() {
@@ -654,11 +655,12 @@ function renderLimitedCalendar() {
 
         el.classList.add("selected-range");
 
-        if (month === 8 && day === 25) {
+        const date = new Date(calendarYear, month, day);
+        if (date.getTime() === selectedTourStart.getTime()) {
             el.classList.add("selected-start");
         }
 
-        if (month === 9 && day === 4) {
+        if (date.getTime() === selectedTourEnd.getTime()) {
             el.classList.add("selected-end");
         }
     }
@@ -1262,7 +1264,7 @@ function openTermsModal() {
                             </div>
                             <div class="inner-right">
                                 
-                                <a href="/tours/ladhak-expedition/#tour-map" class="action-btn">
+                                <a href="#tour-map" class="action-btn">
                                     <img loading="lazy" decoding="async" src="images/icons/icon-viewmap.svg" alt="icon">
                                     View Map
                                 </a>
