@@ -31,14 +31,14 @@
     <link rel="preload" as="style" href="css/boostrap.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="css/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="stylesheet" href="css/animate.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/style.css?v=20260728-5">
+    <link rel="stylesheet" href="css/style.css?v=20261105-4">
     <link rel="preload" as="image" href="images/locations/tour-05-1366.webp" fetchpriority="high">
     <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
     <noscript><link rel="stylesheet" href="fonts/font-icons.css"></noscript>
     <noscript><link rel="stylesheet" href="css/boostrap.css"></noscript>
     <noscript><link rel="stylesheet" href="css/swiper-bundle.min.css"></noscript>
     <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
-    <noscript><link rel="stylesheet" href="css/style.css?v=20260728-5"></noscript>
+    <noscript><link rel="stylesheet" href="css/style.css?v=20261105-4"></noscript>
     <style>
         :root {
             --primary-color: #C96A37;
@@ -49,6 +49,10 @@
             --heading-color: #24272C;
             --border-header: #FFFFFF1A;
             --background-dark: #FFFFFF0D;
+        }
+
+        .completed-tours-section {
+            background-color: var(--secondary-color);
         }
 
         * {
@@ -609,36 +613,6 @@
                 <div class="row">
                     <div class="tf-grid-layout tf-col-3 xl-col-3 lg-col-2 sm-col-1 wow animate__animated animate__fadeIn"
                         data-wow-duration="1s" data-wow-delay="0.4s" >
-                        <div class="item hover-img tour-card-ladakh">
-                            <div class="archive-top">
-                                <div class="images-group img-style">
-                                    <img loading="eager" fetchpriority="high" decoding="async" src="images/locations/tour-05-1366.webp" srcset="images/locations/tour-05-768.webp 768w, images/locations/tour-05-1366.webp 1366w, images/locations/tour-05.webp 4367w" sizes="(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 31vw" alt="Ladakh expedition landscape" width="4367" height="2913">
-                                    <div class="group-meta">
-                                        <div class="tag-meta">
-                                            <div class="flag-tag">Motorcycle Expedition</div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="archive-bottom">
-                                <div class="tour-title h5">
-                                    <span class="link multi-ellipsis">Ladakh Expedition</span>
-                                </div>
-                                <div class="content-info-middle">
-                                    <div class="info date">
-                                        <img loading="lazy" decoding="async" src="images/icons/calendar-white.svg" alt="icon" class="icon" width="24" height="24">
-                                        <span class="total-day">9 Nights - 10 Days</span>
-                                    </div>
-                                </div>
-                                <h3 class="tour-completed">COMPLETED</h3>
-                                <div class="content-bottom">
-                                    <div class="address">
-                                        <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon" width="24" height="24">
-                                        <span class="location-text-color">Ladakh, India</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
                         <div class="item hover-img tour-card-south-india">
                             <div class="archive-top">
                                 <div class="images-group img-style">
@@ -774,6 +748,38 @@
         </div>
     </div>
     <!-- End-Tour -->
+    <section class="flat-section flat-recommended bg-first completed-tours-section" aria-labelledby="completed-tours-title">
+        <div class="container">
+            <div class="box-title text-center wow animate__animated animate__fadeInUp" data-wow-duration="1s"
+                data-wow-delay="0.2s">
+                <h2 class="title h1 text-white" id="completed-tours-title">Done and Dusted</h2>
+                <p class="subtitle desc text-white">Ladakh: Where Rugged Mountains, Endless Roads, and Extraordinary Adventures Met</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-xl-4 col-md-6 col-12">
+                    <div class="item hover-img">
+                        <div class="archive-top">
+                            <div class="images-group img-style">
+                                <img loading="lazy" decoding="async" src="images/locations/tour-05-768.webp" srcset="images/locations/tour-05-768.webp 768w, images/locations/tour-05-1366.webp 1366w, images/locations/tour-05.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1199px) 46vw, 31vw" alt="Ladakh expedition landscape">
+                                <div class="group-meta">
+                                    <div class="tag-meta">
+                                        <div class="flag-tag">Our Journey</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="archive-bottom">
+                            <h3 class="tour-title h5">Our experience in Ladakh</h3>
+                            <div class="content-info-middle">
+                                <p class="coming-soon">25th Sep - 4th Oct</p>
+                                <a href="/journal/our-experience-in-ladakh/index.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">We Survived <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
     <!-- Image With Text -->
     <div class="flat-section tf-vacation-hero">
         <div class="container">
@@ -1017,23 +1023,6 @@
                 data-wow-delay="0.4s" data-preview="3" data-tablet="2" data-mobile-sm="2" data-mobile="1"
                 data-space-lg="40" data-space-md="20" data-space="20">
                 <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="flat-blog-item style-1 hover-img">
-                            <a href="/tours" class="img-style">
-                                <img loading="lazy" decoding="async" src="images/locations/tour-05.webp" alt="Riders on a Ladakh expedition" class="aspect-4-5">
-                                <div class="detail">Our Journey</div>
-                            </a>
-                            <div class="content-box">
-                                <div class="name h3">
-                                    <a href="/tours" class="link multi-ellipsis">Our experience in Ladakh</a>
-                                </div>
-                                <a href="/tours" class="read-more">
-                                    Read More
-                                    <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
                     <div class="swiper-slide">
                         <div class="flat-blog-item style-1 hover-img">
                             <a href="/journal/timing-the-mountains" class="img-style">

@@ -8729,10 +8729,26 @@ input[type=checkbox]:checked {
 }
 
 .bg-second {
-  background: url("../images/backgrounds/bg-transparent-2.jpg") no-repeat center center;
+  background: url("../images/backgrounds/bg-transparent.jpg") no-repeat center center;
   background-size: cover;
   background-color: var(--secondary-color);
   border-radius: 16px;
+}
+
+.bg-color-second,
+.footer {
+  background-image: url("../images/backgrounds/bg-transparent.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+body,
+.bg-color-second {
+  background-image: url("../images/backgrounds/bg-contour-cream.png");
+  background-position: center top;
+  background-repeat: repeat-y;
+  background-size: 100% auto;
 }
 
 .bg-three {

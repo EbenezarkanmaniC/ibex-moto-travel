@@ -36,6 +36,7 @@
     "/tours/south-india-expedition": "tours/south-india/index.html",
     "/tours/himalayan-expedition": "tours/ladhak-expedition/index.html",
     "/journal": "bloggrid.html",
+    "/journal/our-experience-in-ladakh": "journal/our-experience-in-ladakh/index.html",
     "/journal/timing-the-mountains": "journal/timing-the-mountains/index.html",
     "/journal/riding-two-up-guide": "journal/riding-two-up-guide/index.html",
     "/journal/best-motorcycles-ladakh-expedition": "journal/best-motorcycles-ladakh-expedition/index.html",
@@ -3474,6 +3475,5 @@
 
   });
 })(jQuery);
-
 
 
