@@ -1,0 +1,57 @@
+{
+  "headers": [
+    {
+      "source": "/css/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/js/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/Terms_Conditions.pdf",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ],
+  "redirects": [
+    { "source": "/blogdetail1.html", "destination": "/journal/timing-the-mountains", "permanent": true },
+    { "source": "/blogdetail2.html", "destination": "/journal/riding-two-up-guide", "permanent": true },
+    { "source": "/blogdetail3.html", "destination": "/journal/best-motorcycles-ladakh-expedition", "permanent": true },
+    { "source": "/blogdetail4.html", "destination": "/journal/acclimatization-at-high-altitude", "permanent": true },
+    { "source": "/blogdetail5.html", "destination": "/journal/essential-gear-ladakh-motorcycle-trip", "permanent": true },
+    { "source": "/blogdetail6.html", "destination": "/journal/manali-leh-vs-srinagar-leh", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/about", "destination": "/aboutus.html" },
+    { "source": "/contact", "destination": "/contact/index.html" },
+    { "source": "/tours", "destination": "/tours/index.html" },
+    { "source": "/tours/ladhak-expedition", "destination": "/tours/ladhak-expedition/index.html" },
+    { "source": "/tours/himalayan-expedition", "destination": "/tours/himalayan-expedition/index.html" },
+    { "source": "/journal", "destination": "/bloggrid.html" },
+    { "source": "/journal/timing-the-mountains", "destination": "/journal/timing-the-mountains/index.html" },
+    { "source": "/journal/riding-two-up-guide", "destination": "/journal/riding-two-up-guide/index.html" },
+    { "source": "/journal/best-motorcycles-ladakh-expedition", "destination": "/journal/best-motorcycles-ladakh-expedition/index.html" },
+    { "source": "/journal/acclimatization-at-high-altitude", "destination": "/journal/acclimatization-at-high-altitude/index.html" },
+    { "source": "/journal/essential-gear-ladakh-motorcycle-trip", "destination": "/journal/essential-gear-ladakh-motorcycle-trip/index.html" },
+    { "source": "/journal/manali-leh-vs-srinagar-leh", "destination": "/journal/manali-leh-vs-srinagar-leh/index.html" }
+  ]
+}

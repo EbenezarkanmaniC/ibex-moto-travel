@@ -1,0 +1,32 @@
+{
+  "name": "ibexmoto",
+  "version": "1.0.0",
+  "description": "IbexMoto Global Explorations — static website for Ladakh motorcycle tour operator, deployed on Vercel.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve . --listen 3000",
+    "dev": "npx serve . --listen 3000 --no-clipboard",
+    "lint:html": "npx html-validate \"**/*.html\" --ignore \"node_modules\"",
+    "preview": "npx serve . --listen 5000"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ebenezarkanmanic/ibexmoto.git"
+  },
+  "author": "Ebenezarkanmani",
+  "license": "UNLICENSED",
+  "keywords": [
+    "ibexmoto",
+    "ladakh",
+    "motorcycle-tours",
+    "himalayan-expedition",
+    "static-site",
+    "vercel"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "serve": "^14.2.3"
+  }
+}

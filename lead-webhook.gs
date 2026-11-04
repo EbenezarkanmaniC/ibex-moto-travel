@@ -1,0 +1,460 @@
+/***** CONFIG *****/
+const SPREADSHEET_ID = "1zz14_DJAHr6nvtmG_FfZH7h14a5OC8GcHwbKT35rorM";
+const BOOKING_SHEET_NAME = "Booking Leads";
+const INTEREST_SHEET_NAME = "Register Interest";
+const ENQUIRY_SHEET_NAME = "Enquiry";
+const EMAIL_TO = "ebenezar16899@gmail.com";
+const EMAIL_CC = "expedition@ibexmoto.com,contact.tripixel@gmail.com,sirajhudin1@gmail.com";
+const TIMEZONE = Session.getScriptTimeZone() || "Asia/Kolkata";
+
+/***** ENTRY POINTS *****/
+function doGet() {
+  return jsonResponse({
+    ok: true,
+    message: "Web app is live. Use POST for lead submission."
+  });
+}
+
+function doPost(e) {
+  try {
+    const data = parseRequestBody(e);
+    const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+
+    const leadType = String(data.lead_type || "").toLowerCase().trim();
+    let result;
+
+    if (leadType === "register_interest") {
+      result = handleRegisterInterest(ss, data);
+      return jsonResponse({ ok: true, type: "register_interest", ...result });
+    } else if (leadType === "contact_enquiry") {
+      result = handleEnquiryLead(ss, data);
+      return jsonResponse({ ok: true, type: "contact_enquiry", ...result });
+    } else {
+      result = handleBookingLead(ss, data);
+      return jsonResponse({ ok: true, type: "booking", ...result });
+    }
+  } catch (err) {
+    console.error("doPost error", err);
+    return jsonResponse({
+      ok: false,
+      error: String(err && err.stack ? err.stack : err)
+    });
+  }
+}
+
+/***** HANDLERS *****/
+function handleBookingLead(ss, data) {
+  const sheet = ensureSheetWithHeaders(ss, BOOKING_SHEET_NAME, bookingHeaders());
+
+  const riderType = firstValue(data, ["rider_type"]) || "single";
+  const ownBike = firstValue(data, ["own_bike"]);
+  const primaryName = firstValue(data, ["single_name", "person1_name", "name"]);
+  const primaryAge = firstValue(data, ["single_age", "person1_age", "age"]);
+  const primaryLocation = firstValue(data, ["single_location", "person1_location", "location"]);
+  const primaryEmail = firstValue(data, ["single_email", "person1_email", "email"]);
+  const primaryPhone = firstValue(data, ["single_phone", "person1_phone", "phone", "mobile"]);
+
+  const secondaryName = firstValue(data, ["person2_name", "double_name"]);
+  const secondaryAge = firstValue(data, ["person2_age", "double_age"]);
+  const secondaryLocation = firstValue(data, ["person2_location", "double_location"]);
+  const secondaryEmail = firstValue(data, ["person2_email", "double_email"]);
+  const secondaryPhone = firstValue(data, ["person2_phone", "double_phone"]);
+
+  const now = new Date();
+  const submittedAt = formatDateTime(now);
+
+  const row = [
+    submittedAt,
+    firstValue(data, ["tour_title"]),
+    firstValue(data, ["tour_page"]),
+    riderType,
+    ownBike,
+    primaryName,
+    primaryAge,
+    primaryLocation,
+    primaryEmail,
+    primaryPhone,
+    secondaryName,
+    secondaryAge,
+    secondaryLocation,
+    secondaryEmail,
+    secondaryPhone,
+    normalizeBoolean(data.same_as_person1),
+    firstValue(data, ["tour_date"]),
+    firstValue(data, ["tour_time"]),
+    firstValue(data, ["adults"]),
+    firstValue(data, ["children"]),
+    firstValue(data, ["total_amount"]),
+    safeJson(data)
+  ];
+
+  sheet.appendRow(row);
+
+  const subject = "New booking lead received";
+  const html = bookingEmailHtml({
+    tourTitle: firstValue(data, ["tour_title"]),
+    tourPage: firstValue(data, ["tour_page"]),
+    riderType,
+    ownBike,
+    primaryName,
+    primaryAge,
+    primaryLocation,
+    primaryEmail,
+    primaryPhone,
+    secondaryName,
+    secondaryAge,
+    secondaryLocation,
+    secondaryEmail,
+    secondaryPhone,
+    tourDate: firstValue(data, ["tour_date"]),
+    tourTime: firstValue(data, ["tour_time"]),
+    adults: firstValue(data, ["adults"]),
+    children: firstValue(data, ["children"]),
+    totalAmount: firstValue(data, ["total_amount"]),
+    submittedAt
+  });
+
+  const emailResult = safeSendEmail(subject, html, data);
+
+  return {
+    sheet: BOOKING_SHEET_NAME,
+    submitted_at: submittedAt,
+    email: emailResult
+  };
+}
+
+function handleRegisterInterest(ss, data) {
+  const sheet = ensureSheetWithHeaders(ss, INTEREST_SHEET_NAME, interestHeaders());
+
+  const now = new Date();
+  const submittedAt = formatDateTime(now);
+
+  const row = [
+    submittedAt,
+    firstValue(data, ["expedition", "tour_title"]),
+    firstValue(data, ["name", "single_name", "person1_name"]),
+    firstValue(data, ["email", "single_email", "person1_email"]),
+    firstValue(data, ["mobile", "phone", "single_phone", "person1_phone"]),
+    firstValue(data, ["location", "single_location", "person1_location"]),
+    firstValue(data, ["source_page", "tour_page"]),
+    safeJson(data)
+  ];
+
+  sheet.appendRow(row);
+
+  const subject = "New register interest lead";
+  const html = interestEmailHtml({
+    expedition: firstValue(data, ["expedition", "tour_title"]),
+    name: firstValue(data, ["name", "single_name", "person1_name"]),
+    email: firstValue(data, ["email", "single_email", "person1_email"]),
+    mobile: firstValue(data, ["mobile", "phone", "single_phone", "person1_phone"]),
+    location: firstValue(data, ["location", "single_location", "person1_location"]),
+    sourcePage: firstValue(data, ["source_page", "tour_page"]),
+    submittedAt
+  });
+
+  const emailResult = safeSendEmail(subject, html, data);
+
+  return {
+    sheet: INTEREST_SHEET_NAME,
+    submitted_at: submittedAt,
+    email: emailResult
+  };
+}
+
+function handleEnquiryLead(ss, data) {
+  const sheet = ensureSheetWithHeaders(ss, ENQUIRY_SHEET_NAME, enquiryHeaders());
+
+  const now = new Date();
+  const submittedAt = formatDateTime(now);
+
+  const row = [
+    submittedAt,
+    firstValue(data, ["name"]),
+    firstValue(data, ["email"]),
+    firstValue(data, ["phone", "mobile"]),
+    firstValue(data, ["interest"]),
+    firstValue(data, ["message"]),
+    firstValue(data, ["source_page", "tour_page"]),
+    safeJson(data)
+  ];
+
+  sheet.appendRow(row);
+
+  const subject = "New contact enquiry received";
+  const html = enquiryEmailHtml({
+    name: firstValue(data, ["name"]),
+    email: firstValue(data, ["email"]),
+    phone: firstValue(data, ["phone", "mobile"]),
+    interest: firstValue(data, ["interest"]),
+    message: firstValue(data, ["message"]),
+    sourcePage: firstValue(data, ["source_page", "tour_page"]),
+    submittedAt
+  });
+
+  const emailResult = safeSendEmail(subject, html, data);
+
+  return {
+    sheet: ENQUIRY_SHEET_NAME,
+    submitted_at: submittedAt,
+    email: emailResult
+  };
+}
+
+/***** HELPERS *****/
+function parseRequestBody(e) {
+  if (!e || !e.postData || !e.postData.contents) return {};
+
+  const raw = String(e.postData.contents || "").trim();
+  if (!raw) return {};
+
+  const contentType = String(e.postData.type || "").toLowerCase();
+
+  // 1) JSON body (most likely from your frontend)
+  if (contentType.indexOf("application/json") !== -1 || raw.startsWith("{") || raw.startsWith("[")) {
+    try {
+      return JSON.parse(raw);
+    } catch (err) {
+      console.error("JSON parse failed", err, raw);
+      return {};
+    }
+  }
+
+  // 2) Form encoded fallback
+  if (contentType.indexOf("application/x-www-form-urlencoded") !== -1) {
+    return parseFormUrlEncoded(raw);
+  }
+
+  // 3) Try JSON then fallback form parsing
+  try {
+    return JSON.parse(raw);
+  } catch (_) {
+    return parseFormUrlEncoded(raw);
+  }
+}
+
+function parseFormUrlEncoded(raw) {
+  const out = {};
+  if (!raw) return out;
+
+  raw.split("&").forEach(function (pair) {
+    if (!pair) return;
+    const idx = pair.indexOf("=");
+    const key = idx >= 0 ? pair.slice(0, idx) : pair;
+    const val = idx >= 0 ? pair.slice(idx + 1) : "";
+    const k = decodeURIComponent(String(key || "").replace(/\+/g, " "));
+    const v = decodeURIComponent(String(val || "").replace(/\+/g, " "));
+    out[k] = v;
+  });
+
+  return out;
+}
+
+function ensureSheetWithHeaders(ss, sheetName, headers) {
+  let sh = ss.getSheetByName(sheetName);
+  if (!sh) sh = ss.insertSheet(sheetName);
+
+  const firstRow = sh.getRange(1, 1, 1, headers.length).getValues()[0];
+  const hasHeaders = firstRow.some(function (v) { return String(v).trim() !== ""; });
+
+  if (!hasHeaders) {
+    sh.getRange(1, 1, 1, headers.length).setValues([headers]);
+  }
+
+  return sh;
+}
+
+function bookingHeaders() {
+  return [
+    "Submitted At",
+    "Tour Title",
+    "Tour Page",
+    "Rider Type",
+    "Own Bike",
+    "Primary Name",
+    "Primary Age",
+    "Primary Location",
+    "Primary Email",
+    "Primary Phone",
+    "Secondary Name",
+    "Secondary Age",
+    "Secondary Location",
+    "Secondary Email",
+    "Secondary Phone",
+    "Same As Person1",
+    "Tour Date",
+    "Tour Time",
+    "Adults",
+    "Children",
+    "Total Amount",
+    "Raw Payload JSON"
+  ];
+}
+
+function interestHeaders() {
+  return [
+    "Submitted At",
+    "Expedition",
+    "Name",
+    "Email",
+    "Mobile",
+    "Location",
+    "Source Page",
+    "Raw Payload JSON"
+  ];
+}
+
+function enquiryHeaders() {
+  return [
+    "Submitted At",
+    "Name",
+    "Email",
+    "Phone",
+    "Interest",
+    "Message",
+    "Source Page",
+    "Raw Payload JSON"
+  ];
+}
+
+function firstValue(obj, keys) {
+  for (let i = 0; i < keys.length; i++) {
+    const v = obj[keys[i]];
+    if (v !== undefined && v !== null && String(v).trim() !== "") return String(v).trim();
+  }
+  return "";
+}
+
+function normalizeBoolean(v) {
+  if (v === true || v === "true" || v === "on" || v === 1 || v === "1") return "true";
+  return "false";
+}
+
+function formatDateTime(d) {
+  return Utilities.formatDate(d, TIMEZONE, "yyyy-MM-dd HH:mm:ss");
+}
+
+function safeJson(obj) {
+  try {
+    return JSON.stringify(obj);
+  } catch (_) {
+    return "";
+  }
+}
+
+function shouldSendEmail(data) {
+  const val = String(data.send_email == null ? "" : data.send_email).toLowerCase().trim();
+  if (!val) return true;
+  if (val === "false" || val === "0" || val === "no") return false;
+  return true;
+}
+
+function safeSendEmail(subject, htmlBody, data) {
+  if (!shouldSendEmail(data || {})) {
+    return { ok: true, skipped: true, reason: "send_email=false" };
+  }
+
+  try {
+    sendEmail(subject, htmlBody);
+    return { ok: true, skipped: false };
+  } catch (err) {
+    const msg = String(err && err.stack ? err.stack : err);
+    console.error("EMAIL_ERROR", msg);
+    return { ok: false, skipped: false, error: msg };
+  }
+}
+
+function sendEmail(subject, htmlBody) {
+  const options = {
+    htmlBody: htmlBody,
+    name: "TF Globe Trek Leads"
+  };
+
+  if (EMAIL_CC && String(EMAIL_CC).trim()) options.cc = EMAIL_CC;
+  GmailApp.sendEmail(EMAIL_TO, subject, "HTML only email. Please view in HTML.", options);
+}
+
+function rowHtml(label, value) {
+  return "<tr><td style='padding:8px;border:1px solid #ddd;font-weight:600;'>" + esc(label) +
+         "</td><td style='padding:8px;border:1px solid #ddd;'>" + esc(value || "") + "</td></tr>";
+}
+
+function bookingEmailHtml(d) {
+  return ""
+    + "<h2 style='margin-bottom:12px;'>New booking lead received</h2>"
+    + "<table style='border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;'>"
+    + rowHtml("Tour", d.tourTitle)
+    + rowHtml("Tour Page", d.tourPage)
+    + rowHtml("Rider Type", d.riderType)
+    + rowHtml("Own Bike", d.ownBike)
+    + rowHtml("Primary Name", d.primaryName)
+    + rowHtml("Primary Age", d.primaryAge)
+    + rowHtml("Primary Location", d.primaryLocation)
+    + rowHtml("Primary Email", d.primaryEmail)
+    + rowHtml("Primary Phone", d.primaryPhone)
+    + rowHtml("Secondary Name", d.secondaryName)
+    + rowHtml("Secondary Age", d.secondaryAge)
+    + rowHtml("Secondary Location", d.secondaryLocation)
+    + rowHtml("Secondary Email", d.secondaryEmail)
+    + rowHtml("Secondary Phone", d.secondaryPhone)
+    + rowHtml("Tour Date", d.tourDate)
+    + rowHtml("Tour Time", d.tourTime)
+    + rowHtml("Adults", d.adults)
+    + rowHtml("Children", d.children)
+    + rowHtml("Total Amount", d.totalAmount)
+    + rowHtml("Submitted At", d.submittedAt)
+    + "</table>";
+}
+
+function interestEmailHtml(d) {
+  return ""
+    + "<h2 style='margin-bottom:12px;'>New register interest lead</h2>"
+    + "<table style='border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;'>"
+    + rowHtml("Expedition", d.expedition)
+    + rowHtml("Name", d.name)
+    + rowHtml("Email", d.email)
+    + rowHtml("Mobile", d.mobile)
+    + rowHtml("Location", d.location)
+    + rowHtml("Source Page", d.sourcePage)
+    + rowHtml("Submitted At", d.submittedAt)
+    + "</table>";
+}
+
+function enquiryEmailHtml(d) {
+  return ""
+    + "<h2 style='margin-bottom:12px;'>New contact enquiry received</h2>"
+    + "<table style='border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;'>"
+    + rowHtml("Name", d.name)
+    + rowHtml("Email", d.email)
+    + rowHtml("Phone", d.phone)
+    + rowHtml("Interest", d.interest)
+    + rowHtml("Message", d.message)
+    + rowHtml("Source Page", d.sourcePage)
+    + rowHtml("Submitted At", d.submittedAt)
+    + "</table>";
+}
+
+function esc(v) {
+  return String(v == null ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function jsonResponse(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/***** OPTIONAL MANUAL TEST *****/
+function testEmailOnly() {
+  const result = safeSendEmail(
+    "Test email from Apps Script",
+    "<b>Email pipeline works</b><br><br>Time: " + formatDateTime(new Date()),
+    { send_email: true }
+  );
+  Logger.log(result);
+}
