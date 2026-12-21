@@ -14,8 +14,8 @@
   gtag('config', 'G-8DXQZ4XKJK');
 </script>
     <meta charset="utf-8">
-    <title>South India Expedition | IBEXMOTO</title>
-    <link rel="canonical" href="https://ibexmoto.com/tours/south-india">
+    <title>Java Expedition | IBEXMOTO</title>
+    <link rel="canonical" href="https://ibexmoto.com/tours/java-expedition">
 <meta name="robots" content="index,follow">
     <meta name="author" content="Ebenezarkanmani">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,7 +28,7 @@
             }
         }
     </script>
-    <meta name="description" content="Book the South India expedition through Tamil Nadu, Karnataka, and Kerala, February 25 to March 11, 2027.">
+    <meta name="description" content="Explore the Java Expedition with IBEXMOTO.">
     <!-- Font -->
     <link rel="preload" as="style" href="fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="fonts/font-icons.css" onload="this.onload=null;this.rel='stylesheet'">
@@ -36,13 +36,13 @@
     <link rel="preload" as="style" href="css/boostrap.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="css/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="css/animate.css" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" as="style" href="css/style.css?v=20261105-4" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="css/style.css?v=20261221-2" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
     <noscript><link rel="stylesheet" href="fonts/font-icons.css"></noscript>
     <noscript><link rel="stylesheet" href="css/boostrap.css"></noscript>
     <noscript><link rel="stylesheet" href="css/swiper-bundle.min.css"></noscript>
     <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
-    <noscript><link rel="stylesheet" href="css/style.css?v=20261105-4"></noscript>
+    <noscript><link rel="stylesheet" href="css/style.css?v=20261221-2"></noscript>
     <style>
         .property-calendar .wg-calendar.calendar-compact {
             max-width: none;
@@ -148,12 +148,6 @@
             .property-calendar .box-head-calendar {
                 width: 100% !important;
                 max-width: 100% !important;
-                overflow-x: hidden !important;
-            }
-
-            .box-property-detail.property-calendar {
-                padding-left: 8px !important;
-                padding-right: 8px !important;
                 overflow-x: hidden !important;
             }
 
@@ -490,6 +484,60 @@
             max-width: 58%;
         }
 
+        #tourInfoCard {
+            position: relative;
+        }
+
+        #tourInfoCard.showing-video > .form-topic,
+        #tourInfoCard.showing-video > .info-list {
+            visibility: hidden;
+        }
+
+        #tourInfoVideo {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            border-radius: inherit;
+        }
+
+        #tourInfoVideo video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #tourInfoVideoFallback {
+            position: absolute;
+            right: 12px;
+            bottom: 48px;
+            left: 12px;
+            padding: 8px;
+            border-radius: 4px;
+            color: #fff;
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        #tourInfoVideoRetry {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        #tourInfoVideoStatus {
+            color: inherit;
+        }
+
+        @media (max-width: 1199px) {
+            .tour-plan-item > #tourInfoVideo {
+                position: relative;
+                inset: auto;
+                width: 100%;
+                height: var(--tour-info-card-height);
+                margin-top: 16px;
+                border-radius: 16px;
+            }
+        }
+
         .terms-complete-btn {
             --terms-progress: 0%;
             margin-top: 0;
@@ -564,6 +612,34 @@
                 display: none !important;
             }
         }
+
+        .java-route-choice legend {
+            float: none;
+            width: auto;
+        }
+
+        .java-route-choice input[type="radio"] {
+            accent-color: var(--primary-color);
+            margin-right: 8px;
+            vertical-align: top;
+            margin-top: 5px;
+        }
+
+        .java-route-choice label {
+            display: inline-block;
+            width: calc(100% - 32px);
+            margin: 0 0 16px;
+            cursor: pointer;
+        }
+
+        .java-route-choice .tour-plan-list {
+            margin-top: 24px;
+        }
+
+        #java-batch-1:checked ~ #java-route-2,
+        #java-batch-2:checked ~ #java-route-1 {
+            display: none;
+        }
     </style>
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="146x122" href="images/logo/logo-146.png?v=20260719-1">
@@ -571,11 +647,133 @@
     <link rel="apple-touch-icon" href="images/logo/logo-146.png?v=20260719-1">
 </head>
 <script>
-const selectedTourStart = new Date(2027, 1, 25);
-const selectedTourEnd = new Date(2027, 2, 11);
-const calendarYear = selectedTourStart.getFullYear();
-const allowedMonths = [selectedTourStart.getMonth(), selectedTourEnd.getMonth()];
+let selectedTourStart;
+let selectedTourEnd;
+let calendarYear;
+let allowedMonths = [];
 let activeMonthPointer = 0;
+
+function getJavaBatchDateRange() {
+    const batch = document.querySelector('input[name="java-route"]:checked');
+    return {
+        start: new Date(`${batch.dataset.start}T00:00:00`),
+        end: new Date(`${batch.dataset.end}T00:00:00`)
+    };
+}
+
+function updateSelectedBatchCalendar() {
+    const range = getJavaBatchDateRange();
+    selectedTourStart = range.start;
+    selectedTourEnd = range.end;
+    calendarYear = selectedTourStart.getFullYear();
+    allowedMonths = [...new Set([selectedTourStart.getMonth(), selectedTourEnd.getMonth()])];
+    activeMonthPointer = 0;
+    renderLimitedCalendar();
+}
+
+function initJavaItineraryVideo() {
+    const card = document.getElementById("tourInfoCard");
+    const videoContainer = document.getElementById("tourInfoVideo");
+    const video = document.getElementById("tourInfoVideoPlayer");
+    const fallback = document.getElementById("tourInfoVideoFallback");
+    const status = document.getElementById("tourInfoVideoStatus");
+    const retry = document.getElementById("tourInfoVideoRetry");
+    if (!card || !videoContainer || !video || !fallback || !status || !retry) return;
+
+    const panels = document.querySelectorAll(".java-route-choice .plan-content");
+    const expandedDays = new Set([...panels].filter((panel) => panel.classList.contains("show")));
+    let playbackAttempt = 0;
+
+    function preferredVideoSource() {
+        return window.matchMedia("(max-width: 991px)").matches
+            ? video.dataset.mobileSrc
+            : video.dataset.desktopSrc;
+    }
+
+    function playVideo() {
+        const source = preferredVideoSource();
+        if (video.getAttribute("src") !== source) {
+            video.setAttribute("src", source);
+            video.load();
+        }
+        fallback.hidden = true;
+        const attempt = ++playbackAttempt;
+        const playback = video.play();
+        if (playback) {
+            playback.catch((error) => {
+                if (attempt === playbackAttempt && !videoContainer.hidden && error.name !== "AbortError") {
+                    status.textContent = video.error
+                        ? "The expedition video could not be loaded."
+                        : "Video could not play automatically.";
+                    retry.hidden = Boolean(video.error);
+                    fallback.hidden = false;
+                    console.warn("Unable to play expedition video:", error);
+                }
+            });
+        }
+    }
+
+    function updateVideo() {
+        const selectedBatch = document.querySelector('input[name="java-route"]:checked');
+        const selectedRoute = document.getElementById(`java-route-${selectedBatch.value.slice(-1)}`);
+        const selectedPanel = [...expandedDays].find((panel) => selectedRoute.contains(panel));
+        const desktop = window.matchMedia("(min-width: 1200px)").matches;
+        card.classList.toggle("showing-video", Boolean(selectedPanel) && desktop);
+        if (selectedPanel) {
+            let moved = false;
+            if (desktop && videoContainer.parentElement !== card) {
+                card.appendChild(videoContainer);
+                moved = true;
+            } else if (!desktop && selectedPanel.nextElementSibling !== videoContainer) {
+                selectedPanel.insertAdjacentElement("afterend", videoContainer);
+                moved = true;
+            }
+            if (!desktop) {
+                videoContainer.style.setProperty("--tour-info-card-height", `${card.offsetHeight}px`);
+            }
+            const wasHidden = videoContainer.hidden;
+            videoContainer.hidden = false;
+            if (wasHidden || moved) playVideo();
+        } else if (!videoContainer.hidden) {
+            playbackAttempt += 1;
+            video.pause();
+            videoContainer.hidden = true;
+        }
+    }
+
+    panels.forEach((panel) => {
+        panel.addEventListener("show.bs.collapse", () => {
+            expandedDays.add(panel);
+            updateVideo();
+        });
+        panel.addEventListener("hide.bs.collapse", () => {
+            expandedDays.delete(panel);
+            updateVideo();
+        });
+    });
+    document.querySelectorAll('input[name="java-route"]').forEach((batch) => {
+        batch.addEventListener("change", updateVideo);
+    });
+    retry.addEventListener("click", playVideo);
+    video.addEventListener("playing", () => { fallback.hidden = true; });
+    video.addEventListener("error", () => {
+        status.textContent = "The expedition video could not be loaded.";
+        retry.hidden = true;
+        fallback.hidden = false;
+    });
+    window.addEventListener("resize", () => {
+        updateVideo();
+        if (!videoContainer.hidden && video.getAttribute("src") !== preferredVideoSource()) playVideo();
+    });
+    if (window.ResizeObserver) {
+        new window.ResizeObserver(() => {
+            if (!videoContainer.hidden && !window.matchMedia("(min-width: 1200px)").matches) {
+                videoContainer.style.setProperty("--tour-info-card-height", `${card.offsetHeight}px`);
+            }
+        }).observe(card);
+    }
+    updateVideo();
+}
 
 function isMobileCalendarView() {
     return window.matchMedia("(max-width: 767px)").matches;
@@ -598,18 +796,18 @@ function syncTourInfoPlacement() {
 }
 
 function syncTourSectionPlacement() {
-    const calendarSection = document.querySelector(".property-calendar");
+    const exclusionsSection = document.getElementById("java-exclusions");
     const mapSection = document.getElementById("tour-map");
     const faqSection = document.querySelector(".property-faqs");
     const bookingSection = document.querySelector(".booking-form");
     const infoForm = document.getElementById("tourInfoCard");
 
-    if (!calendarSection || !faqSection || !mapSection || !bookingSection || !infoForm) {
+    if (!exclusionsSection || !faqSection || !mapSection || !bookingSection || !infoForm) {
         return;
     }
 
     if (window.innerWidth < 1200) {
-        calendarSection.insertAdjacentElement("afterend", bookingSection);
+        exclusionsSection.insertAdjacentElement("afterend", bookingSection);
         bookingSection.insertAdjacentElement("afterend", mapSection);
         mapSection.insertAdjacentElement("afterend", faqSection);
     } else {
@@ -640,7 +838,7 @@ function renderLimitedCalendar() {
     const daysGrid = document.getElementById("daysGridCustom");
     const monthYear = document.getElementById("monthYearCustom");
 
-    if (!daysGrid || !monthYear) {
+    if (!daysGrid || !monthYear || !selectedTourStart) {
         return;
     }
 
@@ -746,14 +944,17 @@ window.nextLimitedMonth = function () {
 };
 
 document.addEventListener("DOMContentLoaded", function () {
-    renderLimitedCalendar();
+    document.querySelectorAll('input[name="java-route"]').forEach(function (batch) {
+        batch.addEventListener("change", updateSelectedBatchCalendar);
+    });
+    updateSelectedBatchCalendar();
+    initJavaItineraryVideo();
     syncTourInfoPlacement();
     syncTourSectionPlacement();
 });
 
 window.addEventListener("load", function () {
-    activeMonthPointer = 0;
-    renderLimitedCalendar();
+    updateSelectedBatchCalendar();
     setTimeout(renderLimitedCalendar, 80);
     syncTourInfoPlacement();
     syncTourSectionPlacement();
@@ -1262,7 +1463,9 @@ function openTermsModal() {
                 <div class="col-md-12">
                     <div class="box-info mb-16 wow animate__animated animate__fadeInUp" data-wow-duration="1s"
                         data-wow-delay="0.2s">
-                        <h1 class="font-semibold tour-title-value">No Value</h1>
+                        <h1 class="font-semibold">Java Expedition | Ride Beyond the Ordinary</h1>
+                        <p class="subtitle mt-3">Discover the wild heart of Indonesia on an unforgettable motorcycle expedition across Java and Bali. Ride through volcanic landscapes, winding mountain roads, lush jungles, and breathtaking coastlines. Witness the magical sunrise at Mount Bromo, explore the blue flames of Mount Ijen, chase spectacular waterfalls, and discover ancient temples.</p>
+                        <p class="subtitle mt-3"><strong>11 Days. Two Wheels. Endless Adventures.</strong></p>
                         <div class="meta mt-6">
                             <div class="inner-left">
                                 <div class="rate">
@@ -1336,6 +1539,7 @@ function openTermsModal() {
                             <div class="sw-pagination sw-pagination-topchose text-center"></div>
                         </div>
                     </div>
+                    <p class="subtitle mt-3">Images are illustrative and will be updated for the Java expedition.</p>
                 </div>
             </div>
         </div>
@@ -1350,192 +1554,269 @@ function openTermsModal() {
                     <div class="box-property-detail property-description wow animate__animated animate__fadeInUp" style="opacity: 1; visibility: visible;"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">Tour Overview</div>
-                        <p class="subtitle mb-6">
-                            Embark on an extraordinary 10-day motorcycle expedition through the 
-                            most remote and breathtaking regions of Ladakh. This carefully crafted 
-                            adventure takes you beyond the popular tourist routes and into 
-                            high-altitude borderlands, hidden valleys, pristine lakes, and some of 
-                            the world's highest motorable roads.
-                        </p>
-                        <p class="subtitle mb-6">
-                            Whether you're seeking adventure, a reset from the daily grind, or 
-                            memories that will last a lifetime, this expedition delivers an 
-                            unforgettable experience for riders who believe life is best lived beyond the 
-                            ordinary.
-                        </p>
                         <p class="subtitle">
-                            With professional support, carefully planned logistics, 
-                            and unforgettable routes, this is more than a motorcycle tour—it's 
-                            a journey into the heart of Ladakh's wild frontier.
+                            Each 11-day expedition travels between Bali and Yogyakarta, with motorcycle and support vehicle, twin-sharing accommodation, and a tour leader.
                         </p>
                     </div>
                     <div id="tourInfoOverviewAnchor"></div>
                     <div class="box-property-detail property-schedule wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">Tour Plan</div>
-                        <div class="wg-tour-plan">
-                            <ul class="tour-plan-list" id="tour-plan">
+                        <fieldset class="java-route-choice wg-tour-plan">
+                            <legend class="h4 mb-3">Which Java Adventure Will You Choose?</legend>
+                            <p class="subtitle mb-3">Choose your preferred expedition route and get ready for an unforgettable ride!</p>
+                            <input type="radio" name="java-route" id="java-batch-1" value="batch-1" data-start="2027-04-01" data-end="2027-04-11" checked>
+                            <label for="java-batch-1">&#x1F30B; <strong>Batch 1: Bali &rarr; Yogyakarta</strong> | East to West (Apr 1 - 11, 2027)</label>
+                            <input type="radio" name="java-route" id="java-batch-2" value="batch-2" data-start="2027-04-12" data-end="2027-04-22">
+                            <label for="java-batch-2">&#x1F334; <strong>Batch 2: Yogyakarta &rarr; Bali</strong> | West to East (Apr 12 - 22, 2027)</label>
+                            <div class="property-calendar">
+                                <div class="wg-calendar calendar-compact">
+                                    <div class="box-head-calendar">
+                                        <button type="button" class="nav-btn" id="prevMonthBtn" onclick="prevLimitedMonth()" aria-label="Previous month">
+                                            <i class="icon icon-CaretLeft"></i>
+                                        </button>
+                                        <div id="monthYearCustom" class="h4">No Value</div>
+                                        <button type="button" class="nav-btn" id="nextMonthBtn" onclick="nextLimitedMonth()" aria-label="Next month">
+                                            <i class="icon icon-CaretRight"></i>
+                                        </button>
+                                    </div>
+                                    <div class="weekdays">
+                                        <div class="weekday">S</div>
+                                        <div class="weekday">M</div>
+                                        <div class="weekday">T</div>
+                                        <div class="weekday">W</div>
+                                        <div class="weekday">T</div>
+                                        <div class="weekday">F</div>
+                                        <div class="weekday">S</div>
+                                    </div>
+                                    <div class="days-grid" id="daysGridCustom"></div>
+                                </div>
+                            </div>
+                            <ul class="tour-plan-list" id="java-route-1" aria-label="Batch 1 itinerary">
                                 <li class="tour-plan-item">
-                                    <a href="#day-1" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-1" aria-expanded="false" aria-controls="day-1">
+                                    <a href="#batch-1-day-1" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-1" aria-expanded="false" aria-controls="batch-1-day-1">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 1: Arrival in Leh</div>
+                                        <div class="title-plan h5">Day 1: Arrival in Denpasar (DPS)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-1" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                                                                     Arrive in Leh and check in to your hotel. Spend the afternoon relaxing and acclimatizing to the high altitude. Enjoy an overnight stay in Leh.
-                                            <!-- <strong>Meals:</strong> Dinner<br>
-                                            <strong>Stay:</strong> Hotel, Leh<br>
-                                            <strong>Fuel:</strong> Leh -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-1" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Airport pickup, motorcycle handover, IDP and gear check, luggage loading and welcome briefing.<br><strong>Overnight:</strong> Bali (Canggu / Denpasar)</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-2" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-2" aria-expanded="false" aria-controls="day-2">
+                                    <a href="#batch-1-day-2" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-2" aria-expanded="false" aria-controls="batch-1-day-2">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 2: Explore Leh & Acclimatization Ride (60 km)</div>
+                                        <div class="title-plan h5">Day 2: Denpasar to Ketapang to Mount Ijen (~150 km + 1-hour ferry)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-2" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                          Explore Leh and nearby attractions including Shanti Stupa, Leh Palace, Leh Market, Gurudwara Pathar Sahib, Magnetic Hill, and Sangam, while continuing acclimatization. Attend the rider briefing and complete final preparations for the expedition.
-<br>                                            <!-- <strong>Meals:</strong> Breakfast, Lunch & Dinner<br>
-                                            <strong>Stay:</strong> Hotel, Leh<br>
-                                            <strong>Fuel:</strong> Leh -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-2" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Ride along the West Bali coast to Gilimanuk, cross by ferry to Ketapang and continue to Banyuwangi.<br><strong>Overnight:</strong> Banyuwangi (Mount Ijen)</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-3" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-3" aria-expanded="false" aria-controls="day-3">
+                                    <a href="#batch-1-day-3" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-3" aria-expanded="false" aria-controls="batch-1-day-3">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 3: Leh - Tso Moriri (230 km)</div>
+                                        <div class="title-plan h5">Day 3: Mount Ijen rest and Blue Fire trek (~65 km round trip)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-3" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            Ride through Tanglang La, Tso Kar, Kyagar La, Pologongka La and Kyagar Tso before reaching Tso Moriri in Karzok.<br>
-                                            <!-- <strong>Meals:</strong> Breakfast at Leh, Lunch at Pang, Dinner at Karzok<br>
-                                            <strong>Stay:</strong> Homestay, Tso Moriri (Karzok)<br>
-                                            <strong>Fuel:</strong> Leh -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-3" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Depart at 1:00 AM for the Blue Fire and crater lake trek; return by 10:00 AM and rest for the afternoon.<br><strong>Overnight:</strong> Banyuwangi (Mount Ijen)</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-4" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-4" aria-expanded="false" aria-controls="day-4">
+                                    <a href="#batch-1-day-4" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-4" aria-expanded="false" aria-controls="batch-1-day-4">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 4: Tso Moriri - Hanle (170 km)</div>
+                                        <div class="title-plan h5">Day 4: Mount Ijen to Madakaripura to Mount Bromo (~200 km)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-4" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            Ride through Charchagan La, Chumur, Salsal La, Ryul Tso and Chilling Tso before arriving at Hanle. Evening stargazing under one of the clearest skies in the world.<br>
-                                            <!-- <strong>Meals:</strong> Breakfast at Karzok, Lunch on the way, Dinner at Hanle<br>
-                                            <strong>Stay:</strong> Homestay, Hanle<br>
-                                            <strong>Fuel:</strong> Nyoma Pump / Extra Fuel -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-4" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Ride west along the Java coast, hike at Madakaripura Waterfall and climb to the Bromo caldera rim.<br><strong>Overnight:</strong> Mount Bromo (Cemoro Lawang / Tosari)</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-5" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-5" aria-expanded="false" aria-controls="day-5">
+                                    <a href="#batch-1-day-5" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-5" aria-expanded="false" aria-controls="batch-1-day-5">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 5: Hanle - Koyul via Umling La (180 km)</div>
+                                        <div class="title-plan h5">Day 5: Mount Bromo rest and sunrise (local loop)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-5" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            Cross Gongma La, Ukdungle, Nerbole La and the legendary Umling La before riding through Demchok, Kardong and Koyul. A mix of road and challenging off-road terrain.<br>
-                                            <!-- <strong>Meals:</strong> Breakfast at Hanle, Lunch at Demchok, Dinner at Koyul<br>
-                                            <strong>Stay:</strong> Homestay, Koyul<br>
-                                            <strong>Fuel:</strong> Nyoma Pump / Extra Fuel -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-5" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Visit the sunrise viewpoint at 3:00 AM, ride across the Sea of Sand and trek to the crater, followed by afternoon rest.<br><strong>Overnight:</strong> Mount Bromo (Cemoro Lawang / Tosari)</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-6" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-6" aria-expanded="false" aria-controls="day-6">
+                                    <a href="#batch-1-day-6" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-6" aria-expanded="false" aria-controls="batch-1-day-6">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 6: Koyul - Pangong Tso (240 kms)</div>
+                                        <div class="title-plan h5">Day 6: Mount Bromo to Tumpak Sewu (~125 km)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-6" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                           Bypass the tourist routes and push your machine through the classified, high-altitude dirt tracks of Yaya Tso, Mirpal Tso, Kaksang La, and Thato La.<br>
-                                            <!-- <strong>Meals:</strong> Breakfast at Koyul, Lunch at Tsaga, Dinner at Pangong<br>
-                                            <strong>Stay:</strong> Homestay, Pangong Lake (Merak)<br>
-                                            <strong>Fuel:</strong> Nyoma Pump -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-6" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Descend via Lumajang to Pronojiwo, check in near the canyon gate and rest before the waterfall hike.<br><strong>Overnight:</strong> Pronojiwo (Tumpak Sewu)</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-7" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-7" aria-expanded="false" aria-controls="day-7">
+                                    <a href="#batch-1-day-7" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-7" aria-expanded="false" aria-controls="batch-1-day-7">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 7: Pangong Tso - Nubra Valley (200 km)</div>
+                                        <div class="title-plan h5">Day 7: Tumpak Sewu to Kapas Biru to Malang (~70 km)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-7" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            Follow the scenic Shyok route towards Nubra Valley and arrive at Hunder after a spectacular day through rugged Himalayan terrain.<br>
-                                            <!-- <strong>Meals:</strong> Breakfast at Pangong, Lunch at Agham, Dinner at Hunder<br>
-                                            <strong>Stay:</strong> Homestay, Nubra Valley (Hunder)<br>
-                                            <strong>Fuel:</strong> Tangtse Pump, Diskit Pump -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-7" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Begin the Tumpak Sewu and Goa Tetes canyon hike at 7:00 AM, visit Kapas Biru Waterfall and ride to Malang.<br><strong>Overnight:</strong> Malang</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-8" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-8" aria-expanded="false" aria-controls="day-8">
+                                    <a href="#batch-1-day-8" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-8" aria-expanded="false" aria-controls="batch-1-day-8">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 8: Nubra Valley - Thang (POK) - Nubra Valley (190 km)</div>
+                                        <div class="title-plan h5">Day 8: Malang to Banyu Tibo Cliff to Pacitan (~265 km)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-8" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            Visit Thang, one of India's westernmost villages overlooking the Line of Control, before returning to Nubra Valley.<br>
-                                            <!-- <strong>Meals:</strong> Breakfast at Hunder, Lunch at Thang, Dinner at Hunder<br>
-                                            <strong>Stay:</strong> Homestay, Nubra Valley (Hunder)<br>
-                                            <strong>Fuel:</strong> Diskit Pump -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-8" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Ride through southern East Java hills and watch the sunset at Banyu Tibo Cliff before reaching Pacitan.<br><strong>Overnight:</strong> Pacitan</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-9" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-9" aria-expanded="false" aria-controls="day-9">
+                                    <a href="#batch-1-day-9" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-9" aria-expanded="false" aria-controls="batch-1-day-9">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 9: Nubra Valley - Leh via Khardung La (130 km)</div>
+                                        <div class="title-plan h5">Day 9: Pacitan to Jomblang Cave to Yogyakarta (~125 km)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-9" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            Cross the iconic Khardung La, one of the world's highest motorable passes, on your journey back to Leh. En route, visit the historic Diskit Monastery and experience the breathtaking Hunder Sand Dunes in Nubra Valley. Arrive in Leh and celebrate the successful completion of an unforgettable Himalayan expedition<br>
-                                            <!-- <strong>Meals:</strong> Breakfast at Hunder, Lunch on the way, Dinner at Leh<br>
-                                            <strong>Stay:</strong> Hotel, Leh<br>
-                                            <strong>Fuel:</strong> Diskit Pump -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-9" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Depart at 6:00 AM for the 10:00 AM Heaven’s Light rappel at Jomblang Cave, then ride to Yogyakarta.<br><strong>Overnight:</strong> Yogyakarta</p>
                                     </div>
                                 </li>
-
                                 <li class="tour-plan-item">
-                                    <a href="#day-10" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#day-10" aria-expanded="false" aria-controls="day-10">
+                                    <a href="#batch-1-day-10" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-10" aria-expanded="false" aria-controls="batch-1-day-10">
                                         <i class="icon icon-check"></i>
-                                        <div class="title-plan h5">Day 10: Departure from Leh</div>
+                                        <div class="title-plan h5">Day 10: Yogyakarta tour (~110 km)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="day-10" data-bs-parent="#tour-plan">
-                                        <p class="plan-answer subtitle">
-                                            After breakfast, transfer to Leh Airport and bid farewell to the Himalayas with memories of an epic adventure.<br>
-                                            <!-- <strong>Meals:</strong> Breakfast<br>
-                                            <strong>Stay:</strong> Checkout<br>
-                                            <strong>Departure:</strong> Leh Airport -->
-                                        </p>
+                                    <div class="plan-content collapse" id="batch-1-day-10" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Ride a luggage-free temple loop to Borobudur for the 8:30 AM structure climb and Prambanan for sunset; enjoy the farewell dinner.<br><strong>Overnight:</strong> Yogyakarta</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-1-day-11" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-1-day-11" aria-expanded="false" aria-controls="batch-1-day-11">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 11: Departure from Yogyakarta (YIA) and fleet servicing</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-1-day-11" data-bs-parent="#java-route-1">
+                                        <p class="plan-answer subtitle">Batch 1 riders depart from Yogyakarta International Airport while the crew services the motorcycles and support van.<br><strong>Overnight:</strong> Yogyakarta (crew only)</p>
                                     </div>
                                 </li>
                             </ul>
-                        </div>
+                            <ul class="tour-plan-list" id="java-route-2" aria-label="Batch 2 itinerary">
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-1" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-1" aria-expanded="false" aria-controls="batch-2-day-1">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 1: Arrival in Yogyakarta (YIA)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-1" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Arrive at Yogyakarta International Airport, collect the serviced motorcycles, load the support van and attend the safety and IDP briefing.<br><strong>Overnight:</strong> Yogyakarta</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-2" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-2" aria-expanded="false" aria-controls="batch-2-day-2">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 2: Yogyakarta tour (~110 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-2" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Ride a luggage-free shakedown loop to Borobudur for the 8:30 AM structure climb and Prambanan for sunset.<br><strong>Overnight:</strong> Yogyakarta</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-3" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-3" aria-expanded="false" aria-controls="batch-2-day-3">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 3: Yogyakarta to Jomblang to Banyu Tibo to Pacitan (~125 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-3" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Depart at 7:00 AM for the 10:00 AM Jomblang rappel, then ride through the southern hills to Banyu Tibo Cliff and Pacitan.<br><strong>Overnight:</strong> Pacitan</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-4" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-4" aria-expanded="false" aria-controls="batch-2-day-4">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 4: Pacitan to Malang (~250 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-4" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Spend the day riding inland across East Java to Malang, with an evening for recovery.<br><strong>Overnight:</strong> Malang</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-5" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-5" aria-expanded="false" aria-controls="batch-2-day-5">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 5: Malang to Kapas Biru to Tumpak Sewu (~70 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-5" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Enjoy a relaxed morning in Malang, visit Kapas Biru Waterfall and stay near the Tumpak Sewu gate.<br><strong>Overnight:</strong> Pronojiwo (Tumpak Sewu)</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-6" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-6" aria-expanded="false" aria-controls="batch-2-day-6">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 6: Tumpak Sewu to Mount Bromo (~125 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-6" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Start the Tumpak Sewu and Goa Tetes hike at 7:00 AM; after lunch, climb the mountain roads to the Bromo caldera rim.<br><strong>Overnight:</strong> Mount Bromo (Cemoro Lawang / Tosari)</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-7" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-7" aria-expanded="false" aria-controls="batch-2-day-7">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 7: Mount Bromo rest and sunrise (local loop)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-7" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Visit the sunrise viewpoint at 3:00 AM, ride across the Sea of Sand and trek to the crater, followed by afternoon rest.<br><strong>Overnight:</strong> Mount Bromo (Cemoro Lawang / Tosari)</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-8" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-8" aria-expanded="false" aria-controls="batch-2-day-8">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 8: Mount Bromo to Madakaripura to Mount Ijen (~200 km)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-8" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Depart by 7:30 AM for Madakaripura Waterfall, then ride to Banyuwangi.<br><strong>Overnight:</strong> Banyuwangi (Mount Ijen)</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-9" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-9" aria-expanded="false" aria-controls="batch-2-day-9">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 9: Mount Ijen rest and Blue Fire trek (~65 km round trip)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-9" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Depart at 1:00 AM for the Blue Fire and crater lake trek; return by 10:00 AM and rest for the afternoon.<br><strong>Overnight:</strong> Banyuwangi (Mount Ijen)</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-10" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-10" aria-expanded="false" aria-controls="batch-2-day-10">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 10: Mount Ijen to Ketapang ferry to Denpasar (~150 km + 1-hour ferry)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-10" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Take the morning ferry to Gilimanuk, ride through West Bali, return the motorcycles and van, and enjoy the farewell dinner.<br><strong>Overnight:</strong> Bali (Canggu / Denpasar)</p>
+                                    </div>
+                                </li>
+                                <li class="tour-plan-item">
+                                    <a href="#batch-2-day-11" class="plan-topic collapsed" data-bs-toggle="collapse" data-bs-target="#batch-2-day-11" aria-expanded="false" aria-controls="batch-2-day-11">
+                                        <i class="icon icon-check"></i>
+                                        <div class="title-plan h5">Day 11: Departure from Denpasar (DPS)</div>
+                                        <i class="icon icon-CaretDown"></i>
+                                    </a>
+                                    <div class="plan-content collapse" id="batch-2-day-11" data-bs-parent="#java-route-2">
+                                        <p class="plan-answer subtitle">Batch 2 riders and crew depart from Denpasar Airport.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </fieldset>
                     </div>
                     <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp"
                         data-wow-duration="1s" data-wow-delay="0.2s">
@@ -1545,15 +1826,11 @@ function openTermsModal() {
                                 <ul class="feature-list">
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle"><strong>The Machine:</strong> A fully serviced RE Himalayan 411cc.</span>
+                                        <span class="subtitle"><strong>The Machine:</strong> Honda CRF150L motorcycle rental and bike insurance.</span>
                                     </li>
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle"><strong>Mission Fuel:</strong> All petrol required for the expedition circuit.</span>
-                                    </li>
-                                    <li class="feature-item">
-                                        <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle"><strong>Tactical Gear:</strong> Riding jackets and helmets.</span>
+                                        <span class="subtitle"><strong>Mission Fuel:</strong> Motorcycle fuel and the Java-Bali ferry.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -1561,11 +1838,11 @@ function openTermsModal() {
                                 <ul class="feature-list">
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle"><strong>Classified Permits:</strong> All restricted inner line permits secured.</span>
+                                        <span class="subtitle"><strong>Permits and Guides:</strong> Expedition permits, temples and local guides.</span>
                                     </li>
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle"><strong>Base camps:</strong> hotels &amp; homestays (triple sharing, double sharing).</span>
+                                        <span class="subtitle"><strong>Base camps:</strong> 10 nights in 3-star and 4-star hotels or resorts on a twin-sharing basis.</span>
                                     </li>
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
@@ -1581,13 +1858,13 @@ function openTermsModal() {
                                     </li>
                                     <li class="feature-item">
                                         <img loading="lazy" decoding="async" src="images/icons/check-box.svg" alt="icon" class="icon">
-                                        <span class="subtitle"><strong>Tactical Support:</strong> Expert tour marshal, first aid, and emergency oxygen.</span>
+                                        <span class="subtitle"><strong>Expedition Crew:</strong> A tour leader and photographer or cinematographer.</span>
                                     </li>
                                 </ul>
                             </div>
                         </div>
                     </div>
-                    <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp"
+                    <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp" id="java-exclusions"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">What is Excluded: Rider Responsibility</div>
                         <div class="wrap-feature tf-grid-layout gap-30 tf-col-3 md-col-2 sm-col-1">
@@ -1595,11 +1872,11 @@ function openTermsModal() {
                                 <ul class="feature-list">
                                     <li class="feature-item">
                                         <i class="icon icon-X"></i>
-                                        <span class="subtitle"><strong>Transit to Basecamp:</strong> Flights, trains, or any transportation to reach Leh.</span>
+                                        <span class="subtitle"><strong>Flights and Visa:</strong> International flights and the Indonesia e-VoA.</span>
                                     </li>
                                     <li class="feature-item">
                                         <i class="icon icon-X"></i>
-                                        <span class="subtitle"><strong>Medical Insurance:</strong> Personal health, travel, and medical evacuation insurance.</span>
+                                        <span class="subtitle"><strong>Personal Insurance:</strong> Personal riding and travel insurance.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -1607,11 +1884,11 @@ function openTermsModal() {
                                 <ul class="feature-list">
                                     <li class="feature-item">
                                         <i class="icon icon-X"></i>
-                                        <span class="subtitle"><strong>Machine Damage:</strong> Spare part costs for any physical damage to the motorcycle.</span>
+                                        <span class="subtitle"><strong>Bike Deposit:</strong> A refundable motorcycle damage deposit.</span>
                                     </li>
                                     <li class="feature-item">
                                         <i class="icon icon-X"></i>
-                                        <span class="subtitle"><strong>Personal Expenses:</strong> Entry fees for local monuments or monasteries.</span>
+                                        <span class="subtitle"><strong>Daily Lunches:</strong> Lunches are paid for separately by riders.</span>
                                     </li>
                                 </ul>
                             </div>
@@ -1625,37 +1902,12 @@ function openTermsModal() {
                             </div>
                         </div>
                     </div>
-                    <div class="box-property-detail property-calendar wow animate__animated animate__fadeInUp"
-                        data-wow-duration="1s" data-wow-delay="0.2s">
-                        <div class="property-topic mb-6 h3">Calendar</div>
-                        <div class="wg-calendar calendar-compact">
-                            <div class="box-head-calendar">
-                                <button type="button" class="nav-btn" id="prevMonthBtn" onclick="prevLimitedMonth()" aria-label="Previous month">
-                                    <i class="icon icon-CaretLeft"></i>
-                                </button>
-                                <div id="monthYearCustom" class="h4">No Value</div>
-                                <button type="button" class="nav-btn" id="nextMonthBtn" onclick="nextLimitedMonth()" aria-label="Next month">
-                                    <i class="icon icon-CaretRight"></i>
-                                </button>
-                            </div>
-                            <div class="weekdays">
-                                <div class="weekday">S</div>
-                                <div class="weekday">M</div>
-                                <div class="weekday">T</div>
-                                <div class="weekday">W</div>
-                                <div class="weekday">T</div>
-                                <div class="weekday">F</div>
-                                <div class="weekday">S</div>
-                            </div>
-                            <div class="days-grid" id="daysGridCustom"></div>
-                        </div>
-                    </div>
                     <div class="box-property-detail property-map wow animate__animated animate__fadeInUp" id="tour-map"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">Tour Map</div>
                         <div class="location-top mb-6">
                             <div class="location-title h5">
-                                Explore Majestic Rivers and Waterways
+                                Explore Java and Bali
                             </div>
                             <div class="location-meta">
                                 <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
@@ -1665,9 +1917,9 @@ function openTermsModal() {
                         <div class="flat-map">
                             <div class="map " >
                                 <iframe loading="lazy"
-                                    src="https://www.google.com/maps/d/u/1/embed?mid=1OtThdtReFudk_uyiGU7S8hae9njCYWw&ehbc=2E312F"
-                                    title="Ladakh tour map"
-                                    aria-label="Ladakh tour map">
+                                    src="https://maps.google.com/maps?q=Java%20Indonesia&amp;output=embed"
+                                    title="Map of Java, Indonesia"
+                                    aria-label="Map of Java, Indonesia">
                                 </iframe>
                             </div>
                         </div>
@@ -1680,7 +1932,7 @@ function openTermsModal() {
                             <div id="tourInfoSidebarAnchor"></div>
                             <div class="tf-form-book info-form" id="tourInfoCard">
                                 <div class="form-topic h3">Tour Information</div>
-                                <ul class="info-list">
+                                <ul class="info-list" id="tourInfoDetails">
                                     <li class="info-item">
                                         <span class="subtitle label">Max Guest:</span>
                                         <div class="value h5 max-guest-value">N/A</div>
@@ -1695,7 +1947,7 @@ function openTermsModal() {
                                     </li>
                                      <li class="info-item">
                                         <span class="subtitle label">Duration:</span>
-                                        <div class="value h5">15 Days / 14 Nights</div>
+                                        <div class="value h5">11 Days / 10 Nights</div>
                                     </li>
                                     <li class="info-item">
                                         <span class="subtitle label">Contact:</span>
@@ -1711,10 +1963,18 @@ function openTermsModal() {
                                     </li>
                                    
                                 </ul>
+                                <div id="tourInfoVideo" hidden>
+                                    <video id="tourInfoVideoPlayer" data-desktop-src="images/WebsiteLandscape.mp4" data-mobile-src="images/WebsiteVertical.mp4" preload="none" playsinline muted loop aria-label="Expedition highlights"></video>
+                                    <div id="tourInfoVideoFallback" hidden>
+                                        <p class="subtitle" id="tourInfoVideoStatus" role="status"></p>
+                                        <button type="button" id="tourInfoVideoRetry">Play video</button>
+                                    </div>
+                                </div>
                             </div>
                             <div class="tf-form-book booking-form" id="bookNowCard">
                                 <form action="" method="get" data-webhook-url="" data-success-redirect="">
                                     <div class="form-topic h3">Book Your Tour</div>
+                                    <p role="note"><strong>Prices and terms are from a previous expedition and are not confirmed for Java.</strong> Please contact us to confirm them before booking.</p>
                                     <div class="booking-form">
                                         
                                         
@@ -1893,6 +2153,33 @@ function openTermsModal() {
                             <div class="item hover-img">
                                 <div class="archive-top">
                                     <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-03-768.webp" srcset="images/locations/tour-03-768.webp 768w, images/locations/tour-03-1366.webp 1366w, images/locations/tour-03.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 1350px" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">Java Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">Batch 1: Apr 1 - 11, 2027<br>Batch 2: Apr 12 - 22, 2027</h3>
+                                        <a href="tours/java-expedition/index.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Book Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></a>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">Indonesia</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
                                         <img loading="lazy" decoding="async" src="images/locations/tour-02-768.webp" srcset="images/locations/tour-02-768.webp 768w, images/locations/tour-02-1366.webp 1366w, images/locations/tour-02.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 680px" alt="image">
                                         <div class="group-meta">
                                             <div class="tag-meta">
@@ -1911,33 +2198,6 @@ function openTermsModal() {
                                         <div class="address">
                                             <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
                                             <span class="location-text-color">Himachal Pradesh, India</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="swiper-slide">
-                            <div class="item hover-img">
-                                <div class="archive-top">
-                                    <div class="images-group img-style">
-                                        <img loading="lazy" decoding="async" src="images/locations/tour-03-768.webp" srcset="images/locations/tour-03-768.webp 768w, images/locations/tour-03-1366.webp 1366w, images/locations/tour-03.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 1350px" alt="image">
-                                        <div class="group-meta">
-                                            <div class="tag-meta">
-                                                <div class="flag-tag">Motorcycle Expedition</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="archive-bottom">
-                                    <div class="tour-title h5">Java Expedition</div>
-                                    <div class="content-info-middle">
-                                        <h3 class="coming-soon">COMING SOON - Aug 2027</h3>
-                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
-                                    </div>
-                                    <div class="content-bottom">
-                                        <div class="address">
-                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
-                                            <span class="location-text-color">Indonesia</span>
                                         </div>
                                     </div>
                                 </div>
@@ -2027,6 +2287,33 @@ function openTermsModal() {
                                 </div>
                             </div>
                         </div>
+                        <div class="swiper-slide">
+                            <div class="item hover-img">
+                                <div class="archive-top">
+                                    <div class="images-group img-style">
+                                        <img loading="lazy" decoding="async" src="images/locations/tour-01-768.webp" srcset="images/locations/tour-01-768.webp 768w, images/locations/tour-01-1366.webp 1366w, images/locations/tour-01.webp 2048w" sizes="(max-width: 767px) 92vw, (max-width: 1200px) 50vw, 680px" alt="image">
+                                        <div class="group-meta">
+                                            <div class="tag-meta">
+                                                <div class="flag-tag">Motorcycle Expedition</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="archive-bottom">
+                                    <div class="tour-title h5">South-India Expedition</div>
+                                    <div class="content-info-middle">
+                                        <h3 class="coming-soon">COMING SOON - Dec 2027</h3>
+                                        <button class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Register Interest <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></button>
+                                    </div>
+                                    <div class="content-bottom">
+                                        <div class="address">
+                                            <img loading="lazy" decoding="async" src="images/icons/place.svg" alt="icon" class="icon">
+                                            <span class="location-text-color">India</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="slider-control">
                         <div class="sw-pagination-2 sw-pagination-tour text-center"></div>
@@ -2048,7 +2335,7 @@ function openTermsModal() {
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js?v=20261105-5"></script>
+    <script src="js/main.js?v=20261221-2"></script>
     <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 

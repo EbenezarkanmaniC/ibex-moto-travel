@@ -191,9 +191,12 @@ and footer. Root-relative paths such as `/css/style.css` bypass the project fold
 and return 404 on GitHub Pages.
 
 Shared component requests use the same base. Route matching removes the project
-prefix so navigation highlighting and South India booking details work on all
+prefix so navigation highlighting and Java booking details work on all
 three hosts. Local previews and GitHub Pages map clean navigation links to the
 physical HTML pages; Vercel continues to use its rewrite configuration.
+
+The Java expedition page has separate 11-day itineraries for each batch.
+Its images, booking prices and terms are still placeholders.
 
 Run `npm run test:hosting` to verify these hosting paths without a local server.
 

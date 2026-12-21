@@ -31,9 +31,11 @@
     "/contact": "contact/index.html",
     "/tours": "tours/index.html",
     "/tours/ladhak-expedition": "tours/ladhak-expedition/index.html",
-    "/tours/south-india": "tours/south-india/index.html",
-    "/tours/south-india/index.html": "tours/south-india/index.html",
-    "/tours/south-india-expedition": "tours/south-india/index.html",
+    "/tours/south-india": "tours/index.html",
+    "/tours/south-india/index.html": "tours/index.html",
+    "/tours/south-india-expedition": "tours/index.html",
+    "/tours/java-expedition": "tours/java-expedition/index.html",
+    "/tours/java-expedition/index.html": "tours/java-expedition/index.html",
     "/tours/himalayan-expedition": "tours/ladhak-expedition/index.html",
     "/journal": "bloggrid.html",
     "/journal/our-experience-in-ladakh": "journal/our-experience-in-ladakh/index.html",
@@ -61,7 +63,7 @@
     if (mappedPage) {
       if (
         mappedPage === "tours/ladhak-expedition/index.html" ||
-        mappedPage === "tours/south-india/index.html"
+        mappedPage === "tours/java-expedition/index.html"
       ) {
         return "toursingle1.html";
       }
@@ -827,25 +829,24 @@
     });
   };
 
-  const isSouthIndiaExpedition =
+  const isJavaExpedition =
     [
-      "/tours/south-india",
-      "/tours/south-india/index.html",
-      "/tours/south-india-expedition",
+      "/tours/java-expedition",
+      "/tours/java-expedition/index.html",
     ].includes(
       normalizePathname(window.location.pathname),
     );
   const getFixedTourDateRange = function () {
-    return isSouthIndiaExpedition
-      ? { start: new Date(2027, 1, 25), end: new Date(2027, 2, 11) }
+    return isJavaExpedition
+      ? window.getJavaBatchDateRange()
       : { start: new Date(2026, 8, 25), end: new Date(2026, 9, 4) };
   };
 
   const tour_data_detail = {
-    title: isSouthIndiaExpedition
-      ? "South India: A Grand Expedition Across Temples, Tea Gardens, and Tropical Shores"
+    title: isJavaExpedition
+      ? "Java Expedition"
       : "Ladakh: Where Rugged Mountains, Endless Roads, and Extraordinary Adventures Meet",
-    place: isSouthIndiaExpedition ? "Tamil Nadu, Karnataka, Kerala" : "Ladhak",
+    place: isJavaExpedition ? "Java, Indonesia" : "Ladhak",
     maxGuest: 10,
     minAge: "18+",
     contact: "+91 7904005588",

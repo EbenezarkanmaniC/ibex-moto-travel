@@ -37,7 +37,10 @@
     { "source": "/blogdetail3.html", "destination": "/journal/best-motorcycles-ladakh-expedition", "permanent": true },
     { "source": "/blogdetail4.html", "destination": "/journal/acclimatization-at-high-altitude", "permanent": true },
     { "source": "/blogdetail5.html", "destination": "/journal/essential-gear-ladakh-motorcycle-trip", "permanent": true },
-    { "source": "/blogdetail6.html", "destination": "/journal/manali-leh-vs-srinagar-leh", "permanent": true }
+    { "source": "/blogdetail6.html", "destination": "/journal/manali-leh-vs-srinagar-leh", "permanent": true },
+    { "source": "/tours/south-india", "destination": "/tours", "permanent": false },
+    { "source": "/tours/south-india/index.html", "destination": "/tours", "permanent": false },
+    { "source": "/tours/south-india-expedition", "destination": "/tours", "permanent": false }
   ],
   "rewrites": [
     { "source": "/", "destination": "/index.html" },
@@ -45,8 +48,7 @@
     { "source": "/contact", "destination": "/contact/index.html" },
     { "source": "/tours", "destination": "/tours/index.html" },
     { "source": "/tours/ladhak-expedition", "destination": "/tours/ladhak-expedition/index.html" },
-    { "source": "/tours/south-india", "destination": "/tours/south-india/index.html" },
-    { "source": "/tours/south-india-expedition", "destination": "/tours/south-india/index.html" },
+    { "source": "/tours/java-expedition", "destination": "/tours/java-expedition/index.html" },
     { "source": "/tours/himalayan-expedition", "destination": "/tours/himalayan-expedition/index.html" },
     { "source": "/journal", "destination": "/bloggrid.html" },
     { "source": "/journal/our-experience-in-ladakh", "destination": "/journal/our-experience-in-ladakh/index.html" },

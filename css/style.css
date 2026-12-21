@@ -2586,10 +2586,6 @@ h5 {
   flex-basis: 100%;
   margin-top: 0.25rem;
 }
-.best-selling-section .tour-card-south-india,
-.listing-main-section .tour-card-south-india {
-  order: -1;
-}
 .best-selling-section .tour-card-ladakh,
 .listing-main-section .tour-card-ladakh {
   order: 1;
@@ -8735,20 +8731,11 @@ input[type=checkbox]:checked {
   border-radius: 16px;
 }
 
-.bg-color-second,
 .footer {
   background-image: url("../images/backgrounds/bg-transparent.jpg");
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-}
-
-body,
-.bg-color-second {
-  background-image: url("../images/backgrounds/bg-contour-cream.png");
-  background-position: center top;
-  background-repeat: repeat-y;
-  background-size: 100% auto;
 }
 
 .bg-three {

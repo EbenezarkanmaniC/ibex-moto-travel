@@ -46,7 +46,7 @@ for (const [origin, basePath] of hosts) {
         !html.includes("fonts/fonts.css"));
     }
 
-    const location = new URL(basePath + "tours/south-india/index.html", origin);
+    const location = new URL(basePath + "tours/java-expedition/index.html", origin);
     const context = {
       URL,
       window: { location },
@@ -64,17 +64,21 @@ for (const [origin, basePath] of hosts) {
     assert.equal(context.getActiveRouteKey("journal/"), "/journal");
     assert.equal(context.getActiveRouteKey("./"), "/");
     const dates = main.slice(
-      main.indexOf("const isSouthIndiaExpedition"),
+      main.indexOf("const isJavaExpedition"),
       main.indexOf("const tour_data_detail"),
     );
+    context.window.getJavaBatchDateRange = () => ({
+      start: new Date(2027, 3, 1),
+      end: new Date(2027, 3, 11),
+    });
     vm.runInContext(dates + "\nvar range = getFixedTourDateRange();", context);
     assert.equal(context.range.start.getFullYear(), 2027);
-    assert.equal(context.range.start.getMonth(), 1);
-    assert.equal(context.range.start.getDate(), 25);
-    assert.equal(context.range.end.getMonth(), 2);
+    assert.equal(context.range.start.getMonth(), 3);
+    assert.equal(context.range.start.getDate(), 1);
+    assert.equal(context.range.end.getMonth(), 3);
     assert.equal(context.range.end.getDate(), 11);
 
-    const destinations = ["./", "about/", "tours/south-india/", "journal/", "https://example.com/"];
+    const destinations = ["./", "about/", "tours/java-expedition/", "journal/", "https://example.com/"];
     const anchors = destinations.map((href) => ({
       href,
       getAttribute() { return this.href; },
@@ -90,7 +94,7 @@ for (const [origin, basePath] of hosts) {
     vm.runInContext(fallback + "\napplyLocalRouteFallback();", context);
     const usePhysicalPages = origin.includes("localhost") || origin.endsWith(".github.io");
     const expected = usePhysicalPages
-      ? ["index.html", "aboutus.html", "tours/south-india/index.html", "bloggrid.html", "https://example.com/"]
+      ? ["index.html", "aboutus.html", "tours/java-expedition/index.html", "bloggrid.html", "https://example.com/"]
       : destinations;
     assert.deepEqual(anchors.map((anchor) => anchor.href), expected);
     for (const anchor of anchors.slice(0, -1)) {
@@ -135,7 +139,8 @@ for (const [origin, basePath] of hosts) {
 
     for (const [route, destination] of [
       ["about", "aboutus.html"],
-      ["tours/south-india-expedition", "tours/south-india/index.html"],
+      ["tours/south-india-expedition", "tours/index.html"],
+      ["tours/java-expedition", "tours/java-expedition/index.html"],
       ["journal/our-experience-in-ladakh", "journal/our-experience-in-ladakh/index.html"],
     ]) {
       const location404 = new URL(basePath + route + "?from=test#details", origin);
@@ -152,6 +157,251 @@ for (const [origin, basePath] of hosts) {
     }
   });
 }
+
+test("expedition cards show the correct order, dates and actions", () => {
+  for (const file of [
+    "index.html",
+    "tours/index.html",
+    "tours/ladhak-expedition/index.html",
+    "tours/himalayan-expedition/index.html",
+    "tours/java-expedition/index.html",
+  ]) {
+    const html = read(file);
+    const cards = [...html.matchAll(/<div class="tour-title h5">([^<]+)<\/div>([\s\S]*?)<div class="content-bottom">/g)];
+    assert.ok(cards.length >= 2, file);
+    assert.equal(cards[0][1], "Java Expedition", file);
+    assert.match(cards[0][2], /Batch 1: Apr 1 - 11, 2027<br>Batch 2: Apr 12 - 22, 2027/);
+    assert.match(cards[0][2], /href="tours\/java-expedition\/index\.html" class="tf-btn register-account primary hover-1 d-inline-flex align-items-center gap-2">Book Now/);
+    assert.equal(cards.at(-1)[1], "South-India Expedition", file);
+    assert.match(cards.at(-1)[2], /COMING SOON - Dec 2027/);
+    assert.match(cards.at(-1)[2], /<button[^>]*>Register Interest/);
+  }
+});
+
+test("Java expedition provides both complete batch itineraries", () => {
+  const html = read("tours/java-expedition/index.html");
+  assert.match(html, /Java Expedition \| Ride Beyond the Ordinary/);
+  assert.match(html, /11 Days \/ 10 Nights/);
+  assert.match(html, /id="java-batch-1" value="batch-1"[^>]* checked/);
+  assert.match(html, /id="java-batch-2" value="batch-2"/);
+  assert.match(html, /<label for="java-batch-2">[\s\S]*?<\/label>\s*<div class="property-calendar">[\s\S]*?id="daysGridCustom"[\s\S]*?<ul class="tour-plan-list" id="java-route-1"/);
+  assert.doesNotMatch(html, />Calendar<\/div>|Select a batch above to see its expedition dates\./);
+
+  const routes = [1, 2].map((batch) => {
+    const match = html.match(new RegExp(`<ul class="tour-plan-list" id="java-route-${batch}"[^>]*>([\\s\\S]*?)</ul>`));
+    assert.ok(match, `Missing batch ${batch} itinerary`);
+    const days = [...match[1].matchAll(/<div class="title-plan h5">Day (\d+): ([^<]+)<\/div>/g)];
+    assert.deepEqual(days.map((day) => Number(day[1])), Array.from({ length: 11 }, (_, i) => i + 1));
+    return days.map((day) => day[2]);
+  });
+  assert.match(routes[0][0], /Denpasar/);
+  assert.match(routes[0][10], /Yogyakarta/);
+  assert.match(routes[1][0], /Yogyakarta/);
+  assert.match(routes[1][10], /Denpasar/);
+  assert.match(routes[0][8], /Pacitan to Jomblang Cave/);
+  assert.match(routes[1][8], /Mount Ijen rest/);
+});
+
+test("Java calendar follows batch selection across load and resize", () => {
+  const html = read("tours/java-expedition/index.html");
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find((match) => match[1].includes("function getJavaBatchDateRange"))[1];
+  const radios = [...html.matchAll(/<input type="radio" name="java-route"[^>]*>/g)].map(([tag]) => ({
+    dataset: {
+      start: tag.match(/data-start="([^"]+)"/)[1],
+      end: tag.match(/data-end="([^"]+)"/)[1],
+    },
+    checked: /\schecked(?:\s|>)/.test(tag),
+    addEventListener(event, callback) { this[event] = callback; },
+  }));
+  assert.equal(radios.length, 2);
+
+  const grid = {
+    children: [],
+    style: {},
+    set innerHTML(value) { this.children = []; },
+    appendChild(cell) { this.children.push(cell); },
+  };
+  const elements = {
+    daysGridCustom: grid,
+    monthYearCustom: {},
+    prevMonthBtn: {},
+    nextMonthBtn: {},
+  };
+  const documentEvents = {};
+  const windowEvents = {};
+  const document = {
+    activeElement: null,
+    getElementById: (id) => elements[id] || null,
+    querySelector: (selector) => selector === 'input[name="java-route"]:checked'
+      ? radios.find((radio) => radio.checked) : null,
+    querySelectorAll: () => radios,
+    createElement: () => {
+      const classes = new Set();
+      return { classes, classList: { add: (...names) => names.forEach((name) => classes.add(name)) } };
+    },
+    addEventListener: (event, callback) => { documentEvents[event] = callback; },
+  };
+  const window = {
+    innerWidth: 1200,
+    matchMedia: () => ({ matches: window.innerWidth < 768 }),
+    addEventListener: (event, callback) => { windowEvents[event] = callback; },
+  };
+  vm.runInNewContext(script.slice(0, script.indexOf("function getShareableUrl")), {
+    document, window, setTimeout: () => {},
+  });
+  documentEvents.DOMContentLoaded();
+
+  function assertCalendar(start, end) {
+    assert.equal(elements.monthYearCustom.textContent, "April 2027");
+    const selected = grid.children.filter((cell) => cell.classes.has("selected-range"));
+    const day = (cell) => Number(cell.innerHTML.match(/class="day-number">(\d+)/)[1]);
+    assert.deepEqual(selected.map(day), Array.from({ length: 11 }, (_, i) => start + i));
+    assert.deepEqual(selected.filter((cell) => cell.classes.has("selected-start")).map(day), [start]);
+    assert.deepEqual(selected.filter((cell) => cell.classes.has("selected-end")).map(day), [end]);
+    assert.equal(elements.prevMonthBtn.disabled, true);
+    assert.equal(elements.nextMonthBtn.disabled, true);
+  }
+
+  assertCalendar(1, 11);
+  radios[0].checked = false;
+  radios[1].checked = true;
+  radios[1].change();
+  assertCalendar(12, 22);
+  windowEvents.load();
+  window.innerWidth = 375;
+  windowEvents.resize();
+  assertCalendar(12, 22);
+  radios[0].checked = true;
+  radios[1].checked = false;
+  radios[0].change();
+  assertCalendar(1, 11);
+});
+
+test("Java itinerary video follows the expanded day and responsive layout", async () => {
+  const html = read("tours/java-expedition/index.html");
+  assert.doesNotMatch(html.match(/<video id="tourInfoVideoPlayer"[^>]*>/)[0], /\bcontrols\b/);
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find((match) => match[1].includes("function initJavaItineraryVideo"))[1];
+  const eventTarget = () => ({
+    events: {},
+    addEventListener(event, callback) { this.events[event] = callback; },
+  });
+  const panels = Array.from({ length: 3 }, () => ({
+    ...eventTarget(),
+    classList: { contains: () => false },
+    insertAdjacentElement(position, element) {
+      panels.forEach((panel) => { panel.nextElementSibling = null; });
+      this.nextElementSibling = element;
+      element.parentElement = this;
+    },
+  }));
+  const radios = [eventTarget(), eventTarget()];
+  const classes = new Set();
+  const card = {
+    classList: { toggle: (name, enabled) => enabled ? classes.add(name) : classes.delete(name) },
+    offsetHeight: 500,
+    appendChild(element) {
+      panels.forEach((panel) => { panel.nextElementSibling = null; });
+      element.parentElement = this;
+    },
+  };
+  const container = {
+    hidden: true,
+    parentElement: card,
+    style: { setProperty(name, value) { this[name] = value; } },
+  };
+  const status = { hidden: true };
+  const fallback = { hidden: true };
+  const retry = { ...eventTarget(), hidden: true };
+  let playbackFails = false;
+  const video = {
+    ...eventTarget(),
+    dataset: { desktopSrc: "landscape.mp4", mobileSrc: "vertical.mp4" },
+    getAttribute: () => video.src,
+    setAttribute: (name, value) => { video.src = value; },
+    load() {},
+    play() {
+      video.plays = (video.plays || 0) + 1;
+      return playbackFails ? Promise.reject(new Error("Autoplay blocked")) : Promise.resolve();
+    },
+    pause() { video.pauses = (video.pauses || 0) + 1; },
+  };
+  const elements = {
+    tourInfoCard: card,
+    tourInfoVideo: container,
+    tourInfoVideoPlayer: video,
+    tourInfoVideoFallback: fallback,
+    tourInfoVideoStatus: status,
+    tourInfoVideoRetry: retry,
+    "java-route-1": { contains: (panel) => panels.slice(0, 2).includes(panel) },
+    "java-route-2": { contains: (panel) => panel === panels[2] },
+  };
+  let selectedBatch = "batch-1";
+  const document = {
+    getElementById: (id) => elements[id],
+    querySelector: () => ({ value: selectedBatch }),
+    querySelectorAll: (selector) => selector.includes(".plan-content") ? panels : radios,
+  };
+  let width = 1400;
+  let onCardResize;
+  class ResizeObserver {
+    constructor(callback) { onCardResize = callback; }
+    observe() {}
+  }
+  const window = {
+    ...eventTarget(),
+    ResizeObserver,
+    matchMedia: (query) => ({ matches: query.includes("min-width") ? width >= 1200 : width <= 991 }),
+  };
+  const init = script.slice(script.indexOf("function initJavaItineraryVideo"), script.indexOf("function isMobileCalendarView"));
+  vm.runInNewContext(init + "\ninitJavaItineraryVideo();", { document, window, console: { warn() {} } });
+
+  panels[0].events["show.bs.collapse"]();
+  assert.equal(classes.has("showing-video"), true);
+  assert.equal(container.hidden, false);
+  assert.equal(video.src, "landscape.mp4");
+  assert.equal(video.plays, 1);
+  panels[1].events["show.bs.collapse"]();
+  panels[0].events["hide.bs.collapse"]();
+  assert.equal(container.hidden, false);
+  assert.equal(video.plays, 1);
+
+  width = 900;
+  window.events.resize();
+  assert.equal(video.src, "vertical.mp4");
+  assert.equal(classes.has("showing-video"), false);
+  assert.equal(container.parentElement, panels[1]);
+  assert.equal(container.style["--tour-info-card-height"], "500px");
+  card.offsetHeight = 550;
+  onCardResize();
+  assert.equal(container.style["--tour-info-card-height"], "550px");
+  selectedBatch = "batch-2";
+  radios[1].events.change();
+  assert.equal(container.hidden, true);
+  assert.equal(classes.has("showing-video"), false);
+  assert.equal(video.pauses, 1);
+  panels[2].events["show.bs.collapse"]();
+  assert.equal(container.hidden, false);
+  assert.equal(container.parentElement, panels[2]);
+  width = 1200;
+  window.events.resize();
+  assert.equal(container.parentElement, card);
+  assert.equal(classes.has("showing-video"), true);
+  assert.equal(video.src, "landscape.mp4");
+  panels[2].events["hide.bs.collapse"]();
+  assert.equal(container.hidden, true);
+  assert.equal(classes.has("showing-video"), false);
+  playbackFails = true;
+  panels[2].events["show.bs.collapse"]();
+  await Promise.resolve();
+  assert.equal(fallback.hidden, false);
+  assert.equal(retry.hidden, false);
+  assert.match(status.textContent, /could not play automatically/);
+  playbackFails = false;
+  retry.events.click();
+  assert.equal(fallback.hidden, true);
+});
 
 test("internal HTML URLs respect the base path", () => {
   for (const file of htmlFiles()) {
