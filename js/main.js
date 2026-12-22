@@ -21,7 +21,7 @@
   "use strict";
 
   // Single source of truth for all lead webhook submissions.
-  var DEFAULT_LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby3iUft69gBqmdWoNtSYhE8ax0PUuVmvxti3yD7CiXdcWmGGF0XtV8EwcxIS6GRL8fx/exec";
+  var DEFAULT_LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyQ3I_nRDpPKpHEX-0BeJmy0B_-ttPwk7C8KTUl6lF7exMldu23pOE7YPCtV36mj9FY/exec";
   window.BOOKING_WEBHOOK_URL = (window.BOOKING_WEBHOOK_URL || DEFAULT_LEAD_WEBHOOK_URL).trim();
   window.REGISTER_INTEREST_WEBHOOK_URL = (window.REGISTER_INTEREST_WEBHOOK_URL || window.BOOKING_WEBHOOK_URL).trim();
 
@@ -2772,16 +2772,7 @@
     });
   };
 
-  var registerInterestModalInit = function () {
-    var triggerButtons = Array.from(document.querySelectorAll(".register-account"));
-    if (!triggerButtons.length) return;
-
-    var registerInterestTriggers = triggerButtons.filter(function (btn) {
-      return /register\s*interest/i.test((btn.textContent || "").trim());
-    });
-
-    if (!registerInterestTriggers.length) return;
-
+  var leadModalStylesInit = function () {
     if (!document.getElementById("registerInterestModalStyles")) {
       var style = document.createElement("style");
       style.id = "registerInterestModalStyles";
@@ -2795,6 +2786,106 @@
         ".register-interest-modal .register-interest-feedback{margin-top:12px;font-size:14px;color:#1e8e3e}";
       document.head.appendChild(style);
     }
+  };
+
+  var brochureRequestModalInit = function () {
+    var modalEl = document.getElementById("brochureRequestModal");
+    if (!modalEl) return;
+    leadModalStylesInit();
+
+    var form = modalEl.querySelector("form");
+    var mobileInput = form.querySelector('[name="mobile"]');
+    var consentInput = form.querySelector('[name="consent"]');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var feedback = modalEl.querySelector('[role="status"]');
+    var whatsappLink = modalEl.querySelector("[data-brochure-whatsapp]");
+    var pending = false;
+
+    mobileInput.addEventListener("input", function () {
+      mobileInput.setCustomValidity("");
+    });
+    form.addEventListener("input", function () {
+      whatsappLink.hidden = true;
+      if (!pending) feedback.textContent = "";
+    });
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      if (pending) return;
+
+      var mobile = mobileInput.value.trim().replace(/[\s()-]/g, "");
+      mobileInput.setCustomValidity(/^\+[1-9]\d{7,14}$/.test(mobile)
+        ? "" : "Enter your number with its country code, for example +919876543210.");
+      if (!form.reportValidity()) return;
+
+      pending = true;
+      submitBtn.disabled = true;
+      feedback.textContent = "Saving your request before opening WhatsApp...";
+      whatsappLink.hidden = true;
+      var controller = new AbortController();
+      var timeout = window.setTimeout(function () { controller.abort(); }, 30000);
+
+      try {
+        var webhookUrl = window.BOOKING_WEBHOOK_URL;
+        if (!webhookUrl) throw new Error("The brochure request service is not configured.");
+
+        var capabilitiesResponse = await fetch(webhookUrl, { signal: controller.signal });
+        if (!capabilitiesResponse.ok) throw new Error("The brochure request service is unavailable.");
+        var capabilities = await capabilitiesResponse.json();
+        if (capabilities.supports_brochure_requests !== true) {
+          throw new Error("Brochure requests are not available yet. Please contact IBEXMOTO directly.");
+        }
+
+        var response = await fetch(webhookUrl, {
+          method: "POST",
+          signal: controller.signal,
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            lead_type: "brochure_request",
+            mobile: mobile,
+            consent: consentInput.checked,
+            source_page: window.location.pathname,
+          }),
+        });
+        if (!response.ok) throw new Error("Unable to save your request. Please try again.");
+        var result = await response.json();
+        if (!result.ok || result.type !== "brochure_request" || !result.request_id) {
+          throw new Error("Unable to confirm that your request was saved. Please try again.");
+        }
+
+        var message = "Please send me the Java expedition brochure.\n" +
+          "Request reference: " + result.request_id + "\n" +
+          "My WhatsApp number: " + mobile + "\n" +
+          "I consent to IBEXMOTO contacting me on WhatsApp about this brochure request.";
+        whatsappLink.href = "https://wa.me/917904005588?text=" + encodeURIComponent(message);
+        whatsappLink.hidden = false;
+        feedback.textContent = "Request saved as pending manual confirmation. Press Send in WhatsApp. " +
+          "Our team will check the sender's number and send your brochure. " +
+          "If WhatsApp does not open, use the link below.";
+        window.location.assign(whatsappLink.href);
+      } catch (error) {
+        console.error("Brochure request error:", error);
+        feedback.textContent = error.name === "AbortError"
+          ? "The request timed out. Please try again."
+          : error.message || "Unable to save your request. Please try again.";
+      } finally {
+        window.clearTimeout(timeout);
+        pending = false;
+        submitBtn.disabled = false;
+      }
+    });
+  };
+
+  var registerInterestModalInit = function () {
+    var triggerButtons = Array.from(document.querySelectorAll(".register-account"));
+    if (!triggerButtons.length) return;
+
+    var registerInterestTriggers = triggerButtons.filter(function (btn) {
+      return /register\s*interest/i.test((btn.textContent || "").trim());
+    });
+
+    if (!registerInterestTriggers.length) return;
+    leadModalStylesInit();
 
     var modalEl = document.getElementById("registerInterestModal");
     if (!modalEl) {
@@ -3475,6 +3566,7 @@
     window.setTimeout(normalizeNavigationLinks, 500);
     normalizeButtonArrowIcons();
     registerInterestModalInit();
+    brochureRequestModalInit();
     contactFormInit();
 
   });

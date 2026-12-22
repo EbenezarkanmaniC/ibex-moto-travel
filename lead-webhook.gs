@@ -2,15 +2,18 @@
 const SPREADSHEET_ID = "1zz14_DJAHr6nvtmG_FfZH7h14a5OC8GcHwbKT35rorM";
 const BOOKING_SHEET_NAME = "Booking Leads";
 const INTEREST_SHEET_NAME = "Register Interest";
+const BROCHURE_SHEET_NAME = "Broucher contact";
+const BROCHURE_CONSENT_TEXT = "I consent to IBEXMOTO contacting me on WhatsApp about this brochure request.";
 const ENQUIRY_SHEET_NAME = "Enquiry";
 const EMAIL_TO = "ebenezar16899@gmail.com";
-const EMAIL_CC = "expedition@ibexmoto.com,contact.tripixel@gmail.com,sirajhudin1@gmail.com";
+const EMAIL_CC = "expedition@ibexmoto.com,sirajhudin1@gmail.com,ebenezarkanmanic@gmail.com";
 const TIMEZONE = Session.getScriptTimeZone() || "Asia/Kolkata";
 
 /***** ENTRY POINTS *****/
 function doGet() {
   return jsonResponse({
     ok: true,
+    supports_brochure_requests: true,
     message: "Web app is live. Use POST for lead submission."
   });
 }
@@ -23,7 +26,10 @@ function doPost(e) {
     const leadType = String(data.lead_type || "").toLowerCase().trim();
     let result;
 
-    if (leadType === "register_interest") {
+    if (leadType === "brochure_request") {
+      result = handleBrochureRequest(ss, data);
+      return jsonResponse({ ok: true, type: "brochure_request", ...result });
+    } else if (leadType === "register_interest") {
       result = handleRegisterInterest(ss, data);
       return jsonResponse({ ok: true, type: "register_interest", ...result });
     } else if (leadType === "contact_enquiry") {
@@ -43,6 +49,42 @@ function doPost(e) {
 }
 
 /***** HANDLERS *****/
+function handleBrochureRequest(ss, data) {
+  const mobile = String(data.mobile || "").trim().replace(/[\s()-]/g, "");
+  if (!/^\+[1-9]\d{7,14}$/.test(mobile)) {
+    throw new Error("Enter a WhatsApp number with its country code.");
+  }
+  if (data.consent !== true) {
+    throw new Error("Consent to brochure-related WhatsApp communication is required.");
+  }
+
+  const sheet = ensureSheetWithHeaders(ss, BROCHURE_SHEET_NAME, [
+    "Submitted At",
+    "Request Reference",
+    "Expedition",
+    "WhatsApp Number",
+    "Communication Consent",
+    "Consent Recorded At",
+    "Status",
+    "Source Page"
+  ]);
+  const now = new Date();
+  const requestId = Utilities.getUuid();
+  const status = "Pending manual confirmation";
+  sheet.appendRow([
+    formatDateTime(now),
+    requestId,
+    "Java Expedition",
+    "'" + mobile,
+    BROCHURE_CONSENT_TEXT,
+    now.toISOString(),
+    status,
+    "'" + firstValue(data, ["source_page"])
+  ]);
+
+  return { request_id: requestId, verification_status: status };
+}
+
 function handleBookingLead(ss, data) {
   const sheet = ensureSheetWithHeaders(ss, BOOKING_SHEET_NAME, bookingHeaders());
 
@@ -367,7 +409,7 @@ function safeSendEmail(subject, htmlBody, data) {
 function sendEmail(subject, htmlBody) {
   const options = {
     htmlBody: htmlBody,
-    name: "TF Globe Trek Leads"
+    name: "Ibex Moto bookings and interest"
   };
 
   if (EMAIL_CC && String(EMAIL_CC).trim()) options.cc = EMAIL_CC;

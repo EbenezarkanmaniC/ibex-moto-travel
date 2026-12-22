@@ -532,7 +532,7 @@
                 position: relative;
                 inset: auto;
                 width: 100%;
-                height: var(--tour-info-card-height);
+                height: var(--tour-video-height);
                 margin-top: 16px;
                 border-radius: 16px;
             }
@@ -673,16 +673,22 @@ function updateSelectedBatchCalendar() {
 
 function initJavaItineraryVideo() {
     const card = document.getElementById("tourInfoCard");
+    const calendar = document.querySelector(".property-calendar .calendar-compact");
     const videoContainer = document.getElementById("tourInfoVideo");
     const video = document.getElementById("tourInfoVideoPlayer");
     const fallback = document.getElementById("tourInfoVideoFallback");
     const status = document.getElementById("tourInfoVideoStatus");
     const retry = document.getElementById("tourInfoVideoRetry");
-    if (!card || !videoContainer || !video || !fallback || !status || !retry) return;
+    if (!card || !calendar || !videoContainer || !video || !fallback || !status || !retry) return;
 
     const panels = document.querySelectorAll(".java-route-choice .plan-content");
     const expandedDays = new Set([...panels].filter((panel) => panel.classList.contains("show")));
     let playbackAttempt = 0;
+
+    function updateVideoHeight() {
+        const reference = isMobileCalendarView() ? calendar : card;
+        videoContainer.style.setProperty("--tour-video-height", `${reference.getBoundingClientRect().height}px`);
+    }
 
     function preferredVideoSource() {
         return window.matchMedia("(max-width: 991px)").matches
@@ -729,7 +735,7 @@ function initJavaItineraryVideo() {
                 moved = true;
             }
             if (!desktop) {
-                videoContainer.style.setProperty("--tour-info-card-height", `${card.offsetHeight}px`);
+                updateVideoHeight();
             }
             const wasHidden = videoContainer.hidden;
             videoContainer.hidden = false;
@@ -766,11 +772,13 @@ function initJavaItineraryVideo() {
         if (!videoContainer.hidden && video.getAttribute("src") !== preferredVideoSource()) playVideo();
     });
     if (window.ResizeObserver) {
-        new window.ResizeObserver(() => {
+        const observer = new window.ResizeObserver(() => {
             if (!videoContainer.hidden && !window.matchMedia("(min-width: 1200px)").matches) {
-                videoContainer.style.setProperty("--tour-info-card-height", `${card.offsetHeight}px`);
+                updateVideoHeight();
             }
-        }).observe(card);
+        });
+        observer.observe(card);
+        observer.observe(calendar);
     }
     updateVideo();
 }
@@ -1557,6 +1565,9 @@ function openTermsModal() {
                         <p class="subtitle">
                             Each 11-day expedition travels between Bali and Yogyakarta, with motorcycle and support vehicle, twin-sharing accommodation, and a tour leader.
                         </p>
+                        <button type="button" class="tf-btn primary hover-1 mt-3" data-bs-toggle="modal" data-bs-target="#brochureRequestModal">
+                            Get Your Brochure Here!
+                        </button>
                     </div>
                     <div id="tourInfoOverviewAnchor"></div>
                     <div class="box-property-detail property-schedule wow animate__animated animate__fadeInUp"
@@ -2324,6 +2335,32 @@ function openTermsModal() {
     </div>
     <!-- End-Tour --><!--  Search -->
 
+    <div class="modal fade register-interest-modal" id="brochureRequestModal" tabindex="-1" aria-labelledby="brochureRequestTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h4 class="modal-title" id="brochureRequestTitle">Get Your Brochure Here!</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-3">Please enter your WhatsApp number. Our team will send the Java expedition brochure directly to you</p>
+                    <form id="brochureRequestForm">
+                        <div class="mb-3">
+                            <label class="field-label" for="brochureMobile">WhatsApp number (with country code)</label>
+                            <input type="tel" class="form-control" id="brochureMobile" name="mobile" autocomplete="tel" placeholder="+919876543210" maxlength="30" aria-describedby="brochureInstructions" required>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" class="form-check-input" id="brochureConsent" name="consent" required>
+                            <label class="form-check-label" for="brochureConsent">I consent to IBEXMOTO contacting me on WhatsApp about this brochure request.</label>
+                        </div>
+                        <button type="submit" class="tf-btn primary hover-1 w-100">Continue on WhatsApp</button>
+                        <p class="mt-3" role="status" aria-live="polite"></p>
+                        <a data-brochure-whatsapp hidden>Open WhatsApp and send your request</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script src="js/jquery.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
@@ -2335,7 +2372,7 @@ function openTermsModal() {
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js?v=20261221-2"></script>
+    <script src="js/main.js?v=20261222-4"></script>
     <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 

@@ -153,6 +153,15 @@ A circular progress ring (`.border-progress`) around the back-to-top button trac
 ### View Map Anchors
 "View Map" buttons on tour pages use site-base-relative URL anchors (`tours/ladhak-expedition/#tour-map`) to keep the correct tour path on production and GitHub Pages.
 
+### Java Brochure Requests
+The button below Tour Overview opens a popup requesting an international WhatsApp number and explicit, unchecked-by-default consent to brochure-related communication. After the server acknowledges saving the request, WhatsApp opens a prefilled message to IBEXMOTO. The visitor must press **Send**.
+
+**Deployment prerequisite:** Update the existing Google Apps Script web app with [lead-webhook.gs](./lead-webhook.gs) and deploy a new version of its existing deployment before publishing the frontend. Keep the configured web app URL unchanged. It must allow public requests; test both GET and POST from the deployed site. The frontend checks `supports_brochure_requests` before submitting, requires a readable JSON acknowledgement, and reports errors rather than claiming an unconfirmed save.
+
+The script uses the **Broucher contact** tab in the existing spreadsheet, creating it if needed. It stores a server-generated request reference, number, consent statement and server timestamp, source page, and **Pending manual confirmation** status. No OTP is sent, and opening WhatsApp does not verify ownership or prove a message was sent.
+
+When a message arrives, staff should match its request reference and **actual sender's number** against the saved request. Only then change the status to **Manually confirmed** and send the brochure. A typed number or prefilled message alone is not proof of ownership. If the sender differs, confirm the correct number and consent before updating the sheet or delivering the brochure.
+
 ---
 
 ## Getting Started (Local Dev)
