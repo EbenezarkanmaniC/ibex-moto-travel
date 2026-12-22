@@ -14,6 +14,7 @@ function doGet() {
   return jsonResponse({
     ok: true,
     supports_brochure_requests: true,
+    brochure_form_version: 2,
     message: "Web app is live. Use POST for lead submission."
   });
 }
@@ -58,6 +59,31 @@ function handleBrochureRequest(ss, data) {
     throw new Error("Consent to brochure-related WhatsApp communication is required.");
   }
 
+  const name = firstValue(data, ["name"]);
+  const age = firstValue(data, ["age"]);
+  const location = firstValue(data, ["location"]);
+  const email = firstValue(data, ["email"]);
+  const riderType = firstValue(data, ["rider_type"]);
+  const hasDetails = data.brochure_form_version !== undefined || name || age || location || email || riderType;
+  if (data.brochure_form_version !== undefined && data.brochure_form_version !== 2) {
+    throw new Error("Unsupported brochure form version.");
+  }
+  if (hasDetails) {
+    if (!name || name.length > 120 || !location || location.length > 120) {
+      throw new Error("Name and location are required (up to 120 characters each).");
+    }
+    if (!Number.isSafeInteger(Number(age)) || Number(age) < 18) {
+      throw new Error("Enter a whole-number age of 18 or above.");
+    }
+    if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      throw new Error("Enter a valid email address.");
+    }
+    if (riderType !== "rider" && riderType !== "pillion") {
+      throw new Error("Select Rider or Pillion.");
+    }
+  }
+
+  const detailHeaders = ["Name", "Age", "Location", "Email", "Rider / Pillion"];
   const sheet = ensureSheetWithHeaders(ss, BROCHURE_SHEET_NAME, [
     "Submitted At",
     "Request Reference",
@@ -66,8 +92,10 @@ function handleBrochureRequest(ss, data) {
     "Communication Consent",
     "Consent Recorded At",
     "Status",
-    "Source Page"
+    "Source Page",
+    ...detailHeaders
   ]);
+  sheet.getRange(1, 9, 1, detailHeaders.length).setValues([detailHeaders]);
   const now = new Date();
   const requestId = Utilities.getUuid();
   const status = "Pending manual confirmation";
@@ -79,7 +107,12 @@ function handleBrochureRequest(ss, data) {
     BROCHURE_CONSENT_TEXT,
     now.toISOString(),
     status,
-    "'" + firstValue(data, ["source_page"])
+    "'" + firstValue(data, ["source_page"]),
+    name ? "'" + name : "",
+    age ? Number(age) : "",
+    location ? "'" + location : "",
+    email ? "'" + email : "",
+    riderType
   ]);
 
   return { request_id: requestId, verification_status: status };

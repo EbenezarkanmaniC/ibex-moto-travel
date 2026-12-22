@@ -21,7 +21,7 @@
   "use strict";
 
   // Single source of truth for all lead webhook submissions.
-  var DEFAULT_LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbyQ3I_nRDpPKpHEX-0BeJmy0B_-ttPwk7C8KTUl6lF7exMldu23pOE7YPCtV36mj9FY/exec";
+  var DEFAULT_LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbz_RcCa4Baca_YqyjubQQZmKkh5NDQ06oGiYdlNzQLM_EpZR3qo55eGFMznSoS-Toz-/exec";
   window.BOOKING_WEBHOOK_URL = (window.BOOKING_WEBHOOK_URL || DEFAULT_LEAD_WEBHOOK_URL).trim();
   window.REGISTER_INTEREST_WEBHOOK_URL = (window.REGISTER_INTEREST_WEBHOOK_URL || window.BOOKING_WEBHOOK_URL).trim();
 
@@ -2788,21 +2788,18 @@
     }
   };
 
-  var brochureRequestModalInit = function () {
-    var modalEl = document.getElementById("brochureRequestModal");
-    if (!modalEl) return;
-    leadModalStylesInit();
-
-    var form = modalEl.querySelector("form");
+  var brochureRequestFormInit = function () {
+    var form = document.getElementById("brochureRequestForm");
+    if (!form) return;
     var mobileInput = form.querySelector('[name="mobile"]');
     var consentInput = form.querySelector('[name="consent"]');
     var submitBtn = form.querySelector('button[type="submit"]');
-    var feedback = modalEl.querySelector('[role="status"]');
-    var whatsappLink = modalEl.querySelector("[data-brochure-whatsapp]");
+    var feedback = form.querySelector('[role="status"]');
+    var whatsappLink = form.querySelector("[data-brochure-whatsapp]");
     var pending = false;
 
-    mobileInput.addEventListener("input", function () {
-      mobileInput.setCustomValidity("");
+    form.querySelectorAll("input").forEach(function (input) {
+      input.addEventListener("input", function () { input.setCustomValidity(""); });
     });
     form.addEventListener("input", function () {
       whatsappLink.hidden = true;
@@ -2816,10 +2813,31 @@
       var mobile = mobileInput.value.trim().replace(/[\s()-]/g, "");
       mobileInput.setCustomValidity(/^\+[1-9]\d{7,14}$/.test(mobile)
         ? "" : "Enter your number with its country code, for example +919876543210.");
+      form.querySelectorAll('[name="name"], [name="location"]').forEach(function (input) {
+        input.value = input.value.trim();
+      });
+      var emailInput = form.querySelector('[name="email"]');
+      emailInput.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())
+        ? "" : "Enter a valid email address.");
       if (!form.reportValidity()) return;
+
+      var payload = {
+        lead_type: "brochure_request",
+        brochure_form_version: 2,
+        rider_type: form.querySelector('[name="rider_type"]:checked').value,
+        name: form.querySelector('[name="name"]').value.trim(),
+        age: Number(form.querySelector('[name="age"]').value),
+        location: form.querySelector('[name="location"]').value.trim(),
+        email: form.querySelector('[name="email"]').value.trim(),
+        mobile: mobile,
+        consent: consentInput.checked,
+        source_page: window.location.pathname,
+      };
 
       pending = true;
       submitBtn.disabled = true;
+      form.querySelectorAll("input").forEach(function (input) { input.disabled = true; });
+      form.setAttribute("aria-busy", "true");
       feedback.textContent = "Saving your request before opening WhatsApp...";
       whatsappLink.hidden = true;
       var controller = new AbortController();
@@ -2832,20 +2850,15 @@
         var capabilitiesResponse = await fetch(webhookUrl, { signal: controller.signal });
         if (!capabilitiesResponse.ok) throw new Error("The brochure request service is unavailable.");
         var capabilities = await capabilitiesResponse.json();
-        if (capabilities.supports_brochure_requests !== true) {
-          throw new Error("Brochure requests are not available yet. Please contact IBEXMOTO directly.");
+        if (capabilities.supports_brochure_requests !== true || capabilities.brochure_form_version !== 2) {
+          throw new Error("The brochure details service needs an update. Please contact IBEXMOTO directly.");
         }
 
         var response = await fetch(webhookUrl, {
           method: "POST",
           signal: controller.signal,
           headers: { "Content-Type": "text/plain;charset=UTF-8" },
-          body: JSON.stringify({
-            lead_type: "brochure_request",
-            mobile: mobile,
-            consent: consentInput.checked,
-            source_page: window.location.pathname,
-          }),
+          body: JSON.stringify(payload),
         });
         if (!response.ok) throw new Error("Unable to save your request. Please try again.");
         var result = await response.json();
@@ -2853,9 +2866,15 @@
           throw new Error("Unable to confirm that your request was saved. Please try again.");
         }
 
-        var message = "Please send me the Java expedition brochure.\n" +
+        var message = "*Java Expedition - Brochure Request*\n\n" +
           "Request reference: " + result.request_id + "\n" +
-          "My WhatsApp number: " + mobile + "\n" +
+          "Travelling as: " + (payload.rider_type === "rider" ? "Rider" : "Pillion") + "\n" +
+          "Name: " + payload.name + "\n" +
+          "Age: " + payload.age + "\n" +
+          "Location: " + payload.location + "\n" +
+          "Email: " + payload.email + "\n" +
+          "WhatsApp number: " + mobile + "\n\n" +
+          "Please send me the Java expedition brochure.\n" +
           "I consent to IBEXMOTO contacting me on WhatsApp about this brochure request.";
         whatsappLink.href = "https://wa.me/917904005588?text=" + encodeURIComponent(message);
         whatsappLink.hidden = false;
@@ -2872,6 +2891,8 @@
         window.clearTimeout(timeout);
         pending = false;
         submitBtn.disabled = false;
+        form.querySelectorAll("input").forEach(function (input) { input.disabled = false; });
+        form.removeAttribute("aria-busy");
       }
     });
   };
@@ -3566,7 +3587,7 @@
     window.setTimeout(normalizeNavigationLinks, 500);
     normalizeButtonArrowIcons();
     registerInterestModalInit();
-    brochureRequestModalInit();
+    brochureRequestFormInit();
     contactFormInit();
 
   });

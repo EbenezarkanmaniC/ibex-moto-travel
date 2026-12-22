@@ -807,7 +807,7 @@ function syncTourSectionPlacement() {
     const exclusionsSection = document.getElementById("java-exclusions");
     const mapSection = document.getElementById("tour-map");
     const faqSection = document.querySelector(".property-faqs");
-    const bookingSection = document.querySelector(".booking-form");
+    const bookingSection = document.getElementById("brochureCard");
     const infoForm = document.getElementById("tourInfoCard");
 
     if (!exclusionsSection || !faqSection || !mapSection || !bookingSection || !infoForm) {
@@ -982,7 +982,7 @@ function shouldSkipKeyboardResize() {
 
     if (!isEditable) return false;
 
-    const bookingScope = activeEl.closest(".tf-form-book.booking-form");
+    const bookingScope = activeEl.closest("#brochureCard");
     if (!bookingScope) return false;
 
     // Mobile keyboard resize usually changes height only; skip reflow to preserve focus.
@@ -1075,15 +1075,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    const readTermsBtn = document.getElementById("readTermsBtn");
-    if (readTermsBtn) {
-        readTermsBtn.addEventListener("click", function (e) {
-            e.preventDefault();
-            openTermsModal();
-        });
-    }
-
-    initTermsAgreementGate();
 });
 
 function copyShareLink() {
@@ -1117,280 +1108,7 @@ function copyShareLink() {
     }, 2000);
 }
 
-function initTermsAgreementGate() {
-    const termsModalEl = document.getElementById("termsModal");
-    const termsContentScroll = document.getElementById("termsMobileContent");
-    const termsModalBody = document.getElementById("termsModalBody");
-    const primaryTermsScrollTarget = termsContentScroll || termsModalBody;
-    const termsScrollTargets = primaryTermsScrollTarget ? [primaryTermsScrollTarget] : [];
-    const agreeCheckbox = document.getElementById("agreeTermsBooking");
-    const bookNowBtn = document.getElementById("bookingNowBtn");
-    const termsCompleteBtn = document.getElementById("termsCompleteBtn");
-
-    if (!termsScrollTargets.length || !termsModalEl || !agreeCheckbox || !bookNowBtn) {
-        return;
-    }
-
-    agreeCheckbox.checked = false;
-    agreeCheckbox.disabled = true;
-    bookNowBtn.disabled = true;
-    let isUnlocked = false;
-    let hasCompletedReading = false;
-
-    const updateUnlockState = () => {
-        if (hasCompletedReading) {
-            unlockAgreement();
-        }
-    };
-
-    const updateProgressUI = (progressPercent) => {
-        if (!termsCompleteBtn) {
-            return;
-        }
-
-        const safeProgress = Math.max(0, Math.min(100, Math.round(progressPercent)));
-        const progressText = termsCompleteBtn.querySelector(".terms-complete-btn-text");
-
-        termsCompleteBtn.style.setProperty("--terms-progress", `${safeProgress}%`);
-
-        if (safeProgress >= 100) {
-            termsCompleteBtn.classList.add("is-complete");
-            hasCompletedReading = true;
-            if (progressText) {
-                progressText.textContent = "Reading complete.";
-            }
-            return;
-        }
-
-        termsCompleteBtn.classList.remove("is-complete");
-        if (progressText) {
-            progressText.textContent = `Reading progress: ${safeProgress}%`;
-        }
-    };
-
-    const resetProgressState = () => {
-        hasCompletedReading = false;
-        if (termsCompleteBtn) {
-            termsCompleteBtn.classList.remove("is-complete");
-        }
-        updateProgressUI(0);
-    };
-
-    const unlockAgreement = () => {
-        if (isUnlocked) {
-            return;
-        }
-        isUnlocked = true;
-        updateProgressUI(100);
-        agreeCheckbox.disabled = false;
-        agreeCheckbox.scrollIntoView({ behavior: "smooth", block: "center" });
-        agreeCheckbox.focus({ preventScroll: true });
-        termsScrollTargets.forEach((target) => {
-            target.removeEventListener("scroll", onTermsScroll);
-            target.removeEventListener("touchmove", onTermsTouchMove);
-            target.removeEventListener("wheel", onTermsScroll);
-        });
-    };
-
-    const getActiveScrollTarget = () => {
-        if (!primaryTermsScrollTarget) {
-            return null;
-        }
-        return primaryTermsScrollTarget.scrollHeight > primaryTermsScrollTarget.clientHeight + 4
-            ? primaryTermsScrollTarget
-            : null;
-    };
-
-    const onTermsScroll = (event) => {
-        const eventTarget = event && event.currentTarget ? event.currentTarget : null;
-        const activeTarget = eventTarget && eventTarget.scrollHeight > eventTarget.clientHeight + 4
-            ? eventTarget
-            : getActiveScrollTarget();
-        if (!activeTarget) {
-            updateProgressUI(0);
-            return;
-        }
-
-        const readProgress = ((activeTarget.scrollTop + activeTarget.clientHeight) / activeTarget.scrollHeight) * 100;
-
-        updateProgressUI(readProgress);
-
-        const isAtBottom = Math.ceil(activeTarget.scrollTop + activeTarget.clientHeight) >= activeTarget.scrollHeight - 4;
-        if (isAtBottom) {
-            hasCompletedReading = true;
-            updateUnlockState();
-        }
-    };
-
-    const onTermsModalShown = () => {
-        if (window.innerWidth >= 768) {
-            agreeCheckbox.disabled = false;
-            isUnlocked = true;
-            hasCompletedReading = true;
-            return;
-        }
-        resetProgressState();
-        if (primaryTermsScrollTarget) {
-            primaryTermsScrollTarget.scrollTop = 0;
-        }
-        requestAnimationFrame(() => {
-            updateProgressUI(0);
-        });
-    };
-
-    const onTermsTouchMove = () => {
-        onTermsScroll();
-    };
-
-    termsScrollTargets.forEach((target) => {
-        if (target._termsScrollHandler) {
-            target.removeEventListener("scroll", target._termsScrollHandler);
-        }
-        if (target._termsTouchHandler) {
-            target.removeEventListener("touchmove", target._termsTouchHandler);
-        }
-        if (target._termsWheelHandler) {
-            target.removeEventListener("wheel", target._termsWheelHandler);
-        }
-        target._termsScrollHandler = onTermsScroll;
-        target._termsTouchHandler = onTermsTouchMove;
-        target._termsWheelHandler = onTermsScroll;
-        target.addEventListener("scroll", onTermsScroll);
-        target.addEventListener("touchmove", onTermsTouchMove, { passive: true });
-        target.addEventListener("wheel", onTermsScroll, { passive: true });
-    });
-
-    if (termsCompleteBtn) {
-        if (termsCompleteBtn._termsClickHandler) {
-            termsCompleteBtn.removeEventListener("click", termsCompleteBtn._termsClickHandler);
-        }
-        termsCompleteBtn._termsClickHandler = function () {
-            hasCompletedReading = true;
-            updateProgressUI(100);
-            updateUnlockState();
-        };
-        termsCompleteBtn.addEventListener("click", termsCompleteBtn._termsClickHandler);
-    }
-
-    if (termsModalEl._termsModalShownHandler) {
-        termsModalEl.removeEventListener("shown.bs.modal", termsModalEl._termsModalShownHandler);
-    }
-    termsModalEl._termsModalShownHandler = onTermsModalShown;
-    termsModalEl.addEventListener("shown.bs.modal", termsModalEl._termsModalShownHandler);
-
-    if (agreeCheckbox._termsCheckboxHandler) {
-        agreeCheckbox.removeEventListener("change", agreeCheckbox._termsCheckboxHandler);
-    }
-    agreeCheckbox._termsCheckboxHandler = function () {
-        bookNowBtn.disabled = !agreeCheckbox.checked;
-
-        if (!agreeCheckbox.checked) {
-            return;
-        }
-
-        if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
-            const termsModal = bootstrap.Modal.getOrCreateInstance(termsModalEl);
-            termsModal.hide();
-            return;
-        }
-
-        termsModalEl.classList.remove("show");
-        termsModalEl.style.display = "none";
-        termsModalEl.setAttribute("aria-hidden", "true");
-    };
-    agreeCheckbox.addEventListener("change", agreeCheckbox._termsCheckboxHandler);
-
-    resetProgressState();
-    updateUnlockState();
-}
-
-function openTermsModal() {
-    const termsModalEl = document.getElementById("termsModal");
-    if (!termsModalEl) {
-        return;
-    }
-
-    if (typeof bootstrap !== "undefined" && bootstrap.Modal) {
-        const termsModal = bootstrap.Modal.getOrCreateInstance(termsModalEl);
-        termsModal.show();
-        return;
-    }
-
-    termsModalEl.style.display = "block";
-    termsModalEl.classList.add("show");
-    termsModalEl.removeAttribute("aria-hidden");
-}
 </script>
-<!-- Terms Modal -->
-<div class="modal fade terms-modal" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true" style="display:none;">
-    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="termsModalLabel">Terms &amp; Conditions</h4>
-                <button
-                    type="button"
-                    class="btn-close"
-                    id="termsModalCloseBtn"
-                    data-bs-dismiss="modal"
-                    aria-label="Close"
-                    title="Close">
-                    <span class="visually-hidden">Close</span>
-                </button>
-            </div>
-                <div class="terms-fixed-head">
-                    <p class="subtitle mb-3">Read till the end, then tick the agreement checkbox below.</p>
-                    <button type="button" id="termsCompleteBtn" class="terms-complete-btn" aria-label="Terms reading progress">
-                        <span class="terms-complete-btn-text">Reading progress: 0%</span>
-                    </button>
-                </div>
-                <div class="modal-body" id="termsModalBody">
-                <div class="terms-mobile-content" id="termsMobileContent" aria-label="Terms and conditions content">
-                    <div class="terms-mobile-section">
-                        <h5>1. Booking &amp; Payment Policy</h5>
-                        <ul class="subtitle">
-                            <li><strong>Registration Advance:</strong> Updated to a 30% advance of total trip cost, explicitly stated as non-refundable.</li>
-                            <li><strong>Balance Payment:</strong> Cleared fully at least 15 days before arrival in Leh.</li>
-                            <li><strong>Tax Declaration:</strong> No GST is assessed for MSMEs registered with exempt turnover.</li>
-                        </ul>
-                    </div>
-                    <div class="terms-mobile-section">
-                        <h5>2. Refund and Cancellation Policy</h5>
-                        <ul class="subtitle">
-                            <li><strong>Cancellation Timeline:</strong> Refunds and deductions apply in tiers based on the cancellation timeline.</li>
-                        </ul>
-                    </div>
-                    <div class="terms-mobile-section">
-                        <h5>3. Route Changes, High-Altitude Risks &amp; Force Majeure</h5>
-                        <ul class="subtitle">
-                            <li><strong>Terrain Flexibility:</strong> Route alterations may be made for safety due to military restrictions, weather, cloudburst, and landslides in sensitive border zones such as Chumur and Demchok.</li>
-                            <li><strong>AMS Risk:</strong> Human limits and medical evacuations are the clients' financial responsibility.</li>
-                        </ul>
-                    </div>
-                    <div class="terms-mobile-section">
-                        <h5>4. Media, Cinematography &amp; Storytelling Rights</h5>
-                        <ul class="subtitle">
-                            <li><strong>Consent:</strong> Riders consent to being photographed or filmed on the road and at campsites.</li>
-                            <li><strong>Promotional Use:</strong> Resulting footage is Ibex Moto IP. Inform the ride captain before Day 1 if you prefer not to be on camera.</li>
-                        </ul>
-                    </div>
-                    <div class="terms-mobile-section">
-                        <h5>5. Rider Responsibility &amp; Liability</h5>
-                        <ul class="subtitle">
-                            <li><strong>License:</strong> A valid Indian Driving License for geared motorcycles is mandatory.</li>
-                            <li><strong>Vehicle Damage:</strong> Actual spare part cost is borne by the rider, or couple, for physical damage caused by falls, accidents, or reckless riding.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="form-wg save-in terms-agree-wrap">
-                    <label class="check-box">
-                        <input type="checkbox" id="agreeTermsBooking" name="agree_terms_booking" class="tf-checkbox" disabled>
-                        <span class="checkmark subtitle"><strong>I agree to the Terms and Conditions.</strong></span>
-                    </label>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 <!-- Share Modal -->
 <!-- Share Modal -->
 <div class="modal fade" id="shareModal" tabindex="-1">
@@ -1565,9 +1283,6 @@ function openTermsModal() {
                         <p class="subtitle">
                             Each 11-day expedition travels between Bali and Yogyakarta, with motorcycle and support vehicle, twin-sharing accommodation, and a tour leader.
                         </p>
-                        <button type="button" class="tf-btn primary hover-1 mt-3" data-bs-toggle="modal" data-bs-target="#brochureRequestModal">
-                            Get Your Brochure Here!
-                        </button>
                     </div>
                     <div id="tourInfoOverviewAnchor"></div>
                     <div class="box-property-detail property-schedule wow animate__animated animate__fadeInUp"
@@ -1982,151 +1697,59 @@ function openTermsModal() {
                                     </div>
                                 </div>
                             </div>
-                            <div class="tf-form-book booking-form" id="bookNowCard">
-                                <form action="" method="get" data-webhook-url="" data-success-redirect="">
-                                    <div class="form-topic h3">Book Your Tour</div>
-                                    <p role="note"><strong>Prices and terms are from a previous expedition and are not confirmed for Java.</strong> Please contact us to confirm them before booking.</p>
-                                    <div class="booking-form">
-                                        
-                                        
-                                        <p class="subtitle mt-3 mb-0">
-                                                Couple means one motorbike for 2 people. Single means one motorbike for 1 person.
-                                            </p>
-                                        <div class="form-group rider-type-group">
-                                            <div class="label h5 current">Is it a couple or individual?</div>
-                                            <div class="d-flex gap-4 mt-3">
-                                                <label class="check-box">
-                                                    <input type="radio" name="rider_type" value="single" checked>
-                                                    <span class="checkmark subtitle">Single</span>
-                                                </label>
-                                                <label class="check-box">
-                                                    <input type="radio" name="rider_type" value="couple">
-                                                    <span class="checkmark subtitle">Couple</span>
-                                                </label>
-                                            </div>
-                                            
-                                        </div>
-                                        <div class="label h5 current">Are you bringing your own bike?</div>
-                                            <div class="d-flex gap-4 mt-3">
-                                                <label class="check-box">
-                                                    <input type="radio" name="own_bike" value="yes">
-                                                    <span class="checkmark subtitle">Yes</span>
-                                                </label>
-                                                <label class="check-box">
-                                                    <input type="radio" name="own_bike" value="no" checked>
-                                                    <span class="checkmark subtitle">No</span>
-                                                </label>
-                                            </div>
-
-                                        <div class="form-group rider-fields" id="singleRiderFields">
-                                            <div class="label h5 current">Single Rider Details</div>
-                                            <div class="form-wg group-ip mt-3">
-                                                <div>
-                                                    <label class="sub-ip" for="single_name">Name</label>
-                                                    <input type="text" class="form-control" id="single_name" name="single_name" placeholder="Your name">
-                                                </div>
-                                                <div>
-                                                    <label class="sub-ip" for="single_age">Age</label>
-                                                    <input type="number" class="form-control" id="single_age" name="single_age" min="18" placeholder="18+">
-                                                </div>
-                                            </div>
-                                            <div class="form-wg group-ip mt-3">
-                                                <div>
-                                                    <label class="sub-ip" for="single_location">Location</label>
-                                                    <input type="text" class="form-control" id="single_location" name="single_location" placeholder="Your location">
-                                                </div>
-                                                <div>
-                                                    <label class="sub-ip" for="single_email">Email ID</label>
-                                                    <input type="email" class="form-control" id="single_email" name="single_email" placeholder="you@example.com">
-                                                </div>
-                                            </div>
-                                            <div class="form-wg group-ip mt-3">
-                                                <div>
-                                                    <label class="sub-ip" for="single_phone">Phone Number</label>
-                                                    <input type="tel" class="form-control" id="single_phone" name="single_phone" placeholder="Your phone number">
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                        <div class="form-group rider-fields" id="coupleRiderFields" style="display: none;">
-                                            <div class="label h5 current">Couple Rider Details</div>
-                                            <div class="form-wg group-ip mt-3">
-                                                <div>
-                                                    <label class="sub-ip" for="person1_name">Name</label>
-                                                    <input type="text" class="form-control" id="person1_name" name="person1_name" placeholder="Person 1">
-                                                </div>
-                                                <div>
-                                                    <label class="sub-ip" for="person1_age">Age</label>
-                                                    <input type="number" class="form-control" id="person1_age" name="person1_age" min="18" placeholder="18+">
-                                                </div>
-                                            </div>
-                                            <div class="form-wg group-ip mt-3">
-                                                <div>
-                                                    <label class="sub-ip" for="person2_name">Name</label>
-                                                    <input type="text" class="form-control" id="person2_name" name="person2_name" placeholder="Person 2">
-                                                </div>
-                                                <div>
-                                                    <label class="sub-ip" for="person2_age">Age</label>
-                                                    <input type="number" class="form-control" id="person2_age" name="person2_age" min="18" placeholder="18+">
-                                                </div>
-                                            </div>
-                                            <div class="form-wg group-ip mt-3">
-                                                <div>
-                                                    <label class="sub-ip" for="person1_location">Location</label>
-                                                    <input type="text" class="form-control" id="person1_location" name="person1_location" placeholder="Person 1">
-                                                </div>
-                                                <div>
-                                                    <label class="sub-ip" for="person1_email">Email ID</label>
-                                                    <input type="email" class="form-control" id="person1_email" name="person1_email" placeholder="person1@example.com">
-                                                </div>
-                                            </div>
-                                            <div class="form-wg group-ip mt-3">
-                                                <div>
-                                                    <label class="sub-ip" for="person1_phone">Phone Number</label>
-                                                    <input type="tel" class="form-control" id="person1_phone" name="person1_phone" placeholder="Person 1">
-                                                </div>
-                                            </div>
-                                            <div class="form-wg save-in mt-3">
-                                                <label class="check-box">
-                                                    <input type="checkbox" id="same_as_person1" name="same_as_person1" class="tf-checkbox" checked>
-                                                    <span class="checkmark subtitle">Same as Person 1</span>
-                                                </label>
-                                            </div>
-                                            <div id="person2ContactFields" style="display: none;">
-                                                <div class="form-wg group-ip mt-3">
-                                                    <div>
-                                                        <label class="sub-ip" for="person2_location">Location</label>
-                                                        <input type="text" class="form-control" id="person2_location" name="person2_location" placeholder="Person 2">
-                                                    </div>
-                                                    <div>
-                                                        <label class="sub-ip" for="person2_email">Email ID</label>
-                                                        <input type="email" class="form-control" id="person2_email" name="person2_email" placeholder="person2@example.com">
-                                                    </div>
-                                                </div>
-                                                <div class="form-wg group-ip mt-3">
-                                                    <div>
-                                                        <label class="sub-ip" for="person2_phone">Phone Number</label>
-                                                        <input type="tel" class="form-control" id="person2_phone" name="person2_phone" placeholder="Person 2">
-                                                    </div>
-                                                </div>
-                                            </div>
+                            <div class="tf-form-book brochure-form" id="brochureCard">
+                                <form id="brochureRequestForm">
+                                    <div class="form-topic h3">Get Your Broucher</div>
+                                    <p class="subtitle mt-3">Share your details and send us the prefilled WhatsApp message. Our team will send you the Java expedition brochure directly.</p>
+                                    <div class="form-group">
+                                        <div class="label h5" id="brochureRoleLabel">Are you a rider or pillion?</div>
+                                        <div class="d-flex gap-4" role="radiogroup" aria-labelledby="brochureRoleLabel">
+                                            <label class="check-box">
+                                                <input type="radio" name="rider_type" value="rider" checked required>
+                                                <span class="checkmark subtitle">Rider</span>
+                                            </label>
+                                            <label class="check-box">
+                                                <input type="radio" name="rider_type" value="pillion" required>
+                                                <span class="checkmark subtitle">Pillion</span>
+                                            </label>
                                         </div>
                                     </div>
-                                    <!-- Total -->
-                                    <div class="tf-booking-totals form-group">
-                                        <div class="tf-total-label h5">Total:</div>
-                                        <div class="tf-total-value h5">47,900/-</div>
-                                        <input type="hidden" name="total_amount" value="47900.00">
+                                    <div class="form-group">
+                                        <div class="form-wg group-ip">
+                                            <div>
+                                                <label class="sub-ip" for="brochureName">Name</label>
+                                                <input type="text" class="form-control" id="brochureName" name="name" autocomplete="name" maxlength="120" placeholder="Your name" required>
+                                            </div>
+                                            <div>
+                                                <label class="sub-ip" for="brochureAge">Age</label>
+                                                <input type="number" class="form-control" id="brochureAge" name="age" min="18" step="1" placeholder="18+" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-wg group-ip mt-3">
+                                            <div>
+                                                <label class="sub-ip" for="brochureLocation">Location</label>
+                                                <input type="text" class="form-control" id="brochureLocation" name="location" autocomplete="address-level2" maxlength="120" placeholder="Your city" required>
+                                            </div>
+                                            <div>
+                                                <label class="sub-ip" for="brochureEmail">Email ID</label>
+                                                <input type="email" class="form-control" id="brochureEmail" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-wg mt-3">
+                                            <label class="sub-ip" for="brochureMobile">WhatsApp number (with country code)</label>
+                                            <input type="tel" class="form-control" id="brochureMobile" name="mobile" autocomplete="tel" placeholder="+919876543210" maxlength="30" aria-describedby="brochureInstructions" required>
+                                        </div>
                                     </div>
-                                    <div class="read-terms-wrap">
-                                        <a id="readTermsBtn" class="read-terms-btn" href="#">
-                                            Read the Terms &amp; Conditions
-                                        </a>
+                                    <div class="form-check form-group">
+                                        <input type="checkbox" class="form-check-input" id="brochureConsent" name="consent" required>
+                                        <label class="form-check-label" for="brochureConsent">I consent to IBEXMOTO contacting me on WhatsApp about this brochure request.</label>
                                     </div>
-                                    <!-- Submit Button -->
-                                    <button id="bookingNowBtn" class="form-group tf-btn primary hover-1 w-full" type="submit" disabled>
-                                        <span class="d-inline-flex align-items-center gap-2">Booking Now <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon"></span>
+                                    <p class="subtitle mt-3" id="brochureInstructions">After your details are saved, WhatsApp will open. Press Send to request your brochure. Your number stays pending until our team checks the sender's number.</p>
+                                    <button class="form-group tf-btn primary hover-1 w-full" type="submit">
+                                        <span class="d-inline-flex align-items-center gap-2">Click Here for the Broucher <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="" class="icon"></span>
                                     </button>
+                                    <p class="subtitle mt-3" role="status" aria-live="polite"></p>
+                                    <a data-brochure-whatsapp hidden>Open WhatsApp and send your request</a>
                                 </form>
                             </div>
                             
@@ -2335,33 +1958,6 @@ function openTermsModal() {
     </div>
     <!-- End-Tour --><!--  Search -->
 
-    <div class="modal fade register-interest-modal" id="brochureRequestModal" tabindex="-1" aria-labelledby="brochureRequestTitle" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title" id="brochureRequestTitle">Get Your Brochure Here!</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <p class="mb-3">Please enter your WhatsApp number. Our team will send the Java expedition brochure directly to you</p>
-                    <form id="brochureRequestForm">
-                        <div class="mb-3">
-                            <label class="field-label" for="brochureMobile">WhatsApp number (with country code)</label>
-                            <input type="tel" class="form-control" id="brochureMobile" name="mobile" autocomplete="tel" placeholder="+919876543210" maxlength="30" aria-describedby="brochureInstructions" required>
-                        </div>
-                        <div class="form-check mb-3">
-                            <input type="checkbox" class="form-check-input" id="brochureConsent" name="consent" required>
-                            <label class="form-check-label" for="brochureConsent">I consent to IBEXMOTO contacting me on WhatsApp about this brochure request.</label>
-                        </div>
-                        <button type="submit" class="tf-btn primary hover-1 w-100">Continue on WhatsApp</button>
-                        <p class="mt-3" role="status" aria-live="polite"></p>
-                        <a data-brochure-whatsapp hidden>Open WhatsApp and send your request</a>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script src="js/jquery.min.js"></script>
     <script src="js/bootstrap.bundle.min.js"></script>
     <script src="js/swiper-bundle.min.js"></script>
@@ -2372,7 +1968,7 @@ function openTermsModal() {
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js?v=20261222-4"></script>
+    <script src="js/main.js?v=20261222-5"></script>
     <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 

@@ -4,14 +4,17 @@ const path = require("node:path");
 const test = require("node:test");
 const vm = require("node:vm");
 
-function createWebhook() {
+function createWebhook(initialHeaders = []) {
   const rows = [];
+  const headers = initialHeaders.slice();
   let sheetName;
   const sheet = {
-    getRange() {
+    getRange(row, column, rowCount, columnCount) {
       return {
-        getValues: () => [Array(8).fill("")],
-        setValues() {},
+        getValues: () => [Array.from({ length: columnCount }, (_, index) => headers[column - 1 + index] || "")],
+        setValues(values) {
+          values[0].forEach((value, index) => { headers[column - 1 + index] = value; });
+        },
       };
     },
     appendRow(row) { rows.push(row); },
@@ -45,6 +48,7 @@ function createWebhook() {
     }),
     capabilities: () => context.doGet(),
     rows,
+    headers,
     sheetName: () => sheetName,
   };
 }
@@ -59,6 +63,7 @@ test("brochure requests record consent and stay pending regardless of claimed ve
     verification_status: "verified",
     source_page: "=untrusted",
   });
+
   assert.equal(result.ok, true);
   assert.equal(result.type, "brochure_request");
   assert.equal(result.request_id, "brochure-reference");
@@ -70,6 +75,55 @@ test("brochure requests record consent and stay pending regardless of claimed ve
   assert.ok(Number.isFinite(Date.parse(row[5])));
   assert.equal(row[6], "Pending manual confirmation");
   assert.equal(row[7], "'=untrusted");
+});
+
+test("detailed rider and pillion requests append columns without changing the existing sheet layout", () => {
+  for (const riderType of ["rider", "pillion"]) {
+    const originalHeaders = Array.from({ length: 8 }, (_, index) => `Existing column ${index + 1}`);
+    const webhook = createWebhook(originalHeaders);
+    const result = webhook.submit({
+      lead_type: "brochure_request",
+      brochure_form_version: 2,
+      name: "=Test Traveller",
+      age: 30,
+      location: "=Test City",
+      email: "traveller@example.com",
+      rider_type: riderType,
+      mobile: "+12025550123",
+      consent: true,
+    });
+    assert.equal(result.ok, true);
+    assert.equal(webhook.capabilities().brochure_form_version, 2);
+    assert.deepEqual(webhook.headers.slice(0, 8), originalHeaders);
+    assert.deepEqual(webhook.headers.slice(8), ["Name", "Age", "Location", "Email", "Rider / Pillion"]);
+    assert.deepEqual(Array.from(webhook.rows[0].slice(8)), [
+      "'=Test Traveller", 30, "'=Test City", "'traveller@example.com", riderType,
+    ]);
+    assert.equal(webhook.rows[0][6], "Pending manual confirmation");
+  }
+});
+
+test("detailed brochure requests reject missing or invalid traveller details before writing", () => {
+  const valid = {
+    lead_type: "brochure_request",
+    brochure_form_version: 2,
+    name: "Test Traveller",
+    age: 30,
+    location: "Test City",
+    email: "traveller@example.com",
+    rider_type: "rider",
+    mobile: "+12025550123",
+    consent: true,
+  };
+  for (const invalid of [
+    { name: " " }, { location: "" }, { age: "" }, { age: 17 }, { age: 18.5 },
+    { email: "invalid" }, { rider_type: "couple" }, { brochure_form_version: 3 },
+  ]) {
+    const webhook = createWebhook();
+    assert.equal(webhook.submit({ ...valid, ...invalid }).ok, false);
+    assert.equal(webhook.rows.length, 0);
+    assert.equal(webhook.headers.length, 0);
+  }
 });
 
 test("brochure requests reject invalid international numbers or missing explicit consent", () => {
