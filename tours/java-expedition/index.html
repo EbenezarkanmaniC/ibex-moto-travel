@@ -488,16 +488,13 @@
             position: relative;
         }
 
-        #tourInfoCard.showing-video > .form-topic,
-        #tourInfoCard.showing-video > .info-list {
-            visibility: hidden;
-        }
-
         #tourInfoVideo {
-            position: absolute;
-            inset: 0;
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin-top: 16px;
             overflow: hidden;
-            border-radius: inherit;
+            border-radius: 16px;
         }
 
         #tourInfoVideo video {
@@ -527,13 +524,16 @@
             color: inherit;
         }
 
+        @media (min-width: 1200px) {
+            .property-schedule .tour-plan-item > #tourInfoVideo {
+                width: calc(100% - 48px);
+                margin-left: 48px;
+            }
+        }
+
         @media (max-width: 1199px) {
             .tour-plan-item > #tourInfoVideo {
-                position: relative;
-                inset: auto;
-                width: 100%;
                 height: var(--tour-video-height);
-                margin-top: 16px;
                 border-radius: 16px;
             }
         }
@@ -724,13 +724,9 @@ function initJavaItineraryVideo() {
         const selectedRoute = document.getElementById(`java-route-${selectedBatch.value.slice(-1)}`);
         const selectedPanel = [...expandedDays].find((panel) => selectedRoute.contains(panel));
         const desktop = window.matchMedia("(min-width: 1200px)").matches;
-        card.classList.toggle("showing-video", Boolean(selectedPanel) && desktop);
         if (selectedPanel) {
             let moved = false;
-            if (desktop && videoContainer.parentElement !== card) {
-                card.appendChild(videoContainer);
-                moved = true;
-            } else if (!desktop && selectedPanel.nextElementSibling !== videoContainer) {
+            if (selectedPanel.nextElementSibling !== videoContainer) {
                 selectedPanel.insertAdjacentElement("afterend", videoContainer);
                 moved = true;
             }
