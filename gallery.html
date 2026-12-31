@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gallery | IBEXMOTO</title>
+    <meta name="description" content="Explore photos from IBEX Moto Travel expeditions and the roads less travelled.">
+    <base href="/">
+    <script>
+        if (window.location.hostname.endsWith(".github.io")) {
+            var projectPath = window.location.pathname.match(/^\/ibex-moto-travel(?:-prod)?(?:\/|$)/);
+            if (projectPath) {
+                document.querySelector("base").href = projectPath[0].replace(/\/?$/, "/");
+            }
+        }
+    </script>
+    <link rel="preload" as="style" href="fonts/fonts.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="fonts/font-icons.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="css/boostrap.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="css/animate.css" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="css/style.css?v=20261221-2" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
+    <noscript><link rel="stylesheet" href="fonts/font-icons.css"></noscript>
+    <noscript><link rel="stylesheet" href="css/boostrap.css"></noscript>
+    <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
+    <noscript><link rel="stylesheet" href="css/style.css?v=20261221-2"></noscript>
+    <link rel="icon" type="image/png" sizes="32x32" href="images/logo/logo-app.png">
+    <link rel="shortcut icon" href="images/logo/logo-app.png">
+    <link rel="apple-touch-icon" href="images/logo/logo-app.png">
+    <style>
+        .gallery-section {
+            padding-top: 144px;
+            padding-bottom: 96px;
+        }
+
+        .gallery-heading {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .gallery-heading .subtitle {
+            max-width: 640px;
+            margin: 12px auto 0;
+        }
+
+        .expedition-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .expedition-gallery a {
+            display: block;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #e9e3da;
+        }
+
+        .expedition-gallery img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .expedition-gallery a:hover img {
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 991px) {
+            .gallery-section {
+                padding-top: 112px;
+                padding-bottom: 64px;
+            }
+
+            .expedition-gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 14px;
+            }
+        }
+
+        @media (max-width: 575px) {
+            .expedition-gallery {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="preload preload-container">
+        <div class="preload-logo">
+            <div class="spinner"></div>
+            <img loading="eager" fetchpriority="high" decoding="async" src="images/logo/logo-146.webp" srcset="images/logo/logo-146.webp 146w, images/logo/logo-292.webp 292w" sizes="146px" width="146" height="122" alt="IBEXMOTO">
+        </div>
+    </div>
+    <div id="shared-header"></div>
+    <script src="js/shared-header.js?v=20261229-1"></script>
+
+    <main class="flat-section gallery-section">
+        <div class="container">
+            <div class="gallery-heading">
+                <h1 class="title h1">Expedition Gallery</h1>
+                <p class="subtitle">A look at the people, places, and roads that make every expedition unforgettable.</p>
+            </div>
+            <div class="expedition-gallery">
+                <a href="images/locations/tour-00.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-00-768.webp" alt="Motorcycle expedition scenery" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-01.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-01-768.webp" alt="Riders travelling through the mountains" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-02.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-02-768.webp" alt="Motorcycle journey through remote terrain" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-03.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-03-768.webp" alt="Expedition route through a mountain landscape" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-04.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-04-768.webp" alt="Motorcycle expedition landscape" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-05.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-05-768.webp" alt="Riders exploring a high-altitude route" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-10.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-10.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-12.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-12.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-14.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-14.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-15.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-15.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-93.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-93.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                </a>
+                <a href="images/locations/tour-96.webp" data-fancybox="expedition-gallery">
+                    <img src="images/locations/tour-96.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/jquery.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/swiper-bundle.min.js"></script>
+    <script src="js/swiper.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script src="js/fancybox.umd.js"></script>
+    <script>Fancybox.bind("[data-fancybox]", {});</script>
+    <script src="js/main.js?v=20261222-5"></script>
+    <script src="js/shared-footer.js?v=20261105-5"></script>
+</body>
+</html>

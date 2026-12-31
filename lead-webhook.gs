@@ -238,6 +238,45 @@ function handleRegisterInterest(ss, data) {
 }
 
 function handleEnquiryLead(ss, data) {
+  if (firstValue(data, ["website"])) {
+    return { skipped: true, reason: "spam_check" };
+  }
+
+  const name = firstValue(data, ["name"]);
+  const email = firstValue(data, ["email"]).toLowerCase();
+  const phone = firstValue(data, ["phone", "mobile"]);
+  const interest = firstValue(data, ["interest"]);
+  const message = firstValue(data, ["message"]);
+  const phoneDigits = phone.replace(/\D/g, "");
+  const validInterests = [
+    "Ladakh Expedition",
+    "South-India Expedition",
+    "Spiti Expedition",
+    "Java Expedition",
+    "Vietnam Expedition",
+    "Cambodia Expedition",
+    "Others"
+  ];
+
+  if (name.length < 2 || name.length > 120) {
+    throw new Error("Enter a name between 2 and 120 characters.");
+  }
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    throw new Error("Enter a valid email address.");
+  }
+  if (phoneDigits.length < 7 || phoneDigits.length > 15 ||
+      /^(\d)\1+$/.test(phoneDigits) ||
+      ["1000000000", "1234567890", "0123456789"].indexOf(phoneDigits) !== -1) {
+    throw new Error("Enter a valid phone number.");
+  }
+  if (validInterests.indexOf(interest) === -1) {
+    throw new Error("Select an available area of interest.");
+  }
+  if (message.length < 10 || message.length > 2000 ||
+      message.split(/\s+/).filter(Boolean).length > 60) {
+    throw new Error("Enter a message between 10 and 2000 characters, with no more than 60 words.");
+  }
+
   const sheet = ensureSheetWithHeaders(ss, ENQUIRY_SHEET_NAME, enquiryHeaders());
 
   const now = new Date();
@@ -245,11 +284,11 @@ function handleEnquiryLead(ss, data) {
 
   const row = [
     submittedAt,
-    firstValue(data, ["name"]),
-    firstValue(data, ["email"]),
-    firstValue(data, ["phone", "mobile"]),
-    firstValue(data, ["interest"]),
-    firstValue(data, ["message"]),
+    name,
+    email,
+    phone,
+    interest,
+    message,
     firstValue(data, ["source_page", "tour_page"]),
     safeJson(data)
   ];
@@ -258,11 +297,11 @@ function handleEnquiryLead(ss, data) {
 
   const subject = "New contact enquiry received";
   const html = enquiryEmailHtml({
-    name: firstValue(data, ["name"]),
-    email: firstValue(data, ["email"]),
-    phone: firstValue(data, ["phone", "mobile"]),
-    interest: firstValue(data, ["interest"]),
-    message: firstValue(data, ["message"]),
+    name: name,
+    email: email,
+    phone: phone,
+    interest: interest,
+    message: message,
     sourcePage: firstValue(data, ["source_page", "tour_page"]),
     submittedAt
   });

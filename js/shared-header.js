@@ -2,7 +2,7 @@
   "use strict";
 
   function getSharedHeaderHtml() {
-    var urls = ["header.html?v=20261105-5", "header.html"];
+    var urls = ["header.html?v=20261229-1", "header.html"];
 
     for (var i = 0; i < urls.length; i += 1) {
       try {

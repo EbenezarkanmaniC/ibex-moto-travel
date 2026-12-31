@@ -37,6 +37,8 @@
     "/tours/java-expedition": "tours/java-expedition/index.html",
     "/tours/java-expedition/index.html": "tours/java-expedition/index.html",
     "/tours/himalayan-expedition": "tours/ladhak-expedition/index.html",
+    "/gallery": "gallery.html",
+    "/gallery.html": "gallery.html",
     "/journal": "bloggrid.html",
     "/journal/our-experience-in-ladakh": "journal/our-experience-in-ladakh/index.html",
     "/journal/timing-the-mountains": "journal/timing-the-mountains/index.html",
@@ -102,6 +104,10 @@
       baseName === "contactus.html"
     ) {
       return "/contact";
+    }
+
+    if (normalizedPath === "/gallery" || pathKey === "gallery.html" || mappedPage === "gallery.html") {
+      return "/gallery";
     }
 
     if (
@@ -3232,6 +3238,25 @@
     }
 
     var requiredFields = ["name", "email", "phone", "interest", "message"];
+    var phoneField = form.querySelector("#phone");
+
+    function validateContactPhone(showMessage) {
+      if (!phoneField) return true;
+
+      var digits = phoneField.value.replace(/\D/g, "");
+      var isPlaceholder = /^(.)\1+$/.test(digits) ||
+        ["1000000000", "1234567890", "0123456789"].indexOf(digits) !== -1;
+      var isValid = digits.length >= 7 && digits.length <= 15 && !isPlaceholder;
+      phoneField.setCustomValidity(isValid ? "" : "Enter a valid phone number.");
+      if (!isValid && showMessage) phoneField.reportValidity();
+      return isValid;
+    }
+
+    if (phoneField) {
+      phoneField.addEventListener("input", function () {
+        validateContactPhone(false);
+      });
+    }
 
     function countWords(value) {
       return (value || "")
@@ -3276,8 +3301,9 @@
       });
 
       var isMessageValid = validateContactMessage(true);
+      var isPhoneValid = validateContactPhone(true);
 
-      if (!hasAllRequired || !form.checkValidity() || !isMessageValid) {
+      if (!hasAllRequired || !form.checkValidity() || !isMessageValid || !isPhoneValid) {
         form.reportValidity();
         return;
       }
@@ -3293,6 +3319,7 @@
         phone: (formData.get("phone") || "").toString().trim(),
         interest: (formData.get("interest") || "").toString().trim(),
         message: (formData.get("message") || "").toString().trim(),
+        website: (formData.get("website") || "").toString().trim(),
         submitted_at: new Date().toISOString(),
         send_email: true,
       };

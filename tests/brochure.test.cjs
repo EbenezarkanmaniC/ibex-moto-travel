@@ -140,3 +140,51 @@ test("brochure requests reject invalid international numbers or missing explicit
     assert.equal(webhook.rows.length, 0);
   }
 });
+
+test("contact enquiries validate required details before saving or sending email", () => {
+  const valid = {
+    lead_type: "contact_enquiry",
+    name: "Alex Rider",
+    email: "alex@example.com",
+    phone: "+1 202 555 0123",
+    interest: "Ladakh Expedition",
+    message: "I would like to know more about your next trip.",
+  };
+  const webhook = createWebhook();
+  const result = webhook.submit(valid);
+  assert.equal(result.ok, true);
+  assert.equal(result.type, "contact_enquiry");
+  assert.equal(webhook.sheetName(), "Enquiry");
+  assert.equal(webhook.rows.length, 1);
+  assert.equal(webhook.rows[0][2], "alex@example.com");
+
+  for (const invalid of [
+    { name: "" },
+    { email: "not-an-email" },
+    { phone: "1000000000" },
+    { phone: "1234567890" },
+    { interest: "Unknown" },
+    { message: "Tourist" },
+  ]) {
+    const invalidWebhook = createWebhook();
+    assert.equal(invalidWebhook.submit({ ...valid, ...invalid }).ok, false);
+    assert.equal(invalidWebhook.rows.length, 0);
+    assert.equal(invalidWebhook.headers.length, 0);
+  }
+});
+
+test("contact honeypot submissions are silently discarded", () => {
+  const webhook = createWebhook();
+  const result = webhook.submit({
+    lead_type: "contact_enquiry",
+    website: "https://spam.example",
+  });
+  assert.deepEqual(result, {
+    ok: true,
+    type: "contact_enquiry",
+    skipped: true,
+    reason: "spam_check",
+  });
+  assert.equal(webhook.rows.length, 0);
+  assert.equal(webhook.headers.length, 0);
+});

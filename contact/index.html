@@ -108,7 +108,7 @@
         </div>
         <!-- Header -->
         <div id="shared-header"></div>
-        <script src="js/shared-header.js?v=20261105-5"></script>
+        <script src="js/shared-header.js?v=20261229-1"></script>
 
         <!-- Contact Intro -->
         <div class="tf-vacation-hero-v2 flat-section pt-0">
@@ -187,6 +187,8 @@
                                 name="name"
                                 type="text"
                                 placeholder="Your name"
+                                required
+                                maxlength="120"
                                 >
                         </div>
                         <div class="form-group">
@@ -196,6 +198,8 @@
                                 name="email"
                                 type="email"
                                 placeholder="Your email"
+                                required
+                                maxlength="254"
                                 >
                         </div>
                         <div class="form-group">
@@ -203,13 +207,15 @@
                             <input
                                 id="phone"
                                 name="phone"
-                                type="text"
+                                type="tel"
                                 placeholder="Your phone number"
+                                required
+                                maxlength="30"
                                 >
                         </div>
                         <div class="form-group">
                             <label for="interest">What are you interested in?</label>
-                            <select id="interest" name="interest">
+                            <select id="interest" name="interest" required>
                                 <option value="">Select</option>
                                 <option value="Ladakh Expedition">Ladakh Expedition</option>
                                 <option value="South-India Expedition">South-India Expedition</option>
@@ -226,7 +232,14 @@
                                 id="message"
                                 name="message"
                                 placeholder="Your message"
+                                required
+                                minlength="10"
+                                maxlength="2000"
                                 ></textarea>
+                        </div>
+                        <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden;">
+                            <label for="contact-website">Website</label>
+                            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
                         </div>
                         <div class="full mt-8">
                             <button type="submit" class="tf-btn primary hover-1">
@@ -247,7 +260,7 @@
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js?v=20261222-5"></script>
+    <script src="js/main.js?v=20261231-1"></script>
         <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 

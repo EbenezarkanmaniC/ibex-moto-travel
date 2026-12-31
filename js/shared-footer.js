@@ -16,6 +16,7 @@ function initSharedFooter() {
         if (normalizedPath === "/" || pathKey === "index.html") return "/";
         if (normalizedPath === "/about" || pathKey === "aboutus.html" || pathKey === "about/index.html" || baseName === "aboutus.html") return "/about";
         if (normalizedPath === "/contact" || pathKey === "contactus.html" || pathKey === "contact/index.html" || baseName === "contactus.html") return "/contact";
+        if (normalizedPath === "/gallery" || pathKey === "gallery.html") return "/gallery";
         if (normalizedPath === "/tours" || pathKey === "liststylefullwidth.html" || pathKey === "toursingle1.html" || pathKey === "tours/index.html" || pathKey === "tours/ladhak-expedition/index.html" || pathKey.indexOf("tours/") === 0 || baseName === "liststylefullwidth.html" || baseName === "toursingle1.html" || baseName === "index.html" && pathKey.indexOf("tours/") === 0) return "/tours";
         if (normalizedPath === "/journal" || pathKey === "bloggrid.html" || baseName === "bloggrid.html" || baseName.indexOf("blogdetail") === 0 || pathKey.indexOf("journal/") === 0) return "/journal";
 
