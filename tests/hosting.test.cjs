@@ -280,6 +280,25 @@ test("Java calendar follows batch selection across load and resize", () => {
 
 test("Java itinerary video follows the expanded day and responsive layout", async () => {
   const html = read("tours/java-expedition/index.html");
+  const dayVideos = [
+    "https://ik.imagekit.io/xu0yqqzly/airport.mp4",
+    "https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/77.mp4",
+    "https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/33.mp4",
+  ];
+  const assignments = [
+    [1, 1, dayVideos[0]],
+    [1, 2, dayVideos[1]],
+    [1, 3, dayVideos[2]],
+    [1, 11, dayVideos[0]],
+    [2, 11, dayVideos[0]],
+    [2, 10, dayVideos[1]],
+    [2, 9, dayVideos[2]],
+  ];
+  for (const [batch, day, video] of assignments) {
+    assert.ok(html.includes(`id="batch-${batch}-day-${day}" data-bs-parent="#java-route-${batch}" data-video-src="${video}"`));
+  }
+  assert.doesNotMatch(html, /id="batch-2-day-[123]"[^>]*data-video-src=/);
+  assert.doesNotMatch(html, /\.tour-plan-item > #tourInfoVideo\s*\{[^}]*height:/s);
   assert.doesNotMatch(html.match(/<video id="tourInfoVideoPlayer"[^>]*>/)[0], /\bcontrols\b/);
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .find((match) => match[1].includes("function initJavaItineraryVideo"))[1];
@@ -287,8 +306,9 @@ test("Java itinerary video follows the expanded day and responsive layout", asyn
     events: {},
     addEventListener(event, callback) { this.events[event] = callback; },
   });
-  const panels = Array.from({ length: 3 }, () => ({
+  const panels = Array.from({ length: 3 }, (_, index) => ({
     ...eventTarget(),
+    dataset: { videoSrc: dayVideos[index] },
     classList: { contains: () => false },
     insertAdjacentElement(position, element) {
       panels.forEach((panel) => { panel.nextElementSibling = null; });
@@ -297,19 +317,10 @@ test("Java itinerary video follows the expanded day and responsive layout", asyn
     },
   }));
   const radios = [eventTarget(), eventTarget()];
-  const classes = new Set();
-  const card = {
-    classList: { toggle: (name, enabled) => enabled ? classes.add(name) : classes.delete(name) },
-    offsetHeight: 500,
-    appendChild(element) {
-      panels.forEach((panel) => { panel.nextElementSibling = null; });
-      element.parentElement = this;
-    },
-  };
+  const card = {};
   const container = {
     hidden: true,
     parentElement: card,
-    style: { setProperty(name, value) { this[name] = value; } },
   };
   const status = { hidden: true };
   const fallback = { hidden: true };
@@ -344,54 +355,41 @@ test("Java itinerary video follows the expanded day and responsive layout", asyn
     querySelectorAll: (selector) => selector.includes(".plan-content") ? panels : radios,
   };
   let width = 1400;
-  let onCardResize;
-  class ResizeObserver {
-    constructor(callback) { onCardResize = callback; }
-    observe() {}
-  }
   const window = {
     ...eventTarget(),
-    ResizeObserver,
     matchMedia: (query) => ({ matches: query.includes("min-width") ? width >= 1200 : width <= 991 }),
   };
   const init = script.slice(script.indexOf("function initJavaItineraryVideo"), script.indexOf("function isMobileCalendarView"));
   vm.runInNewContext(init + "\ninitJavaItineraryVideo();", { document, window, console: { warn() {} } });
 
   panels[0].events["show.bs.collapse"]();
-  assert.equal(classes.has("showing-video"), true);
   assert.equal(container.hidden, false);
-  assert.equal(video.src, "landscape.mp4");
+  assert.equal(video.src, dayVideos[0]);
   assert.equal(video.plays, 1);
   panels[1].events["show.bs.collapse"]();
   panels[0].events["hide.bs.collapse"]();
   assert.equal(container.hidden, false);
-  assert.equal(video.plays, 1);
+  assert.equal(video.src, dayVideos[1]);
+  assert.equal(video.plays, 2);
 
   width = 900;
   window.events.resize();
-  assert.equal(video.src, "vertical.mp4");
-  assert.equal(classes.has("showing-video"), false);
+  assert.equal(video.src, dayVideos[1]);
   assert.equal(container.parentElement, panels[1]);
-  assert.equal(container.style["--tour-info-card-height"], "500px");
-  card.offsetHeight = 550;
-  onCardResize();
-  assert.equal(container.style["--tour-info-card-height"], "550px");
   selectedBatch = "batch-2";
   radios[1].events.change();
   assert.equal(container.hidden, true);
-  assert.equal(classes.has("showing-video"), false);
   assert.equal(video.pauses, 1);
   panels[2].events["show.bs.collapse"]();
   assert.equal(container.hidden, false);
   assert.equal(container.parentElement, panels[2]);
+  assert.equal(video.src, dayVideos[2]);
   width = 1200;
   window.events.resize();
-  assert.equal(container.parentElement, card);
-  assert.equal(classes.has("showing-video"), true);
-  assert.equal(video.src, "landscape.mp4");
+  assert.equal(container.parentElement, panels[2]);
+  assert.equal(video.src, dayVideos[2]);
   panels[2].events["hide.bs.collapse"]();
   assert.equal(container.hidden, true);
-  assert.equal(classes.has("showing-video"), false);
   playbackFails = true;
   panels[2].events["show.bs.collapse"]();
   await Promise.resolve();

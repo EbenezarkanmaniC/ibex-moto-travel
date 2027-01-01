@@ -531,13 +531,6 @@
             }
         }
 
-        @media (max-width: 1199px) {
-            .tour-plan-item > #tourInfoVideo {
-                height: var(--tour-video-height);
-                border-radius: 16px;
-            }
-        }
-
         .terms-complete-btn {
             --terms-progress: 0%;
             margin-top: 0;
@@ -673,31 +666,30 @@ function updateSelectedBatchCalendar() {
 
 function initJavaItineraryVideo() {
     const card = document.getElementById("tourInfoCard");
-    const calendar = document.querySelector(".property-calendar .calendar-compact");
     const videoContainer = document.getElementById("tourInfoVideo");
     const video = document.getElementById("tourInfoVideoPlayer");
     const fallback = document.getElementById("tourInfoVideoFallback");
     const status = document.getElementById("tourInfoVideoStatus");
     const retry = document.getElementById("tourInfoVideoRetry");
-    if (!card || !calendar || !videoContainer || !video || !fallback || !status || !retry) return;
+    if (!card || !videoContainer || !video || !fallback || !status || !retry) return;
 
     const panels = document.querySelectorAll(".java-route-choice .plan-content");
     const expandedDays = new Set([...panels].filter((panel) => panel.classList.contains("show")));
     let playbackAttempt = 0;
+    let activePanel = null;
 
-    function updateVideoHeight() {
-        const reference = isMobileCalendarView() ? calendar : card;
-        videoContainer.style.setProperty("--tour-video-height", `${reference.getBoundingClientRect().height}px`);
-    }
-
-    function preferredVideoSource() {
+    function preferredVideoSource(panel = activePanel) {
+        if (panel && panel.dataset.videoSrc) {
+            return panel.dataset.videoSrc;
+        }
         return window.matchMedia("(max-width: 991px)").matches
             ? video.dataset.mobileSrc
             : video.dataset.desktopSrc;
     }
 
-    function playVideo() {
-        const source = preferredVideoSource();
+    function playVideo(panel = activePanel) {
+        if (panel) activePanel = panel;
+        const source = preferredVideoSource(activePanel);
         if (video.getAttribute("src") !== source) {
             video.setAttribute("src", source);
             video.load();
@@ -723,23 +715,22 @@ function initJavaItineraryVideo() {
         const selectedBatch = document.querySelector('input[name="java-route"]:checked');
         const selectedRoute = document.getElementById(`java-route-${selectedBatch.value.slice(-1)}`);
         const selectedPanel = [...expandedDays].find((panel) => selectedRoute.contains(panel));
-        const desktop = window.matchMedia("(min-width: 1200px)").matches;
         if (selectedPanel) {
             let moved = false;
             if (selectedPanel.nextElementSibling !== videoContainer) {
                 selectedPanel.insertAdjacentElement("afterend", videoContainer);
                 moved = true;
             }
-            if (!desktop) {
-                updateVideoHeight();
-            }
             const wasHidden = videoContainer.hidden;
             videoContainer.hidden = false;
-            if (wasHidden || moved) playVideo();
+            const sourceChanged = video.getAttribute("src") !== preferredVideoSource(selectedPanel);
+            if (wasHidden || moved || sourceChanged) playVideo(selectedPanel);
+            else activePanel = selectedPanel;
         } else if (!videoContainer.hidden) {
             playbackAttempt += 1;
             video.pause();
             videoContainer.hidden = true;
+            activePanel = null;
         }
     }
 
@@ -756,7 +747,7 @@ function initJavaItineraryVideo() {
     document.querySelectorAll('input[name="java-route"]').forEach((batch) => {
         batch.addEventListener("change", updateVideo);
     });
-    retry.addEventListener("click", playVideo);
+    retry.addEventListener("click", () => playVideo());
     video.addEventListener("playing", () => { fallback.hidden = true; });
     video.addEventListener("error", () => {
         status.textContent = "The expedition video could not be loaded.";
@@ -765,17 +756,10 @@ function initJavaItineraryVideo() {
     });
     window.addEventListener("resize", () => {
         updateVideo();
-        if (!videoContainer.hidden && video.getAttribute("src") !== preferredVideoSource()) playVideo();
+        if (!videoContainer.hidden && video.getAttribute("src") !== preferredVideoSource(activePanel)) {
+            playVideo(activePanel);
+        }
     });
-    if (window.ResizeObserver) {
-        const observer = new window.ResizeObserver(() => {
-            if (!videoContainer.hidden && !window.matchMedia("(min-width: 1200px)").matches) {
-                updateVideoHeight();
-            }
-        });
-        observer.observe(card);
-        observer.observe(calendar);
-    }
     updateVideo();
 }
 
@@ -1215,7 +1199,7 @@ function copyShareLink() {
                                 <div class="item hover-img">
                                     <div class="destination-post">
                                         <a class="img-style">
-                                            <img loading="lazy" decoding="async" src="images/locations/tour-05.webp" alt="img-tour">
+                                            <img loading="eager" fetchpriority="high" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/1.jpg" srcset="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/1.jpg 800w, https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-80,fo-auto/1.jpg 1600w" sizes="(max-width: 575px) 92vw, 100vw" alt="Java expedition photo 1">
                                         </a>
                                     </div>
                                 </div>
@@ -1224,7 +1208,7 @@ function copyShareLink() {
                                 <div class="item hover-img">
                                     <div class="destination-post">
                                         <a class="img-style">
-                                            <img loading="lazy" decoding="async" src="images/locations/tour-50.webp" alt="img-tour">
+                                            <img loading="lazy" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/2.jpg" srcset="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/2.jpg 800w, https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-80,fo-auto/2.jpg 1600w" sizes="(max-width: 575px) 92vw, 100vw" alt="Java expedition photo 2">
                                         </a>
                                     </div>
                                 </div>
@@ -1233,7 +1217,7 @@ function copyShareLink() {
                                 <div class="item hover-img">
                                     <div class="destination-post">
                                         <a class="img-style">
-                                            <img loading="lazy" decoding="async" src="images/locations/tour-51.webp" alt="img-tour">
+                                            <img loading="lazy" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/4.jpg" srcset="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/4.jpg 800w, https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-80,fo-auto/4.jpg 1600w" sizes="(max-width: 575px) 92vw, 100vw" alt="Java expedition photo 3">
                                         </a>
                                     </div>
                                 </div>
@@ -1242,7 +1226,7 @@ function copyShareLink() {
                                 <div class="item hover-img">
                                     <div class="destination-post">
                                         <a class="img-style">
-                                            <img loading="lazy" decoding="async" src="images/locations/tour-60.webp" alt="img-tour">
+                                            <img loading="lazy" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/8.jpg" srcset="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/8.jpg 800w, https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-80,fo-auto/8.jpg 1600w" sizes="(max-width: 575px) 92vw, 100vw" alt="Java expedition photo 4">
                                         </a>
                                     </div>
                                 </div>
@@ -1251,7 +1235,7 @@ function copyShareLink() {
                                 <div class="item hover-img">
                                     <div class="destination-post">
                                         <a class="img-style">
-                                            <img loading="lazy" decoding="async" src="images/locations/tour-63.webp" alt="img-tour">
+                                            <img loading="lazy" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/5.jpg" srcset="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/5.jpg 800w, https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-80,fo-auto/5.jpg 1600w" sizes="(max-width: 575px) 92vw, 100vw" alt="Java expedition photo 5">
                                         </a>
                                     </div>
                                 </div>
@@ -1261,7 +1245,7 @@ function copyShareLink() {
                             <div class="sw-pagination sw-pagination-topchose text-center"></div>
                         </div>
                     </div>
-                    <p class="subtitle mt-3">Images are illustrative and will be updated for the Java expedition.</p>
+                    <p class="subtitle mt-3">Explore the landscapes and highlights of our Java expedition.</p>
                 </div>
             </div>
         </div>
@@ -1321,7 +1305,7 @@ function copyShareLink() {
                                         <div class="title-plan h5">Day 1: Arrival in Denpasar (DPS)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="batch-1-day-1" data-bs-parent="#java-route-1">
+                                    <div class="plan-content collapse" id="batch-1-day-1" data-bs-parent="#java-route-1" data-video-src="https://ik.imagekit.io/xu0yqqzly/airport.mp4">
                                         <p class="plan-answer subtitle">Airport pickup, motorcycle handover, IDP and gear check, luggage loading and welcome briefing.<br><strong>Overnight:</strong> Bali (Canggu / Denpasar)</p>
                                     </div>
                                 </li>
@@ -1331,7 +1315,7 @@ function copyShareLink() {
                                         <div class="title-plan h5">Day 2: Denpasar to Ketapang to Mount Ijen (~150 km + 1-hour ferry)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="batch-1-day-2" data-bs-parent="#java-route-1">
+                                    <div class="plan-content collapse" id="batch-1-day-2" data-bs-parent="#java-route-1" data-video-src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/77.mp4">
                                         <p class="plan-answer subtitle">Ride along the West Bali coast to Gilimanuk, cross by ferry to Ketapang and continue to Banyuwangi.<br><strong>Overnight:</strong> Banyuwangi (Mount Ijen)</p>
                                     </div>
                                 </li>
@@ -1341,7 +1325,7 @@ function copyShareLink() {
                                         <div class="title-plan h5">Day 3: Mount Ijen rest and Blue Fire trek (~65 km round trip)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="batch-1-day-3" data-bs-parent="#java-route-1">
+                                    <div class="plan-content collapse" id="batch-1-day-3" data-bs-parent="#java-route-1" data-video-src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/33.mp4">
                                         <p class="plan-answer subtitle">Depart at 1:00 AM for the Blue Fire and crater lake trek; return by 10:00 AM and rest for the afternoon.<br><strong>Overnight:</strong> Banyuwangi (Mount Ijen)</p>
                                     </div>
                                 </li>
@@ -1421,7 +1405,7 @@ function copyShareLink() {
                                         <div class="title-plan h5">Day 11: Departure from Yogyakarta (YIA) and fleet servicing</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="batch-1-day-11" data-bs-parent="#java-route-1">
+                                    <div class="plan-content collapse" id="batch-1-day-11" data-bs-parent="#java-route-1" data-video-src="https://ik.imagekit.io/xu0yqqzly/airport.mp4">
                                         <p class="plan-answer subtitle">Batch 1 riders depart from Yogyakarta International Airport while the crew services the motorcycles and support van.<br><strong>Overnight:</strong> Yogyakarta (crew only)</p>
                                     </div>
                                 </li>
@@ -1513,7 +1497,7 @@ function copyShareLink() {
                                         <div class="title-plan h5">Day 9: Mount Ijen rest and Blue Fire trek (~65 km round trip)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="batch-2-day-9" data-bs-parent="#java-route-2">
+                                    <div class="plan-content collapse" id="batch-2-day-9" data-bs-parent="#java-route-2" data-video-src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/33.mp4">
                                         <p class="plan-answer subtitle">Depart at 1:00 AM for the Blue Fire and crater lake trek; return by 10:00 AM and rest for the afternoon.<br><strong>Overnight:</strong> Banyuwangi (Mount Ijen)</p>
                                     </div>
                                 </li>
@@ -1523,7 +1507,7 @@ function copyShareLink() {
                                         <div class="title-plan h5">Day 10: Mount Ijen to Ketapang ferry to Denpasar (~150 km + 1-hour ferry)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="batch-2-day-10" data-bs-parent="#java-route-2">
+                                    <div class="plan-content collapse" id="batch-2-day-10" data-bs-parent="#java-route-2" data-video-src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/77.mp4">
                                         <p class="plan-answer subtitle">Take the morning ferry to Gilimanuk, ride through West Bali, return the motorcycles and van, and enjoy the farewell dinner.<br><strong>Overnight:</strong> Bali (Canggu / Denpasar)</p>
                                     </div>
                                 </li>
@@ -1533,7 +1517,7 @@ function copyShareLink() {
                                         <div class="title-plan h5">Day 11: Departure from Denpasar (DPS)</div>
                                         <i class="icon icon-CaretDown"></i>
                                     </a>
-                                    <div class="plan-content collapse" id="batch-2-day-11" data-bs-parent="#java-route-2">
+                                    <div class="plan-content collapse" id="batch-2-day-11" data-bs-parent="#java-route-2" data-video-src="https://ik.imagekit.io/xu0yqqzly/airport.mp4">
                                         <p class="plan-answer subtitle">Batch 2 riders and crew depart from Denpasar Airport.</p>
                                     </div>
                                 </li>
@@ -1742,7 +1726,7 @@ function copyShareLink() {
                                     </div>
                                     <p class="subtitle mt-3" id="brochureInstructions">After your details are saved, WhatsApp will open. Press Send to request your brochure. Your number stays pending until our team checks the sender's number.</p>
                                     <button class="form-group tf-btn primary hover-1 w-full" type="submit">
-                                        <span class="d-inline-flex align-items-center gap-2">Click Here for the Broucher <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="" class="icon"></span>
+                                        <span class="d-inline-flex align-items-center gap-2">Get Itinerary <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="" class="icon"></span>
                                     </button>
                                     <p class="subtitle mt-3" role="status" aria-live="polite"></p>
                                     <a data-brochure-whatsapp hidden>Open WhatsApp and send your request</a>

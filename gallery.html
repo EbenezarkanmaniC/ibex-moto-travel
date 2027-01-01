@@ -44,29 +44,63 @@
         }
 
         .expedition-gallery {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
+            column-count: 3;
+            column-gap: 20px;
         }
 
-        .expedition-gallery a {
+        .gallery-item {
             display: block;
-            aspect-ratio: 4 / 3;
+            width: 100%;
+            margin: 0 0 20px;
+            break-inside: avoid;
             overflow: hidden;
             border-radius: 16px;
             background: #e9e3da;
+            position: relative;
         }
 
-        .expedition-gallery img {
+        .gallery-item img,
+        .gallery-item video {
             display: block;
             width: 100%;
-            height: 100%;
+            height: auto;
             object-fit: cover;
             transition: transform 0.35s ease;
         }
 
-        .expedition-gallery a:hover img {
-            transform: scale(1.04);
+        .gallery-item:hover img,
+        .gallery-item:hover video {
+            transform: scale(1.03);
+        }
+
+        .gallery-item--tall img {
+            aspect-ratio: 3 / 4;
+        }
+
+        .gallery-item--wide img {
+            aspect-ratio: 4 / 3;
+        }
+
+        .gallery-item--square img {
+            aspect-ratio: 1 / 1;
+        }
+
+        .gallery-item--video img,
+        .gallery-item--video video {
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+        }
+
+        .gallery-instagram {
+            padding: 8px;
+            background: #fff;
+        }
+
+        .gallery-instagram .instagram-media {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            margin: 0 auto !important;
         }
 
         @media (max-width: 991px) {
@@ -76,14 +110,24 @@
             }
 
             .expedition-gallery {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 14px;
+                column-count: 2;
+                column-gap: 14px;
+            }
+
+            .gallery-item {
+                margin-bottom: 14px;
             }
         }
 
         @media (max-width: 575px) {
             .expedition-gallery {
-                grid-template-columns: 1fr;
+                column-count: 1;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .gallery-section.flat-section {
+                padding-top: 136px !important;
             }
         }
     </style>
@@ -105,41 +149,54 @@
                 <p class="subtitle">A look at the people, places, and roads that make every expedition unforgettable.</p>
             </div>
             <div class="expedition-gallery">
-                <a href="images/locations/tour-00.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-00-768.webp" alt="Motorcycle expedition scenery" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--tall" href="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-85,fo-auto/2.jpg" data-fancybox="expedition-gallery">
+                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/2.jpg" alt="IBEX Moto Travel expedition moment" loading="lazy" decoding="async">
                 </a>
-                <a href="images/locations/tour-01.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-01-768.webp" alt="Riders travelling through the mountains" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--wide gallery-item--video" href="https://ik.imagekit.io/xu0yqqzly/77.mp4" data-fancybox="expedition-gallery" data-type="video">
+                    <video muted autoplay loop playsinline preload="metadata" poster="https://ik.imagekit.io/xu0yqqzly/tr:so-1,w-800,h-600,c-at_max/77.mp4/ik-thumbnail.jpg" aria-label="IBEX Moto Travel video">
+                        <source src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75/77.mp4" type="video/mp4">
+                    </video>
                 </a>
-                <a href="images/locations/tour-02.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-02-768.webp" alt="Motorcycle journey through remote terrain" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--square" href="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-85,fo-auto/9.jpg" data-fancybox="expedition-gallery">
+                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/9.jpg" alt="IBEX Moto Travel expedition moment" loading="lazy" decoding="async">
                 </a>
-                <a href="images/locations/tour-03.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-03-768.webp" alt="Expedition route through a mountain landscape" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--wide" href="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-85,fo-auto/4.jpg" data-fancybox="expedition-gallery">
+                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/4.jpg" alt="IBEX Moto Travel expedition moment" loading="lazy" decoding="async">
                 </a>
-                <a href="images/locations/tour-04.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-04-768.webp" alt="Motorcycle expedition landscape" loading="lazy" decoding="async">
+                <div class="gallery-item gallery-instagram">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DeBMcsFT2q7/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/p/DeBMcsFT2q7/" target="_blank" rel="noopener noreferrer">Watch this video on Instagram</a>
+                    </blockquote>
+                </div>
+                <div class="gallery-item gallery-instagram">
+                    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfNJnmDycs1/" data-instgrm-version="14">
+                        <a href="https://www.instagram.com/reel/DfNJnmDycs1/" target="_blank" rel="noopener noreferrer">Watch this video on Instagram</a>
+                    </blockquote>
+                </div>
+                <a class="gallery-item gallery-item--tall gallery-item--video" href="https://ik.imagekit.io/xu0yqqzly/33.mp4" data-fancybox="expedition-gallery" data-type="video">
+                    <video muted autoplay loop playsinline preload="metadata" poster="https://ik.imagekit.io/xu0yqqzly/tr:so-1,w-800,h-600,c-at_max/33.mp4/ik-thumbnail.jpg" aria-label="IBEX Moto Travel video">
+                        <source src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75/33.mp4" type="video/mp4">
+                    </video>
                 </a>
-                <a href="images/locations/tour-05.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-05-768.webp" alt="Riders exploring a high-altitude route" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--square" href="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-85,fo-auto/8.jpg" data-fancybox="expedition-gallery">
+                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/8.jpg" alt="IBEX Moto Travel expedition moment" loading="lazy" decoding="async">
                 </a>
-                <a href="images/locations/tour-10.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-10.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--wide" href="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-85,fo-auto/5.jpg" data-fancybox="expedition-gallery">
+                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/5.jpg" alt="IBEX Moto Travel expedition moment" loading="lazy" decoding="async">
                 </a>
-                <a href="images/locations/tour-12.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-12.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--wide gallery-item--video" href="https://ik.imagekit.io/xu0yqqzly/55.mp4" data-fancybox="expedition-gallery" data-type="video">
+                    <video muted autoplay loop playsinline preload="metadata" poster="https://ik.imagekit.io/xu0yqqzly/tr:so-1,w-800,h-600,c-at_max/55.mp4/ik-thumbnail.jpg" aria-label="IBEX Moto Travel video">
+                        <source src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75/55.mp4" type="video/mp4">
+                    </video>
                 </a>
-                <a href="images/locations/tour-14.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-14.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--tall" href="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-85,fo-auto/7.jpg" data-fancybox="expedition-gallery">
+                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/7.jpg" alt="IBEX Moto Travel expedition moment" loading="lazy" decoding="async">
                 </a>
-                <a href="images/locations/tour-15.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-15.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--wide" href="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-85,fo-auto/1.jpg" data-fancybox="expedition-gallery">
+                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/1.jpg" alt="IBEX Moto Travel expedition moment" loading="lazy" decoding="async">
                 </a>
-                <a href="images/locations/tour-93.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-93.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
-                </a>
-                <a href="images/locations/tour-96.webp" data-fancybox="expedition-gallery">
-                    <img src="images/locations/tour-96.webp" alt="An IBEX Moto expedition moment" loading="lazy" decoding="async">
+                <a class="gallery-item gallery-item--square" href="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-85,fo-auto/3.jpg" data-fancybox="expedition-gallery">
+                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,fo-auto/3.jpg" alt="IBEX Moto Travel expedition moment" loading="lazy" decoding="async">
                 </a>
             </div>
         </div>
@@ -152,6 +209,38 @@
     <script src="js/wow.min.js"></script>
     <script src="js/fancybox.umd.js"></script>
     <script>Fancybox.bind("[data-fancybox]", {});</script>
+    <script>
+        (function () {
+            var embed = document.querySelector(".gallery-instagram");
+            if (!embed) return;
+
+            var loadInstagramEmbed = function () {
+                if (document.querySelector('script[src="https://www.instagram.com/embed.js"]')) return;
+
+                var script = document.createElement("script");
+                script.src = "https://www.instagram.com/embed.js";
+                script.async = true;
+                script.onload = function () {
+                    if (window.instgrm && window.instgrm.Embeds) {
+                        window.instgrm.Embeds.process();
+                    }
+                };
+                document.body.appendChild(script);
+            };
+
+            if ("IntersectionObserver" in window) {
+                var observer = new IntersectionObserver(function (entries) {
+                    if (entries.some(function (entry) { return entry.isIntersecting; })) {
+                        observer.disconnect();
+                        loadInstagramEmbed();
+                    }
+                }, { rootMargin: "500px" });
+                observer.observe(embed);
+            } else {
+                loadInstagramEmbed();
+            }
+        }());
+    </script>
     <script src="js/main.js?v=20261222-5"></script>
     <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
