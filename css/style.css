@@ -9669,9 +9669,12 @@ input[type=checkbox]:checked {
   transition: all 0.3s linear;
 }
 .property-schedule .plan-topic .title-plan {
+  flex: 1 1 0;
+  min-width: 0;
   font-weight: 500;
 }
 .property-schedule .plan-topic .icon {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -9688,6 +9691,7 @@ input[type=checkbox]:checked {
   height: 24px;
 }
 .property-schedule .plan-topic .icon.icon-check {
+  align-self: flex-start;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -10623,7 +10627,7 @@ input[type=checkbox]:checked {
     padding-left: 40px;
   }
   .property-schedule .tour-plan-item:not(:last-child)::before {
-    left: 13px;
+    left: 15px;
   }
 }
 @media (max-width: 767px) {
@@ -11135,7 +11139,7 @@ input[type=checkbox]:checked {
     padding-bottom: 24px;
   }
   .property-schedule .tour-plan-item:not(:last-child)::before {
-    left: 11px;
+    left: 13px;
     top: 28px;
     bottom: -24px;
   }

@@ -2802,7 +2802,36 @@
     var submitBtn = form.querySelector('button[type="submit"]');
     var feedback = form.querySelector('[role="status"]');
     var whatsappLink = form.querySelector("[data-brochure-whatsapp]");
+    var pillionDetails = form.querySelector("#pillionDetails");
+    var pillionInputs = Array.from(form.querySelectorAll('[name="pillion_name"], [name="pillion_age"]'));
+    var preferredRouteInputs = Array.from(form.querySelectorAll('[name="preferred_routes"]'));
     var pending = false;
+
+    function updatePillionFields() {
+      var isPillion = form.querySelector('[name="rider_type"]:checked').value === "pillion";
+      pillionDetails.hidden = !isPillion;
+      pillionInputs.forEach(function (input) {
+        input.disabled = !isPillion;
+        input.required = isPillion;
+        if (!isPillion) input.value = "";
+      });
+    }
+
+    form.querySelectorAll('[name="rider_type"]').forEach(function (input) {
+      input.addEventListener("change", updatePillionFields);
+    });
+    updatePillionFields();
+
+    function updatePreferredRouteValidity() {
+      var hasPreferredRoute = preferredRouteInputs.some(function (input) { return input.checked; });
+      preferredRouteInputs[0].setCustomValidity(
+        hasPreferredRoute ? "" : "Select at least one preferred travel direction.",
+      );
+    }
+
+    preferredRouteInputs.forEach(function (input) {
+      input.addEventListener("change", updatePreferredRouteValidity);
+    });
 
     form.querySelectorAll("input").forEach(function (input) {
       input.addEventListener("input", function () { input.setCustomValidity(""); });
@@ -2819,20 +2848,25 @@
       var mobile = mobileInput.value.trim().replace(/[\s()-]/g, "");
       mobileInput.setCustomValidity(/^\+[1-9]\d{7,14}$/.test(mobile)
         ? "" : "Enter your number with its country code, for example +919876543210.");
-      form.querySelectorAll('[name="name"], [name="location"]').forEach(function (input) {
+      form.querySelectorAll('[name="name"], [name="location"], [name="pillion_name"]').forEach(function (input) {
         input.value = input.value.trim();
       });
       var emailInput = form.querySelector('[name="email"]');
       emailInput.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())
         ? "" : "Enter a valid email address.");
+      updatePreferredRouteValidity();
       if (!form.reportValidity()) return;
 
       var payload = {
         lead_type: "brochure_request",
-        brochure_form_version: 2,
+        brochure_form_version: 3,
         rider_type: form.querySelector('[name="rider_type"]:checked').value,
         name: form.querySelector('[name="name"]').value.trim(),
         age: Number(form.querySelector('[name="age"]').value),
+        pillion_name: pillionDetails.hidden ? "" : form.querySelector('[name="pillion_name"]').value.trim(),
+        pillion_age: pillionDetails.hidden ? "" : Number(form.querySelector('[name="pillion_age"]').value),
+        preferred_routes: Array.from(form.querySelectorAll('[name="preferred_routes"]:checked'))
+          .map(function (input) { return input.value; }),
         location: form.querySelector('[name="location"]').value.trim(),
         email: form.querySelector('[name="email"]').value.trim(),
         mobile: mobile,
@@ -2856,7 +2890,9 @@
         var capabilitiesResponse = await fetch(webhookUrl, { signal: controller.signal });
         if (!capabilitiesResponse.ok) throw new Error("The brochure request service is unavailable.");
         var capabilities = await capabilitiesResponse.json();
-        if (capabilities.supports_brochure_requests !== true || capabilities.brochure_form_version !== 2) {
+        if (capabilities.supports_brochure_requests !== true ||
+            !Array.isArray(capabilities.supported_brochure_form_versions) ||
+            !capabilities.supported_brochure_form_versions.includes(3)) {
           throw new Error("The brochure details service needs an update. Please contact IBEXMOTO directly.");
         }
 
@@ -2874,9 +2910,17 @@
 
         var message = "*Java Expedition - Brochure Request*\n\n" +
           "Request reference: " + result.request_id + "\n" +
-          "Travelling as: " + (payload.rider_type === "rider" ? "Rider" : "Pillion") + "\n" +
+          "Travelling as: " + (payload.rider_type === "rider" ? "Solo rider" : "With pillion") + "\n" +
           "Name: " + payload.name + "\n" +
           "Age: " + payload.age + "\n" +
+          (payload.rider_type === "pillion"
+            ? "Pillion name: " + payload.pillion_name + "\nPillion age: " + payload.pillion_age + "\n"
+            : "") +
+          "Preferred direction(s): " + payload.preferred_routes.map(function (route) {
+            return route === "batch-1"
+              ? "Bali to Yogyakarta (Apr 1-11, 2027)"
+              : "Yogyakarta to Bali (Apr 12-22, 2027)";
+          }).join(", ") + "\n" +
           "Location: " + payload.location + "\n" +
           "Email: " + payload.email + "\n" +
           "WhatsApp number: " + mobile + "\n\n" +

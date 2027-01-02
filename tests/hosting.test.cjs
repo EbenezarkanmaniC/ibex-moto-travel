@@ -184,7 +184,12 @@ test("Java expedition provides both complete batch itineraries", () => {
   assert.match(html, /11 Days \/ 10 Nights/);
   assert.match(html, /id="java-batch-1" value="batch-1"[^>]* checked/);
   assert.match(html, /id="java-batch-2" value="batch-2"/);
-  assert.match(html, /<label for="java-batch-2">[\s\S]*?<\/label>\s*<div class="property-calendar">[\s\S]*?id="daysGridCustom"[\s\S]*?<ul class="tour-plan-list" id="java-route-1"/);
+  assert.match(html, /class="java-route-options">[\s\S]*?class="java-route-card" for="java-batch-1"[\s\S]*?batch1\.jpg[\s\S]*?Bali &rarr; Yogyakarta[\s\S]*?class="java-route-card" for="java-batch-2"[\s\S]*?batch2\.jpg[\s\S]*?Yogyakarta &rarr; Bali[\s\S]*?<\/div>\s*<div class="property-calendar">[\s\S]*?id="daysGridCustom"[\s\S]*?<ul class="tour-plan-list" id="java-route-1"/);
+  const brochureRoutes = [...html.matchAll(/<input\b[^>]*name="preferred_routes"[^>]*>/g)].map(([tag]) => tag);
+  assert.equal(brochureRoutes.length, 2);
+  assert.ok(brochureRoutes.every((tag) => /\btype="radio"/.test(tag)));
+  assert.match(html, /class="form-wg group-ip java-primary-fields"/);
+  assert.doesNotMatch(html, /Batch [12]: .*Apr \d+ - \d+, 2027<\/label>/);
   assert.doesNotMatch(html, />Calendar<\/div>|Select a batch above to see its expedition dates\./);
 
   const routes = [1, 2].map((batch) => {
@@ -206,7 +211,7 @@ test("Java calendar follows batch selection across load and resize", () => {
   const html = read("tours/java-expedition/index.html");
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
     .find((match) => match[1].includes("function getJavaBatchDateRange"))[1];
-  const radios = [...html.matchAll(/<input type="radio" name="java-route"[^>]*>/g)].map(([tag]) => ({
+  const radios = [...html.matchAll(/<input\b(?=[^>]*type="radio")(?=[^>]*name="java-route")[^>]*>/g)].map(([tag]) => ({
     dataset: {
       start: tag.match(/data-start="([^"]+)"/)[1],
       end: tag.match(/data-end="([^"]+)"/)[1],

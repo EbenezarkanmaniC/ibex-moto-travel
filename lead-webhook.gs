@@ -15,6 +15,7 @@ function doGet() {
     ok: true,
     supports_brochure_requests: true,
     brochure_form_version: 2,
+    supported_brochure_form_versions: [2, 3],
     message: "Web app is live. Use POST for lead submission."
   });
 }
@@ -64,8 +65,16 @@ function handleBrochureRequest(ss, data) {
   const location = firstValue(data, ["location"]);
   const email = firstValue(data, ["email"]);
   const riderType = firstValue(data, ["rider_type"]);
+  const pillionName = firstValue(data, ["pillion_name"]);
+  const pillionAge = firstValue(data, ["pillion_age"]);
+  const brochureFormVersion = data.brochure_form_version;
+  const routeLabels = {
+    "batch-1": "Bali to Yogyakarta (Apr 1-11, 2027)",
+    "batch-2": "Yogyakarta to Bali (Apr 12-22, 2027)"
+  };
+  const preferredRouteIds = Array.isArray(data.preferred_routes) ? data.preferred_routes : [];
   const hasDetails = data.brochure_form_version !== undefined || name || age || location || email || riderType;
-  if (data.brochure_form_version !== undefined && data.brochure_form_version !== 2) {
+  if (brochureFormVersion !== undefined && brochureFormVersion !== 2 && brochureFormVersion !== 3) {
     throw new Error("Unsupported brochure form version.");
   }
   if (hasDetails) {
@@ -82,8 +91,26 @@ function handleBrochureRequest(ss, data) {
       throw new Error("Select Rider or Pillion.");
     }
   }
+  if (brochureFormVersion === 3) {
+    const hasUniqueValidRoutes = preferredRouteIds.length > 0 &&
+      preferredRouteIds.length <= Object.keys(routeLabels).length &&
+      new Set(preferredRouteIds).size === preferredRouteIds.length &&
+      preferredRouteIds.every((route) => Object.prototype.hasOwnProperty.call(routeLabels, route));
+    if (!hasUniqueValidRoutes) {
+      throw new Error("Select at least one valid travel direction.");
+    }
+    if (riderType === "pillion") {
+      if (!pillionName || pillionName.length > 120 ||
+          !Number.isSafeInteger(Number(pillionAge)) || Number(pillionAge) < 18) {
+        throw new Error("Enter the pillion's name and whole-number age of 18 or above.");
+      }
+    }
+  }
 
-  const detailHeaders = ["Name", "Age", "Location", "Email", "Rider / Pillion"];
+  const detailHeaders = [
+    "Name", "Age", "Location", "Email", "Rider / Pillion",
+    "Pillion Name", "Pillion Age", "Preferred Route(s)"
+  ];
   const sheet = ensureSheetWithHeaders(ss, BROCHURE_SHEET_NAME, [
     "Submitted At",
     "Request Reference",
@@ -112,7 +139,10 @@ function handleBrochureRequest(ss, data) {
     age ? Number(age) : "",
     location ? "'" + location : "",
     email ? "'" + email : "",
-    riderType
+    riderType,
+    pillionName ? "'" + pillionName : "",
+    pillionAge ? Number(pillionAge) : "",
+    preferredRouteIds.map((route) => routeLabels[route]).join(", ")
   ]);
 
   return { request_id: requestId, verification_status: status };

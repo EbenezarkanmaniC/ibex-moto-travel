@@ -36,13 +36,13 @@
     <link rel="preload" as="style" href="css/boostrap.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="css/swiper-bundle.min.css" onload="this.onload=null;this.rel='stylesheet'">
     <link rel="preload" as="style" href="css/animate.css" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" as="style" href="css/style.css?v=20261221-2" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="css/style.css?v=20270102-3" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="fonts/fonts.css"></noscript>
     <noscript><link rel="stylesheet" href="fonts/font-icons.css"></noscript>
     <noscript><link rel="stylesheet" href="css/boostrap.css"></noscript>
     <noscript><link rel="stylesheet" href="css/swiper-bundle.min.css"></noscript>
     <noscript><link rel="stylesheet" href="css/animate.css"></noscript>
-    <noscript><link rel="stylesheet" href="css/style.css?v=20261221-2"></noscript>
+    <noscript><link rel="stylesheet" href="css/style.css?v=20270102-3"></noscript>
     <style>
         .property-calendar .wg-calendar.calendar-compact {
             max-width: none;
@@ -611,11 +611,24 @@
             width: auto;
         }
 
-        .java-route-choice input[type="radio"] {
-            accent-color: var(--primary-color);
-            margin-right: 8px;
-            vertical-align: top;
-            margin-top: 5px;
+        .java-route-choice .java-route-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .java-route-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 16px 0 24px;
         }
 
         .java-route-choice label {
@@ -625,8 +638,96 @@
             cursor: pointer;
         }
 
+        .java-route-choice .java-route-card {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.22;
+            margin: 0;
+            overflow: hidden;
+            border: 0;
+            border-radius: 16px;
+            box-sizing: border-box;
+            background: #101820;
+            isolation: isolate;
+        }
+
+        .java-route-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .java-route-card::before {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 35%, rgba(0, 0, 0, 0.68) 100%);
+            content: "";
+        }
+
+        .java-route-card span {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            left: 14px;
+            z-index: 2;
+            color: #fff;
+            font-size: clamp(14px, 2vw, 24px);
+            font-weight: 600;
+            font-style: italic;
+            line-height: 1.2;
+            text-align: center;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.7);
+        }
+
+        .java-route-card:hover img {
+            transform: scale(1.04);
+        }
+
+        #java-batch-1:checked ~ .java-route-options label[for="java-batch-1"],
+        #java-batch-2:checked ~ .java-route-options label[for="java-batch-2"] {
+            border: 3px solid var(--primary-color);
+        }
+
+        #java-batch-1:checked ~ .java-route-options label[for="java-batch-1"] img,
+        #java-batch-2:checked ~ .java-route-options label[for="java-batch-2"] img {
+            filter: grayscale(20%);
+        }
+
+        #java-batch-1:focus-visible ~ .java-route-options label[for="java-batch-1"],
+        #java-batch-2:focus-visible ~ .java-route-options label[for="java-batch-2"] {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
         .java-route-choice .tour-plan-list {
             margin-top: 24px;
+        }
+
+        .java-pillion-details[hidden] {
+            display: none !important;
+        }
+
+        .java-pillion-details:not([hidden]) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .java-primary-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 991px) {
+            body.java-expedition-page .shared-floating-socials {
+                display: none;
+            }
         }
 
         #java-batch-1:checked ~ #java-route-2,
@@ -1146,7 +1247,7 @@ function copyShareLink() {
         </div>
     </div>
 </div>
-<body>
+<body class="java-expedition-page">
     <!-- Loading -->
     <div class="preload preload-container">
         <div class="preload-logo">
@@ -1271,10 +1372,18 @@ function copyShareLink() {
                         <fieldset class="java-route-choice wg-tour-plan">
                             <legend class="h4 mb-3">Which Java Adventure Will You Choose?</legend>
                             <p class="subtitle mb-3">Choose your preferred expedition route and get ready for an unforgettable ride!</p>
-                            <input type="radio" name="java-route" id="java-batch-1" value="batch-1" data-start="2027-04-01" data-end="2027-04-11" checked>
-                            <label for="java-batch-1">&#x1F30B; <strong>Batch 1: Bali &rarr; Yogyakarta</strong> | East to West (Apr 1 - 11, 2027)</label>
-                            <input type="radio" name="java-route" id="java-batch-2" value="batch-2" data-start="2027-04-12" data-end="2027-04-22">
-                            <label for="java-batch-2">&#x1F334; <strong>Batch 2: Yogyakarta &rarr; Bali</strong> | West to East (Apr 12 - 22, 2027)</label>
+                            <input class="java-route-input" type="radio" name="java-route" id="java-batch-1" value="batch-1" data-start="2027-04-01" data-end="2027-04-11" checked>
+                            <input class="java-route-input" type="radio" name="java-route" id="java-batch-2" value="batch-2" data-start="2027-04-12" data-end="2027-04-22">
+                            <div class="java-route-options">
+                                <label class="java-route-card" for="java-batch-1">
+                                    <img src="https://ik.imagekit.io/xu0yqqzly/tr:w-1600,q-80/batch1.jpg" alt="">
+                                    <span>Bali &rarr; Yogyakarta</span>
+                                </label>
+                                <label class="java-route-card" for="java-batch-2">
+                                    <img src="https://ik.imagekit.io/xu0yqqzly/batch2.jpg" alt="">
+                                    <span>Yogyakarta &rarr; Bali</span>
+                                </label>
+                            </div>
                             <div class="property-calendar">
                                 <div class="wg-calendar calendar-compact">
                                     <div class="box-head-calendar">
@@ -1682,20 +1791,33 @@ function copyShareLink() {
                                     <div class="form-topic h3">Get Your Broucher</div>
                                     <p class="subtitle mt-3">Share your details and send us the prefilled WhatsApp message. Our team will send you the Java expedition brochure directly.</p>
                                     <div class="form-group">
-                                        <div class="label h5" id="brochureRoleLabel">Are you a rider or pillion?</div>
+                                        <div class="label h5" id="brochureRoleLabel">Are you a solo rider or with pillion?</div>
                                         <div class="d-flex gap-4" role="radiogroup" aria-labelledby="brochureRoleLabel">
                                             <label class="check-box">
                                                 <input type="radio" name="rider_type" value="rider" checked required>
-                                                <span class="checkmark subtitle">Rider</span>
+                                                <span class="checkmark subtitle">Solo rider</span>
                                             </label>
                                             <label class="check-box">
                                                 <input type="radio" name="rider_type" value="pillion" required>
-                                                <span class="checkmark subtitle">Pillion</span>
+                                                <span class="checkmark subtitle">With pillion</span>
                                             </label>
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <div class="form-wg group-ip">
+                                        <div class="label h5" id="brochureRouteLabel">Which direction would you like to travel?</div>
+                                        <div class="d-flex flex-column gap-2" role="radiogroup" aria-labelledby="brochureRouteLabel" aria-required="true">
+                                            <label class="check-box">
+                                                <input type="radio" name="preferred_routes" value="batch-1">
+                                                <span class="checkmark subtitle">Bali &rarr; Yogyakarta (Apr 1 - 11, 2027)</span>
+                                            </label>
+                                            <label class="check-box">
+                                                <input type="radio" name="preferred_routes" value="batch-2">
+                                                <span class="checkmark subtitle">Yogyakarta &rarr; Bali (Apr 12 - 22, 2027)</span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="form-wg group-ip java-primary-fields">
                                             <div>
                                                 <label class="sub-ip" for="brochureName">Name</label>
                                                 <input type="text" class="form-control" id="brochureName" name="name" autocomplete="name" maxlength="120" placeholder="Your name" required>
@@ -1703,6 +1825,16 @@ function copyShareLink() {
                                             <div>
                                                 <label class="sub-ip" for="brochureAge">Age</label>
                                                 <input type="number" class="form-control" id="brochureAge" name="age" min="18" step="1" placeholder="18+" required>
+                                            </div>
+                                        </div>
+                                        <div class="form-wg group-ip mt-3 java-pillion-details" id="pillionDetails" hidden>
+                                            <div>
+                                                <label class="sub-ip" for="pillionName">Pillion name</label>
+                                                <input type="text" class="form-control" id="pillionName" name="pillion_name" autocomplete="off" maxlength="120" placeholder="Pillion name" disabled>
+                                            </div>
+                                            <div>
+                                                <label class="sub-ip" for="pillionAge">Pillion age</label>
+                                                <input type="number" class="form-control" id="pillionAge" name="pillion_age" min="18" step="1" placeholder="18+" disabled>
                                             </div>
                                         </div>
                                         <div class="form-wg group-ip mt-3">
@@ -1948,7 +2080,7 @@ function copyShareLink() {
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js?v=20261222-5"></script>
+    <script src="js/main.js?v=20270102-1"></script>
     <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 
