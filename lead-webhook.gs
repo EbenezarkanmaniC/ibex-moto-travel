@@ -14,8 +14,8 @@ function doGet() {
   return jsonResponse({
     ok: true,
     supports_brochure_requests: true,
-    brochure_form_version: 2,
-    supported_brochure_form_versions: [2, 3],
+    brochure_form_version: 4,
+    supported_brochure_form_versions: [2, 3, 4],
     message: "Web app is live. Use POST for lead submission."
   });
 }
@@ -65,16 +65,24 @@ function handleBrochureRequest(ss, data) {
   const location = firstValue(data, ["location"]);
   const email = firstValue(data, ["email"]);
   const riderType = firstValue(data, ["rider_type"]);
+  const motorcycle = firstValue(data, ["motorcycle"]);
   const pillionName = firstValue(data, ["pillion_name"]);
   const pillionAge = firstValue(data, ["pillion_age"]);
   const brochureFormVersion = data.brochure_form_version;
+  const motorcycleLabels = {
+    "honda-crf-150cc": "Honda CRF 150CC",
+    "yamaha-wr-155cc": "Yamaha WR 155CC",
+    "honda-cb-150cc": "Honda CB 150CC",
+    "kawasaki-klx-150cc": "Kawasaki KLX 150CC"
+  };
   const routeLabels = {
     "batch-1": "Bali to Yogyakarta (Apr 1-11, 2027)",
     "batch-2": "Yogyakarta to Bali (Apr 12-22, 2027)"
   };
   const preferredRouteIds = Array.isArray(data.preferred_routes) ? data.preferred_routes : [];
-  const hasDetails = data.brochure_form_version !== undefined || name || age || location || email || riderType;
-  if (brochureFormVersion !== undefined && brochureFormVersion !== 2 && brochureFormVersion !== 3) {
+  const hasDetails = data.brochure_form_version !== undefined || name || age || location || email || riderType || motorcycle;
+  if (brochureFormVersion !== undefined &&
+      brochureFormVersion !== 2 && brochureFormVersion !== 3 && brochureFormVersion !== 4) {
     throw new Error("Unsupported brochure form version.");
   }
   if (hasDetails) {
@@ -91,7 +99,7 @@ function handleBrochureRequest(ss, data) {
       throw new Error("Select Rider or Pillion.");
     }
   }
-  if (brochureFormVersion === 3) {
+  if (brochureFormVersion === 3 || brochureFormVersion === 4) {
     const hasUniqueValidRoutes = preferredRouteIds.length > 0 &&
       preferredRouteIds.length <= Object.keys(routeLabels).length &&
       new Set(preferredRouteIds).size === preferredRouteIds.length &&
@@ -106,10 +114,14 @@ function handleBrochureRequest(ss, data) {
       }
     }
   }
+  if (brochureFormVersion === 4 &&
+      !Object.prototype.hasOwnProperty.call(motorcycleLabels, motorcycle)) {
+    throw new Error("Select a valid motorcycle.");
+  }
 
   const detailHeaders = [
     "Name", "Age", "Location", "Email", "Rider / Pillion",
-    "Pillion Name", "Pillion Age", "Preferred Route(s)"
+    "Pillion Name", "Pillion Age", "Preferred Route(s)", "Selected Motorcycle"
   ];
   const sheet = ensureSheetWithHeaders(ss, BROCHURE_SHEET_NAME, [
     "Submitted At",
@@ -142,7 +154,8 @@ function handleBrochureRequest(ss, data) {
     riderType,
     pillionName ? "'" + pillionName : "",
     pillionAge ? Number(pillionAge) : "",
-    preferredRouteIds.map((route) => routeLabels[route]).join(", ")
+    preferredRouteIds.map((route) => routeLabels[route]).join(", "),
+    motorcycleLabels[motorcycle] || ""
   ]);
 
   return { request_id: requestId, verification_status: status };

@@ -724,6 +724,162 @@
             gap: 20px;
         }
 
+        .java-bike-showcase {
+            margin-top: 40px;
+        }
+
+        .java-bike-carousel-track {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding: 4px 2px 12px;
+            scroll-padding-inline: 2px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .java-bike-carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .java-bike-display-card {
+            flex: 0 0 calc((100% - 40px) / 3);
+            overflow: hidden;
+            border: 1px solid var(--stoke-color);
+            border-radius: 16px;
+            background: var(--white);
+            box-sizing: border-box;
+            scroll-snap-align: start;
+        }
+
+        .java-bike-display-card__image {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1.25;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .java-bike-display-card__image img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .java-bike-display-card--contain .java-bike-display-card__image img {
+            object-fit: contain;
+            background: #fff;
+        }
+
+        .java-bike-display-card__name {
+            display: block;
+            padding: 12px 8px;
+            background: var(--primary-color);
+            color: var(--white);
+            font-size: clamp(14px, 1.6vw, 20px);
+            font-weight: 600;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .java-bike-carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .java-bike-carousel-control {
+            display: inline-flex;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--primary-color);
+            border-radius: 50%;
+            background: var(--white);
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 24px;
+            line-height: 1;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .java-bike-carousel-control:hover,
+        .java-bike-carousel-control:focus-visible {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .java-motorcycle-fieldset {
+            min-width: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .java-motorcycle-fieldset legend {
+            float: none;
+            width: auto;
+        }
+
+        .java-motorcycle-options {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .java-motorcycle-option {
+            display: flex;
+            min-height: 52px;
+            align-items: center;
+            gap: 10px;
+            margin: 0;
+            padding: 12px;
+            border: 1px solid var(--stoke-color);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .java-motorcycle-option:has(input:checked) {
+            border-color: var(--primary-color);
+            background: rgba(201, 106, 55, 0.08);
+        }
+
+        .java-motorcycle-option:focus-within {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        .java-motorcycle-option input {
+            flex: 0 0 auto;
+            margin: 0;
+            accent-color: var(--primary-color);
+        }
+
+        .java-motorcycle-option span {
+            line-height: 1.3;
+        }
+
+        @media (max-width: 991px) {
+            .java-bike-display-card {
+                flex-basis: calc((100% - 20px) / 2);
+            }
+        }
+
+        @media (max-width: 575px) {
+            .java-bike-display-card {
+                flex-basis: 84%;
+            }
+
+            .java-motorcycle-options {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 991px) {
             body.java-expedition-page .shared-floating-socials {
                 display: none;
@@ -1679,6 +1835,72 @@ function copyShareLink() {
                             </div>
                         </div>
                     </div>
+                    <div class="box-property-detail property-feature java-bike-showcase"
+                        data-wow-duration="1s" data-wow-delay="0.2s">
+                        <div class="property-topic mb-6 h3">Find Your Perfect Ride!</div>
+                        <p class="subtitle">Motorcycle that we provide for your journey.</p>
+                        <div class="java-bike-carousel" role="region" aria-label="Motorcycle gallery">
+                            <div class="java-bike-carousel-track" id="javaBikeCarouselTrack" tabindex="0">
+                                <div class="java-bike-display-card">
+                                    <div class="java-bike-display-card__image">
+                                        <img loading="lazy" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/hondacrf150.jpeg" alt="Honda CRF 150CC">
+                                    </div>
+                                    <span class="java-bike-display-card__name">Honda CRF 150CC</span>
+                                </div>
+                                <div class="java-bike-display-card">
+                                    <div class="java-bike-display-card__image">
+                                        <img loading="lazy" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/yamahawr155.jpeg" alt="Yamaha WR 155CC">
+                                    </div>
+                                    <span class="java-bike-display-card__name">Yamaha WR 155CC</span>
+                                </div>
+                                <div class="java-bike-display-card java-bike-display-card--contain">
+                                    <div class="java-bike-display-card__image">
+                                        <img loading="lazy" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/honda150cc.jpeg" alt="Honda CB 150CC">
+                                    </div>
+                                    <span class="java-bike-display-card__name">Honda CB 150CC</span>
+                                </div>
+                                <div class="java-bike-display-card">
+                                    <div class="java-bike-display-card__image">
+                                        <img loading="lazy" decoding="async" src="https://ik.imagekit.io/xu0yqqzly/kawsakiklx150.jpeg" alt="Kawasaki KLX 150CC">
+                                    </div>
+                                    <span class="java-bike-display-card__name">Kawasaki KLX 150CC</span>
+                                </div>
+                            </div>
+                            <div class="java-bike-carousel-controls">
+                                <button class="java-bike-carousel-control" type="button" data-java-bike-direction="-1" aria-controls="javaBikeCarouselTrack" aria-label="Previous motorcycle">&larr;</button>
+                                <button class="java-bike-carousel-control" type="button" data-java-bike-direction="1" aria-controls="javaBikeCarouselTrack" aria-label="Next motorcycle">&rarr;</button>
+                            </div>
+                        </div>
+                    </div>
+                    <script>
+                        (function () {
+                            var track = document.getElementById("javaBikeCarouselTrack");
+                            if (!track) return;
+
+                            document.querySelectorAll("[data-java-bike-direction]").forEach(function (button) {
+                                button.addEventListener("click", function () {
+                                    var direction = Number(button.getAttribute("data-java-bike-direction"));
+                                    var cards = track.querySelectorAll(".java-bike-display-card");
+                                    var maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+                                    var currentScroll = track.scrollLeft;
+                                    var step = cards.length > 1
+                                        ? cards[1].offsetLeft - cards[0].offsetLeft
+                                        : track.clientWidth * 0.8;
+                                    var target;
+
+                                    if (direction > 0 && currentScroll >= maxScroll - 2) {
+                                        target = 0;
+                                    } else if (direction < 0 && currentScroll <= 2) {
+                                        target = maxScroll;
+                                    } else {
+                                        target = Math.max(0, Math.min(maxScroll, currentScroll + step * direction));
+                                    }
+
+                                    track.scrollTo({ left: target, behavior: "smooth" });
+                                });
+                            });
+                        })();
+                    </script>
                     <div class="box-property-detail property-feature wow animate__animated animate__fadeInUp" id="java-exclusions"
                         data-wow-duration="1s" data-wow-delay="0.2s">
                         <div class="property-topic mb-6 h3">What is Excluded: Rider Responsibility</div>
@@ -1816,6 +2038,27 @@ function copyShareLink() {
                                             </label>
                                         </div>
                                     </div>
+                                    <fieldset class="form-group java-motorcycle-fieldset">
+                                        <legend class="label h5" id="brochureMotorcycleLabel">Select your ride</legend>
+                                        <div class="java-motorcycle-options" role="radiogroup" aria-labelledby="brochureMotorcycleLabel">
+                                            <label class="java-motorcycle-option">
+                                                <input type="radio" name="motorcycle" value="honda-crf-150cc" required>
+                                                <span class="subtitle">Honda CRF 150CC</span>
+                                            </label>
+                                            <label class="java-motorcycle-option">
+                                                <input type="radio" name="motorcycle" value="yamaha-wr-155cc" required>
+                                                <span class="subtitle">Yamaha WR 155CC</span>
+                                            </label>
+                                            <label class="java-motorcycle-option">
+                                                <input type="radio" name="motorcycle" value="honda-cb-150cc" required>
+                                                <span class="subtitle">Honda CB 150CC</span>
+                                            </label>
+                                            <label class="java-motorcycle-option">
+                                                <input type="radio" name="motorcycle" value="kawasaki-klx-150cc" required>
+                                                <span class="subtitle">Kawasaki KLX 150CC</span>
+                                            </label>
+                                        </div>
+                                    </fieldset>
                                     <div class="form-group">
                                         <div class="form-wg group-ip java-primary-fields">
                                             <div>
@@ -2080,7 +2323,7 @@ function copyShareLink() {
     <script>
         Fancybox.bind("[data-fancybox]", {});
     </script>
-    <script src="js/main.js?v=20270102-1"></script>
+    <script src="js/main.js?v=20270102-3"></script>
     <script src="js/shared-footer.js?v=20261105-5"></script>
 </body>
 

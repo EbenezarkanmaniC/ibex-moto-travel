@@ -2802,6 +2802,12 @@
   var brochureRequestFormInit = function () {
     var form = document.getElementById("brochureRequestForm");
     if (!form) return;
+    var motorcycleLabels = {
+      "honda-crf-150cc": "Honda CRF 150CC",
+      "yamaha-wr-155cc": "Yamaha WR 155CC",
+      "honda-cb-150cc": "Honda CB 150CC",
+      "kawasaki-klx-150cc": "Kawasaki KLX 150CC",
+    };
     var mobileInput = form.querySelector('[name="mobile"]');
     var consentInput = form.querySelector('[name="consent"]');
     var submitBtn = form.querySelector('button[type="submit"]');
@@ -2864,8 +2870,9 @@
 
       var payload = {
         lead_type: "brochure_request",
-        brochure_form_version: 3,
+        brochure_form_version: 4,
         rider_type: form.querySelector('[name="rider_type"]:checked').value,
+        motorcycle: form.querySelector('[name="motorcycle"]:checked').value,
         name: form.querySelector('[name="name"]').value.trim(),
         age: Number(form.querySelector('[name="age"]').value),
         pillion_name: pillionDetails.hidden ? "" : form.querySelector('[name="pillion_name"]').value.trim(),
@@ -2897,7 +2904,7 @@
         var capabilities = await capabilitiesResponse.json();
         if (capabilities.supports_brochure_requests !== true ||
             !Array.isArray(capabilities.supported_brochure_form_versions) ||
-            !capabilities.supported_brochure_form_versions.includes(3)) {
+            !capabilities.supported_brochure_form_versions.includes(4)) {
           throw new Error("The brochure details service needs an update. Please contact IBEXMOTO directly.");
         }
 
@@ -2916,6 +2923,7 @@
         var message = "*Java Expedition - Brochure Request*\n\n" +
           "Request reference: " + result.request_id + "\n" +
           "Travelling as: " + (payload.rider_type === "rider" ? "Solo rider" : "With pillion") + "\n" +
+          "Selected ride: " + motorcycleLabels[payload.motorcycle] + "\n" +
           "Name: " + payload.name + "\n" +
           "Age: " + payload.age + "\n" +
           (payload.rider_type === "pillion"

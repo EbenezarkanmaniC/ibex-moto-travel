@@ -57,7 +57,8 @@ test("brochure requests record consent and stay pending regardless of claimed ve
   const webhook = createWebhook();
   const capabilities = webhook.capabilities();
   assert.equal(capabilities.supports_brochure_requests, true);
-  assert.deepEqual(Array.from(capabilities.supported_brochure_form_versions), [2, 3]);
+  assert.equal(capabilities.brochure_form_version, 4);
+  assert.deepEqual(Array.from(capabilities.supported_brochure_form_versions), [2, 3, 4]);
   const result = webhook.submit({
     lead_type: "brochure_request",
     mobile: "+91 (98765) 43210",
@@ -95,14 +96,15 @@ test("detailed rider and pillion requests append columns without changing the ex
       consent: true,
     });
     assert.equal(result.ok, true);
-    assert.equal(webhook.capabilities().brochure_form_version, 2);
+    assert.equal(webhook.capabilities().brochure_form_version, 4);
     assert.deepEqual(webhook.headers.slice(0, 8), originalHeaders);
     assert.deepEqual(webhook.headers.slice(8), [
       "Name", "Age", "Location", "Email", "Rider / Pillion",
-      "Pillion Name", "Pillion Age", "Preferred Route(s)",
+      "Pillion Name", "Pillion Age", "Preferred Route(s)", "Selected Motorcycle",
     ]);
     assert.deepEqual(Array.from(webhook.rows[0].slice(8)), [
       "'=Test Traveller", 30, "'=Test City", "'traveller@example.com", riderType, "", "", "",
+      "",
     ]);
     assert.equal(webhook.rows[0][6], "Pending manual confirmation");
   }
@@ -128,13 +130,45 @@ test("version 3 brochure requests save pillion details and preferred directions"
   assert.equal(result.ok, true);
   assert.deepEqual(webhook.headers.slice(8), [
     "Name", "Age", "Location", "Email", "Rider / Pillion",
-    "Pillion Name", "Pillion Age", "Preferred Route(s)",
+    "Pillion Name", "Pillion Age", "Preferred Route(s)", "Selected Motorcycle",
   ]);
   assert.deepEqual(Array.from(webhook.rows[0].slice(8)), [
     "Primary Traveller", 30, "Test City", "traveller@example.com", "pillion",
     "'=Second Traveller", 24,
     "Bali to Yogyakarta (Apr 1-11, 2027), Yogyakarta to Bali (Apr 12-22, 2027)",
+    "",
   ]);
+});
+
+test("version 4 brochure requests save a valid motorcycle choice", () => {
+  const valid = {
+    lead_type: "brochure_request",
+    brochure_form_version: 4,
+    name: "Test Traveller",
+    age: 30,
+    location: "Test City",
+    email: "traveller@example.com",
+    rider_type: "rider",
+    preferred_routes: ["batch-2"],
+    motorcycle: "yamaha-wr-155cc",
+    mobile: "+12025550123",
+    consent: true,
+  };
+  const webhook = createWebhook();
+  assert.equal(webhook.submit(valid).ok, true);
+  assert.deepEqual(webhook.headers.slice(8), [
+    "Name", "Age", "Location", "Email", "Rider / Pillion",
+    "Pillion Name", "Pillion Age", "Preferred Route(s)", "Selected Motorcycle",
+  ]);
+  assert.equal(webhook.rows[0][15], "Yogyakarta to Bali (Apr 12-22, 2027)");
+  assert.equal(webhook.rows[0][16], "Yamaha WR 155CC");
+
+  for (const motorcycle of ["", "unknown"]) {
+    const invalidWebhook = createWebhook();
+    assert.equal(invalidWebhook.submit({ ...valid, motorcycle }).ok, false);
+    assert.equal(invalidWebhook.rows.length, 0);
+    assert.equal(invalidWebhook.headers.length, 0);
+  }
 });
 
 test("detailed brochure requests reject missing or invalid traveller details before writing", () => {
@@ -151,7 +185,7 @@ test("detailed brochure requests reject missing or invalid traveller details bef
   };
   for (const invalid of [
     { name: " " }, { location: "" }, { age: "" }, { age: 17 }, { age: 18.5 },
-    { email: "invalid" }, { rider_type: "couple" }, { brochure_form_version: 4 },
+    { email: "invalid" }, { rider_type: "couple" }, { brochure_form_version: 5 },
   ]) {
     const webhook = createWebhook();
     assert.equal(webhook.submit({ ...valid, ...invalid }).ok, false);

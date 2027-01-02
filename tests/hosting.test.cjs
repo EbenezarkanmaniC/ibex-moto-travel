@@ -265,6 +265,24 @@ test("expedition cards show the correct order, dates and actions", () => {
   }
 });
 
+test("Java expedition images open the detail page from both tour sections", () => {
+  for (const file of ["index.html", "tours/index.html"]) {
+    const html = read(file);
+    assert.match(
+      html,
+      /<a href="tours\/java-expedition\/index\.html" class="images-group img-style" aria-label="View Java Expedition">[\s\S]*?<img\b[\s\S]*?<\/a>/,
+      file,
+    );
+  }
+});
+
+test("Java motorcycle carousel arrows wrap at both ends", () => {
+  const html = read("tours/java-expedition/index.html");
+  assert.match(html, /direction > 0 && currentScroll >= maxScroll - 2\)\s*\{\s*target = 0;/);
+  assert.match(html, /direction < 0 && currentScroll <= 2\)\s*\{\s*target = maxScroll;/);
+  assert.match(html, /track\.scrollTo\(\{ left: target, behavior: "smooth" \}\)/);
+});
+
 test("Java expedition provides both complete batch itineraries", () => {
   const html = read("tours/java-expedition/index.html");
   assert.match(html, /Java Expedition \| Ride Beyond the Ordinary/);
@@ -292,6 +310,42 @@ test("Java expedition provides both complete batch itineraries", () => {
   assert.match(routes[1][10], /Denpasar/);
   assert.match(routes[0][8], /Pacitan to Jomblang Cave/);
   assert.match(routes[1][8], /Mount Ijen rest/);
+});
+
+test("Java expedition displays motorcycle photos and offers four brochure ride choices", () => {
+  const html = read("tours/java-expedition/index.html");
+  const includedIndex = html.indexOf("What is included: The Arsenal");
+  const showcaseIndex = html.indexOf('class="box-property-detail property-feature java-bike-showcase"');
+  const excludedIndex = html.indexOf('id="java-exclusions"');
+  assert.ok(includedIndex >= 0 && includedIndex < showcaseIndex && showcaseIndex < excludedIndex);
+
+  const showcase = html.slice(showcaseIndex, excludedIndex);
+  assert.match(showcase, /Find Your Perfect Ride!/);
+  assert.doesNotMatch(showcase, /<input\b/);
+  assert.match(html, /\.java-bike-display-card--contain \.java-bike-display-card__image img\s*\{\s*object-fit: contain;/);
+  assert.match(html, /\.java-bike-display-card__name\s*\{\s*display: block/);
+  assert.match(html, /\.java-bike-display-card__name\s*\{[^}]*background: var\(--primary-color\);[^}]*color: var\(--white\);/);
+  for (const [image, name] of [
+    ["hondacrf150.jpeg", "Honda CRF 150CC"],
+    ["yamahawr155.jpeg", "Yamaha WR 155CC"],
+    ["honda150cc.jpeg", "Honda CB 150CC"],
+    ["kawsakiklx150.jpeg", "Kawasaki KLX 150CC"],
+  ]) {
+    assert.ok(showcase.includes(image), `Missing display image ${image}`);
+    assert.ok(showcase.includes(name), `Missing display name ${name}`);
+    const imageIndex = showcase.indexOf(image);
+    const nameIndex = showcase.indexOf(`<span class="java-bike-display-card__name">${name}</span>`);
+    assert.ok(nameIndex > imageIndex, `Display name ${name} should follow its image`);
+  }
+  assert.match(showcase, /java-bike-display-card java-bike-display-card--contain">[\s\S]*?honda150cc\.jpeg/);
+
+  const brochureForm = html.match(/<form id="brochureRequestForm">([\s\S]*?)<\/form>/)[1];
+  const motorcycleInputs = [...brochureForm.matchAll(/<input\b[^>]*name="motorcycle"[^>]*>/g)]
+    .map(([tag]) => tag);
+  assert.deepEqual(motorcycleInputs.map((tag) => tag.match(/value="([^"]+)"/)[1]), [
+    "honda-crf-150cc", "yamaha-wr-155cc", "honda-cb-150cc", "kawasaki-klx-150cc",
+  ]);
+  assert.ok(motorcycleInputs.every((tag) => /\brequired\b/.test(tag)));
 });
 
 test("Java calendar follows batch selection across load and resize", () => {
