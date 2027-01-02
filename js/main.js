@@ -479,8 +479,13 @@
     heroVideo.playsInline = true;
     heroVideo.setAttribute("autoplay", "");
 
+    var getActiveHeroVideo = function () {
+      return document.querySelector(".hero .hero-video.is-active, .hero .hero-video-buffer.is-active") || heroVideo;
+    };
+
     var tryPlay = function () {
-      var playPromise = heroVideo.play();
+      var activeHeroVideo = getActiveHeroVideo();
+      var playPromise = activeHeroVideo.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(function () {
           // Ignore autoplay rejection; next user interaction handler will retry.
@@ -500,7 +505,7 @@
     document.addEventListener("click", tryPlay, { once: true });
 
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible" && heroVideo.paused) {
+      if (document.visibilityState === "visible" && getActiveHeroVideo().paused) {
         tryPlay();
       }
     });

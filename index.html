@@ -185,6 +185,60 @@
             width: 100%;
         }
 
+        .hero.home-video-hero,
+        .hero.home-video-hero .slider-default.style-video,
+        .hero.home-video-hero .wrap-slider.home-1 {
+            height: 100vh;
+            height: 100svh;
+            height: 100dvh;
+            min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
+        }
+
+        .hero.home-video-hero .wrap-slider.home-1 {
+            position: relative;
+            width: 100%;
+        }
+
+        .hero.home-video-hero .slider-default.style-video .wrap-video,
+        .hero.home-video-hero .slider-default.style-video .wrap-video::before {
+            inset: 0;
+        }
+
+        .hero.home-video-hero .slider-default.style-video .box-banner {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero.home-video-hero .slider-default.style-video .box-title {
+            width: 100%;
+            margin: 0 !important;
+            padding: 0 !important;
+            text-align: center;
+        }
+
+        .hero.home-video-hero .slider-default.style-video .box-title .h1 {
+            margin-bottom: 16px;
+            font-size: clamp(2.75rem, 8vw, 7.5rem) !important;
+            line-height: 1.05;
+            text-shadow:
+                2px 2px 0 #252a26,
+                4px 4px 0 #252a26,
+                6px 6px 0 rgba(0, 0, 0, 0.75);
+        }
+
+        .hero.home-video-hero .slider-default.style-video .box-title p {
+            max-width: 900px;
+            margin: 0 auto 32px !important;
+            font-size: clamp(1.25rem, 2.3vw, 2rem) !important;
+            line-height: 1.4;
+            text-align: center;
+        }
+
         .slider-default {
             position: relative;
             display: flex;
@@ -222,6 +276,30 @@
             object-fit: cover;
             object-position: center;
             display: block;
+        }
+
+        .hero.home-video-hero .slider-default.style-video .wrap-video {
+            overflow: hidden;
+        }
+
+        .hero.home-video-hero .slider-default.style-video .wrap-video video {
+            position: absolute;
+            inset: -3px;
+            width: calc(100% + 6px);
+            height: calc(100% + 6px);
+            max-width: none;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+
+        .hero.home-video-hero .slider-default.style-video .wrap-video video.is-active {
+            z-index: 1;
+            opacity: 1;
+        }
+
+        .hero.home-video-hero .slider-default.style-video .wrap-video.video-unavailable video {
+            opacity: 0 !important;
+            visibility: hidden;
         }
 
         .slider-default .box-banner,
@@ -576,13 +654,16 @@
     <div id="shared-header"></div>
         <script src="js/shared-header.js?v=20261229-1"></script>
     <!-- Hero -->
-    <div class="hero">
+    <div class="hero home-video-hero">
         <div class="slider-default style-video">
             <div class="wrap-slider home-1">
                 <div class="wrap-video">
-                    <video class="hero-video" preload="metadata" playsinline="" autoplay="" loop="" muted="" aria-hidden="true" data-desktop-src="images/WebsiteLandscape.mp4" data-mobile-src="images/WebsiteVertical.mp4">
+                    <video class="hero-video is-active" preload="metadata" playsinline="" autoplay="" muted="" aria-hidden="true" data-desktop-src="images/WebsiteLandscape.mp4" data-mobile-src="images/WebsiteVertical.mp4">
                         <source src="images/WebsiteLandscape.mp4" type="video/mp4">
                         <track kind="captions" srclang="en" label="English" src="images/video-1-captions.vtt" default>
+                    </video>
+                    <video class="hero-video-buffer" preload="none" playsinline="" muted="" aria-hidden="true">
+                        <source type="video/mp4">
                     </video>
                 </div>
                 <div class="box-banner">
@@ -591,7 +672,7 @@
                             <div class="h1">
                                 Seek the unseen
                             </div>
-                            <p style="font-size: 18px; ">
+                            <p>
                                 Expeditions crafted for those who seek the unseen
                             </p>
                             <div class="button-group">
@@ -1009,131 +1090,7 @@
             </div>
         </div>
     </div>
-    <!-- Blog -->
-    <div class="flat-section">
-        <div class="container">
-            <div class="box-title text-center">
-                <div class="wow animate__animated animate__fadeInUp title h1" data-wow-duration="1s" data-wow-delay="0.2s">
-                    Tips & insights we collected through the years.
-                </div>
-            </div>
-            <div class="swiper tf-swiper-latest wow animate__animated animate__fadeIn" data-wow-duration="1s"
-                data-wow-delay="0.4s" data-preview="3" data-tablet="2" data-mobile-sm="2" data-mobile="1"
-                data-space-lg="40" data-space-md="20" data-space="20">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <div class="flat-blog-item style-1 hover-img">
-                            <a href="journal/timing-the-mountains" class="img-style">
-                                <img loading="lazy" decoding="async" src="images/locations/tour-93.webp" alt="Blog" class="aspect-4-5">
-                                <div class="detail">Discovery</div>
-                            </a>
-                            <div class="content-box">
-                                
-                                <div class="name h3">
-                                    <a href="journal/timing-the-mountains" class="link multi-ellipsis">Timing the Mountains: When is the Best Month to Ride to Ladakh?</a>
-                                </div>
-                                <a href="journal/timing-the-mountains" class="read-more">
-                                    Read More
-                                    <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="flat-blog-item style-1 hover-img">
-                            <a href="journal/riding-two-up-guide" class="img-style">
-                                <img loading="lazy" decoding="async" src="images/locations/tour-972.webp" alt="Blog" class="aspect-4-5">
-                                <div class="detail">Discovery</div>
-                            </a>
-                            <div class="content-box">
-                                
-                                <div class="name h3">
-                                    <a href="journal/riding-two-up-guide" class="link multi-ellipsis">Riding Two-Up: A Guide to Pillion Comfort and Safety in Ladakh</a>
-                                </div>
-                                <a href="journal/riding-two-up-guide" class="read-more">
-                                    Read More
-                                    <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="flat-blog-item style-1 hover-img">
-                            <a href="journal/best-motorcycles-ladakh-expedition" class="img-style">
-                                <img loading="lazy" decoding="async" src="images/locations/tour-883.webp" alt="Blog" class="aspect-4-5">
-                                <div class="detail">Discovery</div>
-                            </a>
-                            <div class="content-box">
-                                
-                                <div class="name h3">
-                                    <a href="journal/best-motorcycles-ladakh-expedition" class="link multi-ellipsis">Choosing Your Steed: The Best Motorcycles for a Ladakh Expedition</a>
-                                </div>
-                                <a href="journal/best-motorcycles-ladakh-expedition" class="read-more">
-                                    Read More
-                                    <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="flat-blog-item style-1 hover-img">
-                            <a href="journal/acclimatization-at-high-altitude" class="img-style">
-                                <img loading="lazy" decoding="async" src="images/locations/tour-96.webp" alt="Blog" class="aspect-4-5">
-                                <div class="detail">Discovery</div>
-                            </a>
-                            <div class="content-box">
-                                <div class="name h3">
-                                    <a href="journal/acclimatization-at-high-altitude" class="link multi-ellipsis">The Science of Survival: Why Acclimatization is Crucial at High Altitudes</a>
-                                </div>
-                                <a href="journal/acclimatization-at-high-altitude" class="read-more">
-                                    Read More
-                                    <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="flat-blog-item style-1 hover-img">
-                            <a href="journal/essential-gear-ladakh-motorcycle-trip" class="img-style">
-                                <img loading="lazy" decoding="async" src="images/locations/tour-977.webp" alt="Blog" class="aspect-4-5">
-                                <div class="detail">Discovery</div>
-                            </a>
-                            <div class="content-box">
-                                <div class="name h3">
-                                    <a href="journal/essential-gear-ladakh-motorcycle-trip" class="link multi-ellipsis">Packing for the Peaks: Essential Gear for a Ladakh Motorcycle Trip</a>
-                                </div>
-                                <a href="journal/essential-gear-ladakh-motorcycle-trip" class="read-more">
-                                    Read More
-                                    <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="flat-blog-item style-1 hover-img">
-                            <a href="journal/manali-leh-vs-srinagar-leh" class="img-style">
-                                <img loading="lazy" decoding="async" src="images/locations/tour-316.webp" alt="Blog" class="aspect-4-5">
-                                <div class="detail">Discovery</div>
-                            </a>
-                            <div class="content-box">
-                                <div class="name h3">
-                                    <a href="journal/manali-leh-vs-srinagar-leh" class="link multi-ellipsis">The Great Highway Debate: Manali-Leh vs. Srinagar-Leh</a>
-                                </div>
-                                <a href="journal/manali-leh-vs-srinagar-leh" class="read-more">
-                                    Read More
-                                    <img loading="lazy" decoding="async" src="images/icons/icon-arrow-right.svg" alt="icon" class="icon">
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="">
-                    <div class="sw-pagination sw-pagination-latest text-center"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End Latest Blog --><!-- Back to top -->
+    <!-- Back to top -->
     <button class="backtotop" id="backtotop">
         <span class="border-progress"></span>
         <span class="icon icon-arrow-up"></span>
@@ -1144,13 +1101,14 @@
     <script defer src="js/bootstrap.bundle.min.js"></script>
     <script defer src="js/swiper-bundle.min.js"></script>
     <script defer src="js/swiper.js"></script>
-    <script defer src="js/main.js?v=20261222-5"></script>
+    <script defer src="js/main.js?v=20270102-2"></script>
     <script>
         (function () {
             var heroVideo = document.querySelector(".hero .hero-video");
+            var standbyVideo = document.querySelector(".hero .hero-video-buffer");
             var videoWrap = document.querySelector(".hero .wrap-video");
 
-            if (!heroVideo || !videoWrap) {
+            if (!heroVideo || !standbyVideo || !videoWrap) {
                 return;
             }
 
@@ -1158,52 +1116,168 @@
                 videoWrap.classList.add("video-unavailable");
             };
 
-            var desktopSrc = heroVideo.getAttribute("data-desktop-src");
-            var mobileSrc = heroVideo.getAttribute("data-mobile-src");
-            var source = heroVideo.querySelector("source");
+            var videoSequence = [
+                {
+                    desktop: heroVideo.getAttribute("data-desktop-src"),
+                    mobile: heroVideo.getAttribute("data-mobile-src")
+                },
+                {
+                    desktop: "https://ik.imagekit.io/xu0yqqzly/tr:w-1200,q-75,f-mp4,vc-h264/33.mp4",
+                    mobile: "https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/33.mp4"
+                },
+                {
+                    desktop: "https://ik.imagekit.io/xu0yqqzly/tr:w-1200,q-75,f-mp4,vc-h264/55.mp4",
+                    mobile: "https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/55.mp4"
+                },
+                {
+                    desktop: "https://ik.imagekit.io/xu0yqqzly/tr:w-1200,q-75,f-mp4,vc-h264/77.mp4",
+                    mobile: "https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/77.mp4"
+                }
+            ];
+            var activeVideo = heroVideo;
+            var preparedVideoIndex = null;
+            var currentVideoIndex = 0;
+            var isAdvancing = false;
 
-            var getPreferredSrc = function () {
+            var getPreferredSrc = function (index) {
                 var isMobileOrTablet = window.matchMedia("(max-width: 991px)").matches;
-                return isMobileOrTablet ? mobileSrc : desktopSrc;
+                var currentVideo = videoSequence[index];
+                return isMobileOrTablet ? currentVideo.mobile : currentVideo.desktop;
             };
 
-            var applyPreferredVideo = function () {
-                if (!source) {
-                    setVideoUnavailable();
-                    return;
+            var setVideoSource = function (video, index) {
+                var source = video.querySelector("source");
+                var preferredSrc = getPreferredSrc(index);
+                if (!source || !preferredSrc) {
+                    return null;
                 }
 
-                var preferredSrc = getPreferredSrc();
-                if (!preferredSrc) {
-                    setVideoUnavailable();
-                    return;
-                }
-
-                if (source.getAttribute("src") === preferredSrc) {
-                    return;
+                if (source.getAttribute("src") === preferredSrc && !video.error) {
+                    return false;
                 }
 
                 source.setAttribute("src", preferredSrc);
-                heroVideo.load();
+                video.load();
+                return true;
+            };
 
-                var playPromise = heroVideo.play();
-                if (playPromise && typeof playPromise.catch === "function") {
-                    playPromise.catch(function () {
-                        // Autoplay can be blocked by the browser; keep fallback styling.
-                    });
+            var loadStandbyVideo = function (index) {
+                var source = standbyVideo.querySelector("source");
+                var preferredSrc = getPreferredSrc(index);
+                if (!source || !preferredSrc) {
+                    return false;
+                }
+
+                standbyVideo.preload = "auto";
+                if (source.getAttribute("src") !== preferredSrc || standbyVideo.error) {
+                    source.setAttribute("src", preferredSrc);
+                    standbyVideo.load();
+                }
+                preparedVideoIndex = index;
+                return true;
+            };
+
+            var prepareNextVideo = function () {
+                return loadStandbyVideo((currentVideoIndex + 1) % videoSequence.length);
+            };
+
+            var promoteStandbyVideo = function (index) {
+                var previousVideo = activeVideo;
+                activeVideo = standbyVideo;
+                standbyVideo = previousVideo;
+                currentVideoIndex = index;
+                preparedVideoIndex = null;
+                activeVideo.classList.add("is-active");
+                standbyVideo.classList.remove("is-active");
+                standbyVideo.pause();
+                standbyVideo.removeAttribute("autoplay");
+                standbyVideo.autoplay = false;
+                standbyVideo.preload = "none";
+                isAdvancing = false;
+            };
+
+            var applyPreferredVideo = function () {
+                var sourceChanged = setVideoSource(activeVideo, currentVideoIndex);
+                if (sourceChanged === null) {
+                    setVideoUnavailable();
+                    return;
+                }
+
+                if (sourceChanged) {
+                    var playPromise = activeVideo.play();
+                    if (playPromise && typeof playPromise.catch === "function") {
+                        playPromise.catch(function () {
+                            // Autoplay can be blocked by the browser; main.js retries after interaction.
+                        });
+                    }
+                }
+
+                if (preparedVideoIndex !== null) {
+                    prepareNextVideo();
                 }
             };
 
-            if (!source || !source.getAttribute("src")) {
+            var advanceVideo = function () {
+                if (isAdvancing) {
+                    return;
+                }
+
+                var nextVideoIndex = (currentVideoIndex + 1) % videoSequence.length;
+                if (!loadStandbyVideo(nextVideoIndex)) {
+                    setVideoUnavailable();
+                    return;
+                }
+
+                isAdvancing = true;
+                var playPromise = standbyVideo.play();
+                if (playPromise && typeof playPromise.then === "function") {
+                    playPromise.then(function () {
+                        promoteStandbyVideo(nextVideoIndex);
+                    }).catch(function (error) {
+                        isAdvancing = false;
+                        console.error("Unable to play the next homepage video.", error);
+                        setVideoUnavailable();
+                    });
+                    return;
+                }
+
+                promoteStandbyVideo(nextVideoIndex);
+            };
+
+            [heroVideo, standbyVideo].forEach(function (video) {
+                video.addEventListener("timeupdate", function () {
+                    if (video !== activeVideo || isAdvancing || !video.duration) {
+                        return;
+                    }
+
+                    if (video.duration - video.currentTime <= 12) {
+                        if (!prepareNextVideo()) {
+                            setVideoUnavailable();
+                        }
+                    }
+                });
+
+                video.addEventListener("ended", function () {
+                    if (video === activeVideo) {
+                        advanceVideo();
+                    }
+                });
+
+                video.addEventListener("error", function () {
+                    if (video === activeVideo) {
+                        setVideoUnavailable();
+                    }
+                });
+            });
+
+            var initialSource = heroVideo.querySelector("source");
+            if (!initialSource || !initialSource.getAttribute("src")) {
                 setVideoUnavailable();
                 return;
             }
 
             applyPreferredVideo();
             window.addEventListener("resize", applyPreferredVideo);
-
-            heroVideo.addEventListener("error", setVideoUnavailable, { once: true });
-            source.addEventListener("error", setVideoUnavailable, { once: true });
         })();
     </script>
     <script>

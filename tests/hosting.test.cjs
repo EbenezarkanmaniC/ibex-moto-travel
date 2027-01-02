@@ -158,6 +158,93 @@ for (const [origin, basePath] of hosts) {
   });
 }
 
+test("homepage hero fills the viewport and cycles through its responsive video playlist", async () => {
+  const html = read("index.html");
+  assert.match(html, /class="hero home-video-hero"/);
+  assert.match(html, /height: 100svh/);
+  assert.match(html, /height: 100dvh/);
+  assert.match(html, /Expeditions crafted for those who seek the unseen/);
+  assert.doesNotMatch(html, /Tips & insights we collected through the years/);
+  assert.match(html, /text-shadow:\s*2px 2px 0 #252a26/);
+  assert.doesNotMatch(html, /-webkit-text-stroke/);
+  assert.match(html, /class="hero-video-buffer"/);
+  assert.match(html, /inset: -3px/);
+  assert.doesNotMatch(html.match(/<video class="hero-video[^"]*"[^>]*>/)[0], /\bloop\b/);
+
+  const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find((match) => match[1].includes("var videoSequence"))[1];
+  const videoEvents = new Map();
+  const windowEvents = {};
+  let viewportWidth = 1440;
+  const makeVideo = (initialSource, active = false) => {
+    let sourcePath = initialSource;
+    const source = {
+      getAttribute: () => sourcePath,
+      setAttribute: (_name, value) => { sourcePath = value; },
+    };
+    const classes = new Set(active ? ["is-active"] : []);
+    const events = {};
+    const video = {
+      source,
+      classes,
+      get sourcePath() { return sourcePath; },
+      getAttribute(name) {
+        return name === "data-desktop-src" ? "images/WebsiteLandscape.mp4" : "images/WebsiteVertical.mp4";
+      },
+      removeAttribute() {},
+      querySelector: () => source,
+      load() {},
+      play: () => Promise.resolve(),
+      pause() {},
+      addEventListener(name, callback) { events[name] = callback; },
+      classList: {
+        add(name) { classes.add(name); },
+        remove(name) { classes.delete(name); },
+      },
+    };
+    videoEvents.set(video, events);
+    return video;
+  };
+  const video = makeVideo("images/WebsiteLandscape.mp4", true);
+  const standbyVideo = makeVideo(null);
+  const videoWrap = { classList: { add() {} } };
+  const context = {
+    document: {
+      querySelector(selector) {
+        if (selector === ".hero .hero-video") return video;
+        if (selector === ".hero .hero-video-buffer") return standbyVideo;
+        return videoWrap;
+      },
+    },
+    window: {
+      matchMedia: () => ({ matches: viewportWidth <= 991 }),
+      addEventListener(name, callback) { windowEvents[name] = callback; },
+    },
+  };
+
+  vm.runInNewContext(script, context);
+  let activeVideo = video;
+  for (const expected of [
+    "https://ik.imagekit.io/xu0yqqzly/tr:w-1200,q-75,f-mp4,vc-h264/33.mp4",
+    "https://ik.imagekit.io/xu0yqqzly/tr:w-1200,q-75,f-mp4,vc-h264/55.mp4",
+    "https://ik.imagekit.io/xu0yqqzly/tr:w-1200,q-75,f-mp4,vc-h264/77.mp4",
+    "images/WebsiteLandscape.mp4",
+  ]) {
+    videoEvents.get(activeVideo).ended();
+    await Promise.resolve();
+    activeVideo = activeVideo === video ? standbyVideo : video;
+    assert.equal(activeVideo.sourcePath, expected);
+  }
+
+  viewportWidth = 390;
+  windowEvents.resize();
+  assert.equal(activeVideo.sourcePath, "images/WebsiteVertical.mp4");
+  videoEvents.get(activeVideo).ended();
+  await Promise.resolve();
+  activeVideo = activeVideo === video ? standbyVideo : video;
+  assert.equal(activeVideo.sourcePath, "https://ik.imagekit.io/xu0yqqzly/tr:w-800,q-75,f-mp4,vc-h264/33.mp4");
+});
+
 test("expedition cards show the correct order, dates and actions", () => {
   for (const file of [
     "index.html",
